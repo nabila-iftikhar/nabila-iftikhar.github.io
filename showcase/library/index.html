@@ -99,6 +99,86 @@ pre{background:linear-gradient(135deg,#07142a,#0c2142);border:1px solid rgba(255
 @media(max-width:900px){aside{box-shadow:0 18px 42px rgba(6,18,38,.2)}.topbar h1{font-size:1.38rem}.panel{padding:20px}.kpi{padding:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+/* ===== REDESIGN v3 — LibraSys: purple/cream bookish, serif, gold, book spines ===== */
+:root{--main:#5b21b6;--dark:#2e1065;--accent:#c9a227;--ink:#33241a;--muted:#7a6753;--cream:#fffaf0;--paper:#f7ecd7;--line:#e0cfa8}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+ background-color:var(--paper);
+ background-image:
+  radial-gradient(720px 420px at 105% -5%,rgba(201,162,39,.2),transparent 62%),
+  radial-gradient(640px 460px at -10% 40%,rgba(91,33,182,.12),transparent 62%),
+  repeating-linear-gradient(0deg,transparent 0 27px,rgba(122,90,40,.045) 27px 28px),
+  linear-gradient(180deg,#fbf3e2,#f3e5c9);
+ background-attachment:fixed}
+::selection{background:#e9d8a6;color:#2e1065}
+h1,h2,.logo b,.kpi b,.tbl h3,.sheet h2,.donut div{font-family:Georgia,"Times New Roman",Times,serif}
+aside{background:linear-gradient(180deg,#3b1470,#241047 78%);color:#eadfc8;border-right:4px double #c9a227;box-shadow:14px 0 40px rgba(46,16,101,.3)}
+.logo{border-bottom:1px solid rgba(201,162,39,.45)}
+.mark{border-radius:4px 14px 14px 4px;background:linear-gradient(150deg,#7c3aed,#4c1d95);border-left:5px solid #c9a227;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.logo b{color:#f7ecd7;font-size:1.22rem}.logo small{color:#cbb8e8;opacity:1}
+.navbtn{color:#e6d9f5;border-radius:3px;border-left:5px solid transparent;padding:12px 14px}
+aside .navbtn:nth-of-type(1){border-left-color:#c9a227}
+aside .navbtn:nth-of-type(2){border-left-color:#9d2c4a}
+aside .navbtn:nth-of-type(3){border-left-color:#2e6f6a}
+aside .navbtn:nth-of-type(4){border-left-color:#7c3aed}
+.navbtn:hover{background:rgba(247,236,215,.12);color:#fff;transform:none}
+.navbtn.active{background:linear-gradient(92deg,#f7ecd7,#efe0bd);color:#2e1065;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.sidefoot{background:rgba(247,236,215,.08);border:1px solid rgba(201,162,39,.5);border-radius:4px;color:#eadfc8;backdrop-filter:none}
+.sidefoot b{color:#f7ecd7!important}
+.sidefoot a{color:#e9d8a6}.sidefoot a:hover{color:#fff}
+.topbar{background:rgba(255,250,240,.92);border-bottom:4px double #c9a227;box-shadow:0 12px 30px rgba(90,60,10,.12)}
+.topbar h1{background:none;color:#2e1065;-webkit-text-fill-color:#2e1065;font-weight:700;letter-spacing:0}
+.topbar p{color:var(--muted);font-style:italic}
+.badge{border-radius:3px;box-shadow:none;border-bottom:2px solid #c9a227}
+.btn{border-radius:4px;background:linear-gradient(92deg,#5b21b6,#4c1d95);border-bottom:3px solid #c9a227;box-shadow:0 10px 24px rgba(76,29,149,.32)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--cream);color:#5b21b6;border:1.5px solid #c9a227;box-shadow:none}
+.btn.ghost:hover{background:#f3e5c9}
+.kpi,.panel{background:var(--cream);border:1px solid var(--line);border-radius:6px;backdrop-filter:none;
+ box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5px #ead9b4,0 14px 34px rgba(90,60,10,.13)}
+.kpi::before{height:9px;background:repeating-linear-gradient(90deg,#5b21b6 0 22px,#c9a227 22px 30px,#9d2c4a 30px 52px,#2e6f6a 52px 60px,#7c3aed 60px 82px)}
+.kpi::after{background:none}
+.kpi:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5px #e0cfa8,0 22px 44px rgba(90,60,10,.18)}
+.kpi small{color:#96762a}
+.kpi b{background:none;color:#2e1065;-webkit-text-fill-color:#2e1065}
+.trend{background:#f3e5c9;color:#7a5a00;border-radius:3px}
+.panel h2{color:#2e1065;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sub{color:var(--muted)}
+.chart{border-bottom:3px solid #c9a227;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(122,90,40,.1) 46px 47px)}
+.col i{border-radius:3px 3px 0 0;background:linear-gradient(180deg,#7c3aed,#4c1d95);box-shadow:inset 4px 0 0 rgba(255,255,255,.22),inset -4px 0 0 rgba(0,0,0,.18),0 8px 16px rgba(76,29,149,.26)}
+.col:nth-child(2) i{background:linear-gradient(180deg,#d9b13b,#a87e14)}
+.col:nth-child(3) i{background:linear-gradient(180deg,#b03a5b,#7c1d3a)}
+.col:nth-child(4) i{background:linear-gradient(180deg,#3a8a82,#1f5751)}
+.col:nth-child(5) i{background:linear-gradient(180deg,#8b5cf6,#5b21b6)}
+.col span{color:var(--muted);font-style:italic}.col b{color:#2e1065;font-family:Georgia,serif}
+.donut{box-shadow:0 16px 36px rgba(90,60,10,.22);outline:2px solid rgba(201,162,39,.55);outline-offset:5px}
+.donut div{background:var(--cream);color:#2e1065;box-shadow:inset 0 0 0 1px var(--line)}
+input,select,.toolbar input,.toolbar select{border:1.5px solid var(--line);border-radius:4px;background:#fffdf6;color:var(--ink)}
+input:focus,select:focus{border-color:#5b21b6;box-shadow:0 0 0 4px rgba(91,33,182,.15)}
+.wrap{border:1.5px solid var(--line);border-radius:6px;box-shadow:none}
+.table{--bs-table-bg:transparent;--bs-table-color:var(--ink);--bs-table-hover-bg:#f7ecd7;--bs-table-hover-color:var(--ink)}
+th{background:#2e1065;color:#f7ecd7;font-family:Georgia,serif;letter-spacing:.4px}
+th:hover{color:#e9d8a6}
+th,td{border-bottom:1px solid #ead9b4}
+tr:hover td{background:#f7ecd7}
+.pill{border-radius:3px}
+.iconbtn{border:1.5px solid var(--line);border-radius:4px;background:var(--cream);color:#5b21b6}
+.iconbtn:hover{background:#5b21b6;color:#fff;box-shadow:0 8px 18px rgba(76,29,149,.3)}
+.pager{color:var(--muted)}
+.bar{background:#ead9b4;border-radius:3px}.bar i{background:linear-gradient(90deg,#5b21b6,#c9a227);border-radius:3px}
+.modal{background:rgba(36,16,71,.55)}
+.sheet{background:var(--cream);border-radius:8px;border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5px #ead9b4,0 34px 80px rgba(36,16,71,.45)}
+.sheet h2{color:#2e1065}.field label{color:#5b4632}
+#toast{background:#2e1065;border-left:5px solid #c9a227;border-radius:4px;box-shadow:0 16px 36px rgba(36,16,71,.4)}
+.tbl{background:#fffdf6;border:1px solid var(--line);border-left:7px solid #5b21b6;border-radius:4px}
+.tbl:nth-child(2){border-left-color:#c9a227}.tbl:nth-child(3){border-left-color:#9d2c4a}.tbl:nth-child(4){border-left-color:#2e6f6a}
+.tbl:hover{box-shadow:0 16px 34px rgba(90,60,10,.16);border-color:#c9a227}
+.tbl h3{color:#2e1065}.tbl li{color:#5b4632}
+pre{background:linear-gradient(135deg,#241047,#3b1470);border:1px solid rgba(201,162,39,.5);border-radius:6px;color:#eadfc8}
+.note{background:#f7ecd7;border:1px solid #c9a227;border-radius:6px;color:#5b4632}
+.empty{color:var(--muted);font-style:italic}
+@media(max-width:900px){aside{border-right:0;border-bottom:4px double #c9a227}}
+
 </style></head><body>
 <div class="layout"><aside><div class="logo"><div class="mark">📚</div><div><b>LibraSys</b><br><small>Digital Library &amp; Circulation Platform</small></div></div>
 <button class="navbtn active" data-v="dash" onclick="show('dash')">▦ Dashboard</button>
@@ -136,7 +216,7 @@ GROUP BY b.category ORDER BY loans DESC;</pre><div class="note"><b>Normalisation
 </div></main></div>
 <div class="modal" id="modal"><div class="sheet"><h2 id="sheetTitle">Add Record</h2><form id="recordForm"><div class="field"><label>Book Title *</label><input id="f_title" type="text" required placeholder=""></div><div class="field"><label>Author *</label><input id="f_author" type="text" required placeholder=""></div><div class="field"><label>Category *</label><select id="f_category" required><option>Database</option><option>Programming</option><option>Data Science</option><option>Networking</option></select></div><div class="field"><label>Copies *</label><input id="f_copies" type="number" required placeholder=""></div><div class="field"><label>Status *</label><select id="f_status" required><option>Available</option><option>Issued</option></select></div><div class="full" style="display:flex;gap:10px;justify-content:end"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn">Save Record</button></div></form></div></div>
 <div id="toast"></div>
-<script>const CONFIG={"singular": "Book", "views": {"dash": "Dashboard", "records": "Books Catalogue", "secondary": "Loans & Overdue", "db": "Database Design"}, "columns": [{"k": "id", "label": "ID"}, {"k": "title", "label": "Book"}, {"k": "author", "label": "Author"}, {"k": "category", "label": "Category"}, {"k": "copies", "label": "Copies"}, {"k": "status", "label": "Status", "pill": true}], "fields": [{"k": "title", "label": "Book Title"}, {"k": "author", "label": "Author"}, {"k": "category", "label": "Category"}, {"k": "copies", "label": "Copies", "type": "number"}, {"k": "status", "label": "Status"}], "rows": [{"id": 1, "title": "Database System Concepts", "author": "Silberschatz", "category": "Database", "copies": 2, "status": "Issued"}, {"id": 2, "title": "Learning SQL", "author": "Alan Beaulieu", "category": "Programming", "copies": 3, "status": "Available"}, {"id": 3, "title": "Java: The Complete Reference", "author": "Herbert Schildt", "category": "Data Science", "copies": 4, "status": "Available"}, {"id": 4, "title": "Python Crash Course", "author": "Eric Matthes", "category": "Networking", "copies": 5, "status": "Issued"}, {"id": 5, "title": "Data Science from Scratch", "author": "Joel Grus", "category": "Database", "copies": 6, "status": "Available"}, {"id": 6, "title": "Computer Networking", "author": "Kurose & Ross", "category": "Programming", "copies": 2, "status": "Available"}, {"id": 7, "title": "MySQL Cookbook", "author": "Paul DuBois", "category": "Data Science", "copies": 3, "status": "Issued"}, {"id": 8, "title": "Excel Data Analysis", "author": "Conrad Carlberg", "category": "Networking", "copies": 4, "status": "Available"}, {"id": 9, "title": "SQL in 10 Minutes", "author": "Ben Forta", "category": "Database", "copies": 5, "status": "Available"}, {"id": 10, "title": "Clean Code", "author": "Robert Martin", "category": "Programming", "copies": 6, "status": "Issued"}, {"id": 11, "title": "Statistics for Data Science", "author": "James Miller", "category": "Data Science", "copies": 2, "status": "Available"}, {"id": 12, "title": "Operating Systems", "author": "Galvin", "category": "Networking", "copies": 3, "status": "Available"}, {"id": 13, "title": "Web Design with HTML/CSS", "author": "Jon Duckett", "category": "Database", "copies": 4, "status": "Issued"}, {"id": 14, "title": "Data Mining Concepts", "author": "Jiawei Han", "category": "Programming", "copies": 5, "status": "Available"}, {"id": 15, "title": "Algorithms Illuminated", "author": "Tim Roughgarden", "category": "Data Science", "copies": 6, "status": "Available"}, {"id": 16, "title": "Cloud Computing Basics", "author": "Thomas Erl", "category": "Networking", "copies": 2, "status": "Issued"}, {"id": 17, "title": "Machine Learning Basics", "author": "Andrew Ng", "category": "Database", "copies": 3, "status": "Available"}, {"id": 18, "title": "Database Design for Mere Mortals", "author": "Hernandez", "category": "Programming", "copies": 4, "status": "Available"}, {"id": 19, "title": "JavaScript: The Good Parts", "author": "Douglas Crockford", "category": "Data Science", "copies": 5, "status": "Issued"}, {"id": 20, "title": "Business Analytics", "author": "James Evans", "category": "Networking", "copies": 6, "status": "Available"}, {"id": 21, "title": "Network Security", "author": "William Stallings", "category": "Database", "copies": 2, "status": "Available"}, {"id": 22, "title": "Data Visualisation", "author": "Andy Kirk", "category": "Programming", "copies": 3, "status": "Issued"}, {"id": 23, "title": "Programming in C++", "author": "Bjarne Stroustrup", "category": "Data Science", "copies": 4, "status": "Available"}, {"id": 24, "title": "Information Systems", "author": "Rainer & Prince", "category": "Networking", "copies": 5, "status": "Available"}], "filterKey": "category", "chartKey": "category", "statusKey": "status", "action": "Issue/Return", "actionMap": {"Available": "Issued", "Issued": "Available"}, "kpis": [{"label": "Total Books", "calc": "count", "trend": "\u25b2 6 new titles"}, {"label": "Available", "calc": "filter", "key": "status", "value": "Available", "trend": "\u25b2 ready to issue"}, {"label": "Issued", "calc": "filter", "key": "status", "value": "Issued", "trend": "with members"}, {"label": "Members", "value": 124, "trend": "\u25b2 9 joined this month"}]};
+<script>const CONFIG={"singular": "Book", "views": {"dash": "Dashboard", "records": "Books Catalogue", "secondary": "Loans & Overdue", "db": "Database Design"}, "columns": [{"k": "id", "label": "ID"}, {"k": "title", "label": "Book"}, {"k": "author", "label": "Author"}, {"k": "category", "label": "Category"}, {"k": "copies", "label": "Copies"}, {"k": "status", "label": "Status", "pill": true}], "fields": [{"k": "title", "label": "Book Title"}, {"k": "author", "label": "Author"}, {"k": "category", "label": "Category"}, {"k": "copies", "label": "Copies", "type": "number"}, {"k": "status", "label": "Status"}], "rows": [{"id": 1, "title": "Database System Concepts", "author": "Silberschatz", "category": "Database", "copies": 2, "status": "Issued"}, {"id": 2, "title": "Learning SQL", "author": "Alan Beaulieu", "category": "Programming", "copies": 3, "status": "Available"}, {"id": 3, "title": "Java: The Complete Reference", "author": "Herbert Schildt", "category": "Data Science", "copies": 4, "status": "Available"}, {"id": 4, "title": "Python Crash Course", "author": "Eric Matthes", "category": "Networking", "copies": 5, "status": "Issued"}, {"id": 5, "title": "Data Science from Scratch", "author": "Joel Grus", "category": "Database", "copies": 6, "status": "Available"}, {"id": 6, "title": "Computer Networking", "author": "Kurose & Ross", "category": "Programming", "copies": 2, "status": "Available"}, {"id": 7, "title": "MySQL Cookbook", "author": "Paul DuBois", "category": "Data Science", "copies": 3, "status": "Issued"}, {"id": 8, "title": "Excel Data Analysis", "author": "Conrad Carlberg", "category": "Networking", "copies": 4, "status": "Available"}, {"id": 9, "title": "SQL in 10 Minutes", "author": "Ben Forta", "category": "Database", "copies": 5, "status": "Available"}, {"id": 10, "title": "Clean Code", "author": "Robert Martin", "category": "Programming", "copies": 6, "status": "Issued"}, {"id": 11, "title": "Statistics for Data Science", "author": "James Miller", "category": "Data Science", "copies": 2, "status": "Available"}, {"id": 12, "title": "Operating Systems", "author": "Galvin", "category": "Networking", "copies": 3, "status": "Available"}, {"id": 13, "title": "Web Design with HTML/CSS", "author": "Jon Duckett", "category": "Database", "copies": 4, "status": "Issued"}, {"id": 14, "title": "Data Mining Concepts", "author": "Jiawei Han", "category": "Programming", "copies": 5, "status": "Available"}, {"id": 15, "title": "Algorithms Illuminated", "author": "Tim Roughgarden", "category": "Data Science", "copies": 6, "status": "Available"}, {"id": 16, "title": "Cloud Computing Basics", "author": "Thomas Erl", "category": "Networking", "copies": 2, "status": "Issued"}, {"id": 17, "title": "Machine Learning Basics", "author": "Andrew Ng", "category": "Database", "copies": 3, "status": "Available"}, {"id": 18, "title": "Database Design for Mere Mortals", "author": "Hernandez", "category": "Programming", "copies": 4, "status": "Available"}, {"id": 19, "title": "JavaScript: The Good Parts", "author": "Douglas Crockford", "category": "Data Science", "copies": 5, "status": "Issued"}, {"id": 20, "title": "Business Analytics", "author": "James Evans", "category": "Networking", "copies": 6, "status": "Available"}, {"id": 21, "title": "Network Security", "author": "William Stallings", "category": "Database", "copies": 2, "status": "Available"}, {"id": 22, "title": "Data Visualisation", "author": "Andy Kirk", "category": "Programming", "copies": 3, "status": "Issued"}, {"id": 23, "title": "Programming in C++", "author": "Bjarne Stroustrup", "category": "Data Science", "copies": 4, "status": "Available"}, {"id": 24, "title": "Information Systems", "author": "Rainer & Prince", "category": "Networking", "copies": 5, "status": "Available"}], "filterKey": "category", "chartKey": "category", "statusKey": "status", "action": "Issue/Return", "actionMap": {"Available": "Issued", "Issued": "Available"}, "kpis": [{"label": "Total Books", "calc": "count", "trend": "\u25b2 6 new titles"}, {"label": "Available", "calc": "filter", "key": "status", "value": "Available", "trend": "\u25b2 ready to issue"}, {"label": "Issued", "calc": "filter", "key": "status", "value": "Issued", "trend": "with members"}, {"label": "Members", "value": 124, "trend": "\u25b2 9 joined this month"}],"secondary":{"columns":["Book","Member","Issued","Due Date","Status"],"rows":[["Database System Concepts","Ayesha Khan","16 Dec 2026","30 Dec 2026","Issued"],["Python Crash Course","Ali Raza","10 Dec 2026","24 Dec 2026","Overdue"],["MySQL Cookbook","Fatima Noor","18 Dec 2026","01 Jan 2027","Issued"],["Clean Code","Usman Tariq","08 Dec 2026","22 Dec 2026","Overdue"],["Web Design with HTML/CSS","Hira Shahid","20 Dec 2026","03 Jan 2027","Issued"],["Cloud Computing Basics","Bilal Ahmed","22 Dec 2026","05 Jan 2027","Issued"],["JavaScript: The Good Parts","Zainab Iqbal","12 Dec 2026","26 Dec 2026","Overdue"],["Data Visualisation","Hamza Sheikh","24 Dec 2026","07 Jan 2027","Issued"]],"pillLast":true}};
 const C=CONFIG;let rows=C.rows.map(r=>({...r})),page=1,sortKey=null,sortDir=1,editId=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2700)}
