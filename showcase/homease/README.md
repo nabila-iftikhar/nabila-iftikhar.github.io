@@ -8,15 +8,15 @@ HomEase is a mobile app connecting households in Pakistan with skilled domestic 
 
 ## Roles / Modules
 
-- **Client** — registers by email/phone, saves budget & searches, searches workers, creates job bids, contracts, pays, reviews.
-- **Worker** — registers, maintains profile (skills, experience, hourly/monthly rates, availability, languages), receives bid notifications, accepts/declines by choice, uploads ID for verification.
+- **Client** — registers by email/phone, saves budget & searches, creates a request and **offers their own wage (inDrive-style)**, compares live worker counter-offers, negotiates, accepts the best offer, contracts, pays, reviews.
+- **Worker** — registers, maintains profile (skills, experience, hourly/monthly rates, availability, languages), sees nearby client requests, sends counter-offers with their price, negotiates, accepts/declines by choice, uploads ID for verification.
 - **HomEase Agent** — verifies worker identity, reviews job posts for platform standards, supports matching, mediates disputes.
 
 ## Documented Requirements Implemented in Demo
 
 - **REQ-1** Enter and save budgets · **REQ-2** Search provider by budget/desire · **REQ-3** Workers register/update/maintain profiles · **REQ-4** Create profile, make payments, save searches
 - **Use Case 1 Account Management** — register, role assignment (Client/Worker/Agent), update profile, recover password, delete account
-- **Use Case 2 Service Search & Bidding** — filters: skill/category, location, availability, ratings, budget; bid with description, duration and payment; worker accepts/declines; notifications on change/cancel
+- **Use Case 2 Service Search & Bidding (inDrive-style)** — filters: skill/category, location, availability, ratings, budget. Client creates a request (service, description, work type, duration, area, schedule) and **offers their own wage**; nearby workers respond live with counter-offers showing price, rating, homes served, experience, distance/area and availability; price comparison vs the client's offer (+/−), ⭐ Recommended best-offer badge and a response timer; client can **Accept**, **Decline**, or **Counter** (+/− price buttons) and negotiate rounds until the worker accepts the final price — then a formal contract is created at the agreed wage
 - **Use Case 3 Job Contracting** — formal contract generated on acceptance: scope, payment terms, duration; both parties agree or job does not begin
 - **Use Case 4 Communication** — secure real-time in-app chat (client, worker, agent), stored history
 - **Use Case 5 Review & Rating** — both parties rate after completion (performance, reliability, professionalism), shown on profiles
@@ -33,7 +33,7 @@ Cooking · House Cleaning · Babysitting · Elder Care · Laundry & Ironing · F
 
 ## App Screens in the Demo
 
-Home (search + filters + saved search) · Worker Profile · Create Bid · Worker Accept/Decline · My Bids & Contracts · Secure Chat · Notifications · Job Contract · Secure Payment + Transactions · Review & Rating · Dispute Resolution · Agent Panel · ID Verification · Login/Register with role + Profile
+Home (search + filters + saved search) · Worker Profile · Create Request (offer your wage) · Live Worker Offers (counter-offers arriving, timer, recommended badge, accept/counter/decline negotiation) · Offer Accepted → Contract · My Bids & Contracts · Secure Chat · Notifications · Job Contract · Secure Payment + Transactions · Review & Rating · Dispute Resolution · Agent Panel · ID Verification · Login/Register with role + Profile
 
 Top screens per documentation: home, profile, create a bid, search for a worker, notifications.
 
@@ -48,7 +48,9 @@ Cross-platform Android & iOS; internet required for real-time data, notification
 ```
 User: UserID, Name, Email, Phone, Role (client/worker/agent)
 Worker: specialization, working hours, hourly wage, availability, verified status
-Bid: BidID, ClientID, WorkerID, budget, duration, Status (Pending/Accepted/Declined/Completed)
+Request: RequestID, ClientID, service, description, area, duration, client offered wage, Status (Finding workers/Accepted/Cancelled)
+Offer: OfferID, RequestID, WorkerID, worker counter-wage, distance, rating, availability, Status (Live/Countered/Accepted/Declined)
+Negotiation: round, price, offered by (client/worker) — history kept per offer
 Contract: scope, payment terms, duration
 Review: ReviewID, UserID, Rating, Comment
 Payment: amount, gateway status, transaction record

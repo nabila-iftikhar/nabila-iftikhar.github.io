@@ -212,6 +212,38 @@ footer a{color:#237a35;font-weight:800}
 .statbox b{font-size:1.35rem;display:block;color:#237a35}.statbox span{font-size:.78rem;color:var(--muted);font-weight:800}
 .agree{display:flex;gap:9px;align-items:flex-start;background:#f4faee;border:2px dashed #bfe3b2;border-radius:20px;padding:12px;margin:10px 0;font-size:.9rem}
 .bottomnav button{font-size:.66rem}
+/* inDrive-style bidding */
+.radar{position:relative;width:118px;height:118px;margin:8px auto 12px;border-radius:50%;background:radial-gradient(circle,#dff5d8 0 18%,#eef8e8 19% 42%,#fffdf6 43%);border:2px solid #cde8c4;display:grid;place-items:center;font-size:2rem}
+.radar::before,.radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(47,158,68,.45);animation:radarPulse 2.2s ease-out infinite}
+.radar::after{animation-delay:1.1s}
+@keyframes radarPulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.searchdots{font-weight:900;color:#237a35;text-align:center}
+.searchdots span{animation:blink 1.2s infinite}.searchdots span:nth-child(2){animation-delay:.2s}.searchdots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+.offer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#21402e;color:#fff;border-radius:22px;padding:13px 16px;margin-bottom:12px}
+.offer-head b{font-size:1.02rem}.offer-head span{font-size:.8rem;opacity:.88;display:block}
+.timerchip{background:#fff;color:#b45309;border-radius:999px;padding:6px 12px;font-weight:900;white-space:nowrap}
+.offer-card{background:#fff;border:2px solid #e7f1df;border-radius:28px;padding:16px;margin-bottom:12px;box-shadow:0 12px 26px rgba(74,110,64,.1);animation:fadeUp .4s ease;position:relative}
+.offer-card.best{border-color:#2f9e44;background:linear-gradient(180deg,#f2fbee,#fff);box-shadow:0 16px 34px rgba(47,158,68,.2)}
+.offer-card.declined{opacity:.45}
+.bestbadge{position:absolute;top:-11px;right:16px;background:linear-gradient(120deg,#f4a259,#f4845f);color:#fff;font-size:.72rem;font-weight:900;border-radius:999px;padding:4px 11px;box-shadow:0 8px 18px rgba(244,132,95,.35)}
+.worker-top{display:flex;gap:12px;align-items:center}
+.worker-ava{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.25rem;background:linear-gradient(135deg,#57cc7a,#2f9e44)}
+.worker-top b{font-size:1rem}.worker-meta{color:var(--muted);font-size:.8rem;line-height:1.45}
+.offer-price{margin-left:auto;text-align:right;flex:none}
+.offer-price b{font-size:1.12rem;color:#237a35;display:block}
+.offer-price span{font-size:.74rem;font-weight:800}
+.price-up{color:#b45309}.price-down{color:#15803d}.price-same{color:#237a35}
+.offer-msg{background:#f4faee;border:1.5px dashed #bfe3b2;border-radius:16px;padding:9px 12px;font-size:.87rem;margin:11px 0}
+.offer-acts{display:flex;gap:8px}.offer-acts button{flex:1;border-radius:999px;padding:10px 4px;font-weight:900;font-size:.84rem;border:2px solid #dcead9;background:#fffdf6;color:#237a35}
+.offer-acts button.accept{background:linear-gradient(120deg,#2f9e44,#57cc7a);color:#fff;border-color:#2f9e44}
+.offer-acts button.decline{color:#b91c1c;border-color:#fecaca;flex:.75}
+.counter-box{display:none;margin-top:12px;background:#fffaf0;border:2px solid #f3ddba;border-radius:20px;padding:12px}
+.counter-box.open{display:block}
+.counter-row{display:flex;gap:7px;align-items:center}
+.counter-row button{border:2px solid #dcead9;background:#fff;border-radius:999px;padding:8px 10px;font-weight:900}
+.counter-row input{flex:1;min-width:0}
+.neg-history{font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.55}
 </style></head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -223,7 +255,7 @@ footer a{color:#237a35;font-weight:800}
 <section class="hero">
  <span class="pill">📱 Interactive App Demo · Sample Data</span>
  <h1>HomEase — <span class="grad">Domestic Help, With Dignity &amp; Trust</span></h1>
- <p>HomEase connects households in Pakistan with skilled domestic workers. Search by skill, location, availability, rating and budget; create a bid and the worker accepts or declines by choice — then contract, secure chat, payment, review and agent-supported dispute resolution, with fair wages and verified workers. Try the live demo below.</p>
+ <p>HomEase connects households in Pakistan with skilled domestic workers. Search by skill, location, availability, rating and budget; offer your own wage like inDrive — nearby workers send counter-offers, you compare price, rating and distance, negotiate, accept the best offer — then contract, secure chat, payment, review and agent-supported dispute resolution, with fair wages and verified workers. Try the live demo below.</p>
 </section>
 
 <main class="stage">
@@ -238,7 +270,7 @@ footer a{color:#237a35;font-weight:800}
   <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#7c3aed)">📝</div><div><b>Contracts &amp; Secure Payments</b><span>Formal work agreements, direct communication and safe payment records.</span></div></div>
   <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#f59e0b,#f97316)">⭐</div><div><b>Reviews, Ratings &amp; Language Access</b><span>Trusted matching with reviews and easy language accessibility.</span></div></div>
   <h2 style="margin-top:22px"><span class="dot">●</span> Documented Use Cases</h2>
-  <div class="chips"><span class="chip">1 Account Management</span><span class="chip">2 Search &amp; Bidding</span><span class="chip">3 Contracting</span><span class="chip">4 Communication</span><span class="chip">5 Review &amp; Rating</span><span class="chip">6 Payment</span><span class="chip">7 Dispute Resolution</span><span class="chip">8 ID Verification</span></div>
+  <div class="chips"><span class="chip">1 Account Management</span><span class="chip">2 inDrive-Style Bidding</span><span class="chip">3 Contracting</span><span class="chip">4 Communication</span><span class="chip">5 Review &amp; Rating</span><span class="chip">6 Payment</span><span class="chip">7 Dispute Resolution</span><span class="chip">8 ID Verification</span></div>
   <p style="color:var(--muted);font-size:.9rem;margin-top:12px">Requirements: save budget &amp; searches, search by budget/desire, workers register &amp; maintain profiles, profile + payments. Non-functional: performance, reliability, security, Android/iOS consistency and usability for all roles.</p>
   <h2 style="margin-top:22px"><span class="dot">●</span> Tech Stack</h2>
   <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">FCM Notifications</span><span class="chip">Cloud Functions</span><span class="chip">Android Studio</span><span class="chip">VS Code</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Bootstrap 5</span></div>
@@ -281,7 +313,7 @@ footer a{color:#237a35;font-weight:800}
    <div class="detail-hero" id="detailHero"></div>
    <h4>Choose Work Type</h4>
    <div id="pkgList"></div>
-   <button class="btn-main" onclick="openBooking()">Create Bid →</button>
+   <button class="btn-main" onclick="openBooking()">Create Request — Offer Your Wage →</button>
    <button class="btn-ghost" style="margin-top:10px" onclick="openChat()">💬 Chat with Worker / Agent</button>
    <button class="btn-ghost" style="margin-top:10px" onclick="openReview()">⭐ Reviews &amp; Ratings</button>
   </section>
@@ -289,28 +321,45 @@ footer a{color:#237a35;font-weight:800}
   <!-- BOOKING -->
   <section class="view" id="view-booking">
    <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('detail')">← Back</button>
-   <h4>📣 Create Your Bid</h4>
+   <h4>📣 Create Your Request</h4>
+   <p style="color:var(--muted);font-size:.88rem;margin-top:-6px">Like inDrive: <b>you offer your wage</b>, nearby workers counter-offer, then you choose.</p>
+   <label class="f" for="bkService">Service</label><select class="inp" id="bkService" onchange="bkServiceChanged()"></select>
+   <label class="f" for="bkPkg">Work Type</label><select class="inp" id="bkPkg" onchange="bkPkgChanged()"><option>Part-time</option><option selected>Full-time</option><option>Live-in</option></select>
+   <label class="f" for="bkDesc">Description of Work</label><input class="inp" id="bkDesc" placeholder="e.g. Cook lunch & dinner for family of 5">
    <label class="f" for="bkName">Your Name</label><input class="inp" id="bkName" placeholder="e.g. Nabila Iftikhar">
    <label class="f" for="bkPhone">Phone</label><input class="inp" id="bkPhone" placeholder="03XX-XXXXXXX">
    <label class="f" for="bkDate">Date</label><input class="inp" id="bkDate" type="date">
    <label class="f">Time Slot</label>
    <div class="times" id="timeSlots"></div>
+   <label class="f" for="bkArea">Your Area</label><select class="inp" id="bkArea"><option>DHA, Lahore</option><option>Gulberg, Lahore</option><option>Johar Town, Lahore</option><option>Model Town, Lahore</option><option>Bahria Town, Lahore</option><option>Clifton, Karachi</option><option>F-7, Islamabad</option></select>
    <label class="f" for="bkAddr">Home Address</label><input class="inp" id="bkAddr" placeholder="House, street, area, city">
    <label class="f" for="bkDuration">Duration</label><select class="inp" id="bkDuration"><option>Monthly (ongoing)</option><option>1 month trial</option><option>3 months</option><option>6 months</option><option>One-time / daily</option></select>
    <label class="f" for="bkWage">Your Offered Wage (PKR / month)</label><input class="inp" id="bkWage" type="number" min="5000" step="500" placeholder="e.g. 35000">
-   <label class="f" for="bkNote">Message to Worker (optional)</label><input class="inp" id="bkNote" placeholder="Timings, duties, family size…">
+   <label class="f" for="bkNote">Message to Workers (optional)</label><input class="inp" id="bkNote" placeholder="Timings, duties, family size…">
    <div class="summary" id="bkSummary"></div>
-   <button class="btn-main" onclick="confirmBooking()">Send Bid to Worker ✓</button>
+   <button class="btn-main" onclick="confirmBooking()">Send Request — Find Workers ✓</button>
   </section>
 
-  <!-- CONFIRM -->
+  <!-- LIVE OFFERS (inDrive-style) -->
+  <section class="view" id="view-offers">
+   <div class="radar">🏠</div>
+   <p class="searchdots" id="searchingTxt">Finding nearby workers<span>.</span><span>.</span><span>.</span></p>
+   <div class="offer-head"><div><b id="offersTitle">Worker Offers</b><span id="offersSub">Workers near you are responding</span></div><span class="timerchip" id="offerTimer">⏱ 1:30</span></div>
+   <div class="summary" id="requestSummary" style="margin-top:0"></div>
+   <div id="offersList"></div>
+   <div class="empty" id="offersEmpty">📡 Your request was sent to nearby workers.<br>Offers will appear here live…</div>
+   <button class="btn-ghost" style="color:#b91c1c" onclick="cancelRequest()">✕ Cancel Request</button>
+  </section>
+
+  <!-- CONFIRM / ACCEPTED -->
   <section class="view" id="view-confirm" style="text-align:center">
    <div class="confirm-ic">✓</div>
-   <h4 style="font-size:1.25rem">Bid Sent!</h4>
+   <h4 style="font-size:1.25rem" id="confirmHeading">Offer Accepted!</h4>
    <p style="color:var(--muted)" id="confirmTxt"></p>
    <div class="summary" id="confirmSummary" style="text-align:left"></div>
-   <p style="color:var(--muted);font-size:.88rem">Demo simulation — see the worker response:</p><div style="display:flex;gap:10px"><button class="btn-main" onclick="respondBid(true)">✓ Worker Accepts</button><button class="btn-ghost" onclick="respondBid(false)">✕ Worker Declines</button></div><button class="btn-main" style="margin-top:10px" onclick="show('bookings')">View My Bids</button>
-   <button class="btn-ghost" style="margin-top:10px" onclick="show('home')">Create Another Bid</button>
+   <button class="btn-main" onclick="openContract()">📝 View Contract</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="show('bookings')">View My Bids</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="show('home')">Create Another Request</button>
   </section>
 
   <!-- BOOKINGS -->
@@ -449,17 +498,20 @@ footer a{color:#237a35;font-weight:800}
  <!-- right panel -->
  <aside class="panel">
   <h2><span class="dot">●</span> How It Works</h2>
-  <div class="shot" style="background:linear-gradient(120deg,#0fb5ae,#2563eb)"><b>1 · Client Creates a Bid</b><span>Service, schedule, area and offered wage in one request.</span></div>
-  <div class="shot" style="background:linear-gradient(120deg,#f59e0b,#f0657a)"><b>2 · Worker Decides</b><span>The worker accepts or declines based on choice and availability.</span></div>
-  <div class="shot" style="background:linear-gradient(120deg,#7c3aed,#2563eb)"><b>3 · Match &amp; Communicate</b><span>Smart matching, direct chat and agent support.</span></div>
-  <div class="shot" style="background:linear-gradient(120deg,#22c55e,#0fb5ae)"><b>4 · Contract &amp; Payment</b><span>Formal contract, secure payment and review after work.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#0fb5ae,#2563eb)"><b>1 · Client Offers a Wage</b><span>Create a request and set your own price — like inDrive.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#f59e0b,#f0657a)"><b>2 · Workers Counter-Offer</b><span>Nearby workers reply live with their price, rating, distance and availability.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#7c3aed,#2563eb)"><b>3 · Compare &amp; Negotiate</b><span>Accept the best offer, decline, or counter back until you agree on price.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#22c55e,#0fb5ae)"><b>4 · Contract &amp; Payment</b><span>Agreed price becomes a formal contract, then secure payment and review.</span></div>
   <h2 style="margin-top:22px"><span class="dot">●</span> Firebase Data Design</h2>
   <div class="sql">User: UserID, Name, Email, Phone, Role
 Worker: specialization, hours, hourly wage,
   availability, verified status
-Bid: BidID, ClientID, WorkerID, budget,
-  duration, Status (Pending/Accepted/
-  Declined/Completed)
+Request: RequestID, ClientID, service, area,
+  description, duration, client offered wage
+Offer: OfferID, RequestID, WorkerID, worker
+  counter-wage, distance, rating, status
+  (Live/Countered/Accepted/Declined)
+Negotiation: round, offered price, by whom
 Contract: scope, payment terms, duration
 Review: ReviewID, UserID, Rating, Comment
 Payment: amount, gateway status, record
@@ -490,6 +542,15 @@ var PACKAGES=[
 ];
 var TIMES=["8:00 AM","10:00 AM","12:00 PM","2:00 PM","4:00 PM","6:00 PM"];
 var current=null,selPkg=1,selTime=TIMES[0],user=null,lastBid=null,role="Client",langUrdu=false,selStars=5,activeBid=null;
+var offers=[],offerTimers=[],offerClock=null,offerSeconds=90,requestOpen=false;
+var WORKER_POOL=[
+ {name:"Ayesha K.",rating:4.9,jobs:320,exp:"6 yrs",dist:1.2,avail:"Can start tomorrow",factor:1.08,msg:"Assalam-o-Alaikum, I can start tomorrow. My price includes full duties."},
+ {name:"Fatima S.",rating:4.8,jobs:540,exp:"5 yrs",dist:2.4,avail:"Available now",factor:1.0,msg:"I accept your offered wage. I am nearby and available now."},
+ {name:"Maryam A.",rating:5.0,jobs:210,exp:"7 yrs",dist:3.1,avail:"Can start in 2 days",factor:1.15,msg:"Experienced and verified. Slightly higher wage for quality work."},
+ {name:"Shazia R.",rating:4.9,jobs:180,exp:"8 yrs",dist:0.8,avail:"Available now",factor:0.97,msg:"I am very close to your area. I can do it at this price."},
+ {name:"Saima T.",rating:4.9,jobs:260,exp:"9 yrs",dist:4.0,avail:"Weekdays",factor:1.05,msg:"9 years experience, references available. Fair price from my side."},
+ {name:"Hina M.",rating:4.8,jobs:300,exp:"3 yrs",dist:1.9,avail:"Can start tomorrow",factor:0.94,msg:"I need work near home, so my offer is lower. Please consider."}
+];
 var notifications=[
  {t:"📣 New bid received",s:"A client sent a bid matching your skills and availability."},
  {t:"✓ Worker verified",s:"HomEase Agent verified a worker identity document."},
@@ -514,10 +575,10 @@ function show(view){
  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
  document.getElementById("view-"+view).classList.add("active");
  document.querySelectorAll("#bottomNav button").forEach(function(b){
-   b.classList.toggle("active",b.dataset.nav===view||(view==="detail"&&b.dataset.nav==="home")||(view==="booking"&&b.dataset.nav==="home")||(view==="confirm"&&b.dataset.nav==="bookings"));
+   b.classList.toggle("active",b.dataset.nav===view||(view==="detail"&&b.dataset.nav==="home")||(view==="booking"&&b.dataset.nav==="home")||(view==="offers"&&b.dataset.nav==="bookings")||(view==="confirm"&&b.dataset.nav==="bookings"));
  });
  document.getElementById("searchRow").style.display=(view==="home")?"flex":"none";
- var titles={home:"What help do you need?",detail:"Worker Profile",booking:"Create Your Bid",confirm:"Bid Sent 🎉",bookings:"My Bids & Contracts",profile:"My Profile",chat:"Secure Chat",notifications:"Notifications",contract:"Job Contract",payment:"Secure Payment",review:"Review & Rating",dispute:"Dispute Resolution",agent:"Agent Panel",verify:"ID Verification"};
+ var titles={home:"What help do you need?",detail:"Worker Profile",booking:"Create Your Request",offers:"Live Worker Offers",confirm:"Offer Accepted 🎉",bookings:"My Bids & Contracts",profile:"My Profile",chat:"Secure Chat",notifications:"Notifications",contract:"Job Contract",payment:"Secure Payment",review:"Review & Rating",dispute:"Dispute Resolution",agent:"Agent Panel",verify:"ID Verification"};
  document.getElementById("headTitle").textContent=titles[view]||titles.home;
  if(view==="bookings")renderBookings();
  if(view==="notifications")renderNotifs();
@@ -551,45 +612,140 @@ function totals(){
  var base=(wage&&wage>0)?wage:Math.round(current.price*PACKAGES[selPkg].mult);
  return {base:base,visit:0,discount:0,total:base};
 }
+function bkServiceChanged(){var id=parseInt(document.getElementById("bkService").value);current=SERVICES.filter(function(s){return s.id===id;})[0];document.getElementById("bkWage").value=Math.round(current.price*PACKAGES[selPkg].mult/500)*500;updateBkSummary();}
+function bkPkgChanged(){selPkg=document.getElementById("bkPkg").selectedIndex;document.getElementById("bkWage").value=Math.round(current.price*PACKAGES[selPkg].mult/500)*500;updateBkSummary();}
+function updateBkSummary(){
+ if(!current)return;var t=totals();
+ document.getElementById("bkSummary").innerHTML=
+  '<div class="row2"><span>'+current.icon+' '+current.name+' · '+PACKAGES[selPkg].name+'</span><b>'+money(t.base)+'</b></div>'+
+  '<div class="row2"><span>Suggested market wage</span><span>'+money(Math.round(current.price*PACKAGES[selPkg].mult/500)*500)+'/mo</span></div>'+
+  '<div class="row2"><span>Contract & secure payment</span><span style="color:#15803d">Included ✓</span></div>'+
+  '<div class="row2 total"><span>Your offered wage / month</span><span>'+money(t.total)+'</span></div><div style="color:var(--muted);font-size:.82rem;margin-top:6px">📣 Like inDrive: nearby workers will counter-offer. You compare and choose — or negotiate the price.</div>';
+}
 function openBooking(){
- if(!current)return;
+ if(!current)current=SERVICES[0];
+ document.getElementById("bkService").innerHTML=SERVICES.map(function(s){return '<option value="'+s.id+'"'+(s.id===current.id?" selected":"")+'>'+s.icon+' '+s.name+'</option>';}).join("");
+ document.getElementById("bkPkg").selectedIndex=selPkg;
+ var wageEl=document.getElementById("bkWage");
+ if(!wageEl.value)wageEl.value=Math.round(current.price*PACKAGES[selPkg].mult/500)*500;
  document.getElementById("timeSlots").innerHTML=TIMES.map(function(t){
   return '<button type="button" class="time'+(t===selTime?" sel":"")+'" onclick="selTime=\''+t+'\';openBooking()">'+t+'</button>';
  }).join("");
  var d=new Date();d.setDate(d.getDate()+1);
  var iso=d.toISOString().slice(0,10),dateEl=document.getElementById("bkDate");
  if(!dateEl.value)dateEl.value=iso;dateEl.min=new Date().toISOString().slice(0,10);
- var t=totals();
- document.getElementById("bkSummary").innerHTML=
-  '<div class="row2"><span>'+current.icon+' '+current.name+' · '+PACKAGES[selPkg].name+'</span><b>'+money(t.base)+'</b></div>'+
-  
-  '<div class="row2"><span>Contract & secure payment</span><span style="color:#15803d">Included ✓</span></div>'+
-  '<div class="row2 total"><span>Offered wage / month</span><span>'+money(t.total)+'</span></div><div style="color:var(--muted);font-size:.82rem;margin-top:6px">⚖️ Fair wage agreed in a formal contract. The worker may accept or decline your bid.</div>';
- show("booking");
+ updateBkSummary();show("booking");
 }
+function round500(n){return Math.max(5000,Math.round(n/500)*500);}
 function confirmBooking(){
  var name=document.getElementById("bkName").value.trim(),
      phone=document.getElementById("bkPhone").value.trim(),
      date=document.getElementById("bkDate").value,
-     addr=document.getElementById("bkAddr").value.trim();
+     addr=document.getElementById("bkAddr").value.trim(),
+     desc=document.getElementById("bkDesc").value.trim(),
+     area=document.getElementById("bkArea").value,
+     wage=parseFloat(document.getElementById("bkWage").value);
  if(!name||!phone||!date||!addr){toast("⚠️ Please fill name, phone, date and address.");return;}
- var t=totals(),id="HE-"+Math.floor(1000+Math.random()*9000);
- lastBid={id:id,svc:current,pkg:PACKAGES[selPkg].name,duration:document.getElementById("bkDuration").value,date:date,time:selTime,addr:addr,total:t.total,status:"Pending"};activeBid=lastBid;notify("📣 Bid sent","Worker notified of your bid "+id+".");bookings.unshift(lastBid);
- document.getElementById("confirmTxt").textContent="Thanks "+name+"! Your bid was sent to "+current.provider+". She can accept or decline based on her choice and availability.";
+ if(!wage||wage<5000){toast("⚠️ Please enter your offered wage (min PKR 5,000).");return;}
+ var id="HE-"+Math.floor(1000+Math.random()*9000);
+ lastBid={id:id,svc:current,pkg:PACKAGES[selPkg].name,duration:document.getElementById("bkDuration").value,date:date,time:selTime,addr:addr,area:area,desc:desc,clientName:name,offeredWage:round500(wage),total:round500(wage),status:"Finding workers"};
+ activeBid=lastBid;bookings.unshift(lastBid);
+ notify("📣 Request sent","Nearby workers notified of request "+id+" at "+money(lastBid.offeredWage)+"/mo.");
+ startOffers();toast("📣 Request sent — finding workers…");
+}
+function startOffers(){
+ offers=[];requestOpen=true;offerSeconds=90;
+ offerTimers.forEach(clearTimeout);offerTimers=[];if(offerClock)clearInterval(offerClock);
+ document.getElementById("requestSummary").innerHTML=
+  '<div class="row2"><span>'+lastBid.svc.icon+' '+lastBid.svc.name+' · '+lastBid.pkg+'</span><b>'+lastBid.id+'</b></div>'+
+  (lastBid.desc?'<div class="row2"><span>Description</span><span>'+lastBid.desc+'</span></div>':'')+
+  '<div class="row2"><span>📍 Area · Duration</span><span>'+lastBid.area+' · '+lastBid.duration+'</span></div>'+
+  '<div class="row2 total"><span>Your offered wage</span><span>'+money(lastBid.offeredWage)+'/mo</span></div>';
+ renderOffers();show("offers");updateTimer();
+ offerClock=setInterval(function(){offerSeconds--;updateTimer();
+  if(offerSeconds<=0){clearInterval(offerClock);if(requestOpen){document.getElementById("searchingTxt").textContent="⏰ Time up — accept an offer or cancel & retry";toast("⏰ Offer time finished. Choose an offer below.");}}},1000);
+ var delays=[900,2300,3800,5400,7200,9200];
+ WORKER_POOL.forEach(function(w,i){
+  offerTimers.push(setTimeout(function(){
+   if(!requestOpen)return;
+   offers.push({name:w.name,rating:w.rating,jobs:w.jobs,exp:w.exp,dist:w.dist,avail:w.avail,area:lastBid.area.split(",")[0],wage:round500(lastBid.offeredWage*w.factor),msg:w.msg,status:"live",rounds:0,history:["Worker offered "+money(round500(lastBid.offeredWage*w.factor))+"/mo"]});
+   renderOffers();notify("🙋 New worker offer",w.name+" offered "+money(offers[offers.length-1].wage)+"/mo.");
+   if(offers.length===WORKER_POOL.length)document.getElementById("searchingTxt").textContent="✅ All nearby workers responded — choose the best offer";
+  },delays[i]));
+ });
+}
+function updateTimer(){var m=Math.floor(Math.max(offerSeconds,0)/60),s=("0"+Math.max(offerSeconds,0)%60).slice(-2);
+ document.getElementById("offerTimer").textContent="⏱ "+m+":"+s;
+ document.getElementById("offersSub").textContent=offers.length+" offer(s) received · compare price, rating & distance";}
+function bestOfferIndex(){
+ var best=-1,bestScore=-1e9;
+ offers.forEach(function(o,i){if(o.status!=="live"&&o.status!=="countered")return;
+  var score=o.rating*10000-(o.wage-lastBid.offeredWage)-o.dist*800;
+  if(score>bestScore){bestScore=score;best=i;}});
+ return best;
+}
+function renderOffers(){
+ var best=bestOfferIndex();
+ document.getElementById("offersEmpty").style.display=offers.length?"none":"block";
+ document.getElementById("offersList").innerHTML=offers.map(function(o,i){
+  var diff=o.wage-lastBid.offeredWage;
+  var diffTxt=diff===0?'<span class="price-same">= your offer ✓</span>':diff>0?'<span class="price-up">▲ '+money(diff)+' more</span>':'<span class="price-down">▼ '+money(-diff)+' less</span>';
+  var acts="";
+  if(o.status==="declined")acts='<div class="offer-msg">✕ You declined this offer.</div>';
+  else if(o.status==="accepted-price")acts='<div class="offer-msg">🎉 <b>'+o.name+' accepted your price '+money(o.wage)+'/mo!</b></div><button class="btn-main" onclick="acceptOffer('+i+')">✓ Confirm & Create Contract</button>';
+  else acts='<div class="offer-acts"><button class="accept" onclick="acceptOffer('+i+')">✓ Accept</button><button onclick="toggleCounter('+i+')">↔ Counter</button><button class="decline" onclick="declineOffer('+i+')">✕ Decline</button></div>'+
+   '<div class="counter-box" id="counter-'+i+'"><label class="f" style="margin-top:0">Your counter price (PKR/mo)</label><div class="counter-row"><button onclick="bumpCounter('+i+',-1000)">−1k</button><button onclick="bumpCounter('+i+',-500)">−500</button><input class="inp" id="counterVal-'+i+'" type="number" step="500" min="5000" value="'+Math.max(5000,o.wage-1000)+'"><button onclick="bumpCounter('+i+',500)">+500</button><button onclick="bumpCounter('+i+',1000)">+1k</button></div><button class="btn-main" style="margin-top:10px" onclick="sendCounter('+i+')">Send Counter Offer →</button></div>';
+  return '<div class="offer-card'+(i===best?" best":"")+(o.status==="declined"?" declined":"")+'">'+(i===best?'<span class="bestbadge">⭐ Recommended</span>':'')+
+   '<div class="worker-top"><div class="worker-ava">'+o.name.charAt(0)+'</div><div><b>'+o.name+' ✓</b><div class="worker-meta"><span class="stars">★ '+o.rating+'</span> · '+o.jobs+' homes · '+o.exp+' exp</div><div class="worker-meta">📍 '+o.dist+' km · '+o.area+' · 🕐 '+o.avail+'</div></div>'+
+   '<div class="offer-price"><b>'+money(o.wage)+'</b><span>/month</span><br>'+diffTxt+'</div></div>'+
+   '<div class="offer-msg">💬 “'+o.msg+'”</div>'+acts+
+   (o.history.length>1?'<div class="neg-history">↔ Negotiation: '+o.history.join(" → ")+'</div>':'')+'</div>';
+ }).join("");
+ updateTimer();
+}
+function toggleCounter(i){document.getElementById("counter-"+i).classList.toggle("open");}
+function bumpCounter(i,d){var el=document.getElementById("counterVal-"+i);el.value=Math.max(5000,(parseFloat(el.value)||0)+d);}
+function declineOffer(i){offers[i].status="declined";renderOffers();toast("✕ Offer declined.");}
+function sendCounter(i){
+ var o=offers[i],price=round500(parseFloat(document.getElementById("counterVal-"+i).value));
+ if(!price||price<5000){toast("⚠️ Enter a valid counter price.");return;}
+ o.rounds++;o.history.push("You countered "+money(price));o.status="countered";renderOffers();
+ toast("↔ Counter sent to "+o.name+"…");
+ offerTimers.push(setTimeout(function(){
+  if(!requestOpen||o.status==="declined")return;
+  if(price>=o.wage*0.97){o.wage=price;o.status="accepted-price";o.history.push(o.name+" accepted "+money(price));o.msg="Deal! I accept "+money(price)+"/month. When do I start?";notify("🎉 Price agreed",o.name+" accepted "+money(price)+"/mo.");}
+  else if(o.rounds>=3&&price>=lastBid.offeredWage*0.95){o.wage=price;o.status="accepted-price";o.history.push(o.name+" accepted "+money(price));o.msg="Okay, final deal at "+money(price)+"/month.";}
+  else{var back=round500((o.wage+price)/2);o.wage=back;o.history.push(o.name+" countered "+money(back));o.msg="That is a bit low for me. Can we meet at "+money(back)+"/month?";notify("↔ Worker countered",o.name+" countered "+money(back)+"/mo.");}
+  renderOffers();
+ },1100));
+}
+function acceptOffer(i){
+ var o=offers[i];requestOpen=false;
+ offerTimers.forEach(clearTimeout);if(offerClock)clearInterval(offerClock);
+ lastBid.status="Accepted";lastBid.worker=o.name;lastBid.finalWage=o.wage;lastBid.total=o.wage;activeBid=lastBid;
+ document.getElementById("confirmHeading").textContent="Offer Accepted! 🎉";
+ document.getElementById("confirmTxt").textContent="You accepted "+o.name+" at "+money(o.wage)+"/month. A formal contract has been created — both parties review and agree.";
  document.getElementById("confirmSummary").innerHTML=
-  '<div class="row2"><span>Bid ID</span><b>'+id+'</b></div>'+
-  '<div class="row2"><span>Service</span><span>'+current.name+' · '+PACKAGES[selPkg].name+'</span></div>'+
-  '<div class="row2"><span>When</span><span>'+date+' · '+selTime+'</span></div>'+
-  '<div class="row2"><span>Where</span><span>'+addr+'</span></div>'+
-  '<div class="row2 total"><span>Offered wage / month</span><span>'+money(t.total)+'</span></div>';
- show("confirm");toast("📣 Bid sent: "+id);
+  '<div class="row2"><span>Request ID</span><b>'+lastBid.id+'</b></div>'+
+  '<div class="row2"><span>Service</span><span>'+lastBid.svc.name+' · '+lastBid.pkg+'</span></div>'+
+  '<div class="row2"><span>Worker</span><span>'+o.name+' · ★ '+o.rating+' · '+o.dist+' km</span></div>'+
+  '<div class="row2"><span>Your offer → Final agreed</span><span>'+money(lastBid.offeredWage)+' → <b>'+money(o.wage)+'</b></span></div>'+
+  '<div class="row2"><span>When · Where</span><span>'+lastBid.date+' · '+lastBid.time+' · '+lastBid.area+'</span></div>'+
+  '<div class="row2 total"><span>Agreed wage / month</span><span>'+money(o.wage)+'</span></div>';
+ notify("🎉 Offer accepted",o.name+" hired at "+money(o.wage)+"/mo — contract created.");
+ show("confirm");toast("🎉 Contract created with "+o.name);
+}
+function cancelRequest(){
+ requestOpen=false;offerTimers.forEach(clearTimeout);if(offerClock)clearInterval(offerClock);
+ if(lastBid&&lastBid.status==="Finding workers")lastBid.status="Cancelled";
+ toast("Request cancelled.");show("bookings");
 }
 function renderBookings(){
  document.getElementById("bookingList").innerHTML=bookings.map(function(b,i){
   var cls=(b.status==="Accepted"||b.status==="Confirmed")?"st-confirmed":b.status==="Completed"?"st-done":(b.status==="Cancelled"||b.status==="Declined")?"st-cancelled":"st-pending";
-  return '<div class="book"><div class="top"><div class="ic" style="background:'+b.svc.color+'">'+b.svc.icon+'</div><div><b>'+b.svc.name+'</b><div class="meta">'+b.id+' · '+b.pkg+'</div><div class="meta">📅 '+b.date+' · '+b.time+'</div><div class="meta">📍 '+b.addr+'</div></div><span class="pill-st '+cls+'">'+b.status+'</span></div>'+
+  return '<div class="book"><div class="top"><div class="ic" style="background:'+b.svc.color+'">'+b.svc.icon+'</div><div><b>'+b.svc.name+'</b><div class="meta">'+b.id+' · '+b.pkg+(b.worker?' · 👤 '+b.worker:'')+'</div><div class="meta">📅 '+b.date+' · '+b.time+'</div><div class="meta">📍 '+b.addr+'</div></div><span class="pill-st '+cls+'">'+b.status+'</span></div>'+
   '<div class="acts"><button onclick="toast(\'💰 Wage: '+money(b.total)+'/month\')">Wage: '+money(b.total)+'/mo</button>'+
-  (b.status==="Pending"?'<button onclick="respondBidAt('+i+',true)">✓ Accept</button><button class="danger" onclick="respondBidAt('+i+',false)">✕ Decline</button>':b.status==="Accepted"?'<button onclick="openContract('+i+')">📝 Contract</button><button onclick="openPayment('+i+')">💳 Pay</button>':b.status==="Completed"?'<button onclick="openReview('+i+')">⭐ Review</button><button onclick="openService('+b.svc.id+')">Bid Again</button>':'<button onclick="openService('+b.svc.id+')">Create Bid Again</button>')+'</div>'+
+  (b.status==="Finding workers"?'<button onclick="activeBid=bookings['+i+'];lastBid=bookings['+i+'];show(\'offers\')">🙋 View Offers</button><button class="danger" onclick="cancelBooking('+i+')">✕ Cancel</button>':b.status==="Pending"?'<button onclick="respondBidAt('+i+',true)">✓ Accept</button><button class="danger" onclick="respondBidAt('+i+',false)">✕ Decline</button>':b.status==="Accepted"?'<button onclick="openContract('+i+')">📝 Contract</button><button onclick="openPayment('+i+')">💳 Pay</button>':b.status==="Completed"?'<button onclick="openReview('+i+')">⭐ Review</button><button onclick="openService('+b.svc.id+')">Bid Again</button>':'<button onclick="openService('+b.svc.id+')">Create Bid Again</button>')+'</div>'+
   '<div class="acts"><button onclick="openChat('+i+')">💬 Chat</button><button onclick="openDispute('+i+')">⚖️ Dispute</button></div></div>';
  }).join("");
  document.getElementById("bookingEmpty").style.display=bookings.length?"none":"block";
@@ -634,7 +790,7 @@ function openContract(i){var b=bidAt(i);activeBid=b;if(!b){toast("Create a bid f
  document.getElementById("contractBody").innerHTML=
  '<div class="row2"><span>Contract for bid</span><b>'+b.id+'</b></div>'+
  '<div class="row2"><span>Job scope</span><span>'+b.svc.name+' · '+b.pkg+'</span></div>'+
- '<div class="row2"><span>Worker</span><span>'+b.svc.provider+' · ✓ Verified</span></div>'+
+ '<div class="row2"><span>Worker</span><span>'+(b.worker||b.svc.provider)+' · ✓ Verified</span></div>'+
  '<div class="row2"><span>Duration</span><span>'+(b.duration||"Monthly (ongoing)")+'</span></div>'+
  '<div class="row2"><span>Schedule</span><span>'+b.date+' · '+b.time+'</span></div>'+
  '<div class="row2 total"><span>Payment terms</span><span>'+money(b.total)+'/month</span></div>'+
@@ -645,7 +801,7 @@ function agreeContract(){if(!document.getElementById("agreeClient").checked||!do
 function openPayment(i){var b=bidAt(i);activeBid=b;if(!b){toast("Create a bid first.");return;}
  document.getElementById("paymentBody").innerHTML=
  '<div class="row2"><span>Pay for</span><span>'+b.svc.name+' · '+b.id+'</span></div>'+
- '<div class="row2"><span>Worker receives</span><span>'+b.svc.provider+'</span></div>'+
+ '<div class="row2"><span>Worker receives</span><span>'+(b.worker||b.svc.provider)+'</span></div>'+
  '<div class="row2 total"><span>Amount</span><span>'+money(b.total)+'</span></div>'+
  '<div style="color:var(--muted);font-size:.84rem;margin-top:6px">Processed securely via integrated payment gateway. If payment fails, client is notified and payment pauses until resolved.</div>';
  renderTxns();show("payment");}
@@ -667,7 +823,7 @@ document.getElementById("catFilter").addEventListener("change",renderServices);
 ["areaFilter","availFilter","ratingFilter"].forEach(function(id){document.getElementById(id).addEventListener("change",renderServices);});
 document.getElementById("budgetFilter").addEventListener("input",renderServices);
 (function(){var d=new Date(),h=d.getHours()%12||12,m=("0"+d.getMinutes()).slice(-2);document.getElementById("clock").textContent=h+":"+m;})();
-document.getElementById("bkWage").addEventListener("input",function(){if(current&&document.getElementById("view-booking").classList.contains("active")){var v=this.value;openBooking();this.value=v;}});
+document.getElementById("bkWage").addEventListener("input",updateBkSummary);
 renderServices();renderBookings();
 </script>
 </body>
