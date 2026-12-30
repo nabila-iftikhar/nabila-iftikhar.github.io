@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomEase — Domestic Help Marketplace App | Nabila Iftikhar</title>
+<meta name="description" content="HomEase mobile app demo by Nabila Iftikhar — connecting households in Pakistan with skilled domestic workers. Client, Worker and Agent modules, bid requests, reviews, contracts and secure payments. Flutter, Dart and Firebase final year project.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--teal:#0fb5ae;--teal2:#0a8f8a;--amber:#f5a623;--violet:#7c3aed;--ink:#10233f;--muted:#5b6b82;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:
+ radial-gradient(900px 500px at 10% -5%,rgba(15,181,174,.28),transparent 60%),
+ radial-gradient(800px 480px at 95% 0%,rgba(124,58,237,.22),transparent 60%),
+ radial-gradient(700px 500px at 50% 110%,rgba(245,166,35,.18),transparent 60%),
+ linear-gradient(180deg,#071a30,#0b2748 420px,#eef4f8 421px,#eef4f8);min-height:100vh}
+a{text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(1.4);background:rgba(7,26,48,.82);border-bottom:1px solid rgba(255,255,255,.12)}
+.topbar .wrap{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:1.25rem}
+.logo .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),#2563eb);box-shadow:0 8px 22px rgba(15,181,174,.45);font-size:1.15rem}
+.logo small{display:block;font-size:.68rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#9fd8d7}
+.badge-tech{background:linear-gradient(90deg,rgba(15,181,174,.25),rgba(37,99,235,.25));color:#d7f5f3;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:700}
+.back{margin-left:auto;color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;transition:.25s}
+.back:hover{background:#fff;color:var(--navy)}
+.hero{max-width:1180px;margin:auto;padding:44px 18px 10px;color:#fff;text-align:center}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;margin:16px 0 8px}
+.hero h1 .grad{background:linear-gradient(90deg,#2dd4bf,#38bdf8,#a78bfa,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c9d9ea;max-width:680px;margin:0 auto;font-size:1.05rem}
+.stage{max-width:1180px;margin:26px auto 0;padding:0 18px 60px;display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:start}
+.panel{background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:24px;box-shadow:0 24px 50px rgba(11,31,58,.16)}
+.panel h2{font-size:1.15rem;font-weight:900;margin-bottom:14px}
+.panel h2 .dot{color:var(--teal)}
+.feat{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.feat:last-child{border-bottom:0}
+.feat .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:1.15rem;color:#fff}
+.feat b{display:block}
+.feat span{color:var(--muted);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#e6f7f6;color:var(--teal2);border:1px solid #bfe9e6;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.8rem}
+.shot{border-radius:16px;padding:14px;color:#fff;margin-bottom:12px;box-shadow:0 14px 28px rgba(11,31,58,.18);transition:.25s}
+.shot:hover{transform:translateY(-3px)}
+.shot b{display:block;font-size:.98rem}
+.shot span{opacity:.88;font-size:.86rem}
+.sql{background:#0b1f3a;color:#a5f3fc;border-radius:14px;padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;overflow:auto;white-space:pre}
+/* phone */
+.phone-wrap{position:sticky;top:84px}
+.phone{width:372px;max-width:94vw;height:760px;max-height:86vh;background:#0a1526;border-radius:48px;padding:12px;box-shadow:0 40px 90px rgba(7,26,48,.5),0 0 0 2px rgba(255,255,255,.15),0 0 70px rgba(15,181,174,.35);margin:auto;position:relative}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#0a1526;border-radius:0 0 16px 16px;z-index:5}
+.screen{background:linear-gradient(180deg,#f2f8fa,#fff 240px);border-radius:38px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:.74rem;font-weight:800;color:var(--navy)}
+.apphead{background:linear-gradient(135deg,var(--teal),#2563eb 70%,var(--violet));color:#fff;padding:14px 20px 20px;border-radius:0 0 28px 28px}
+.apphead .hello{font-size:.84rem;opacity:.9}
+.apphead h3{margin:2px 0 12px;font-weight:900;font-size:1.28rem}
+.searchbox{display:flex;gap:8px}
+.searchbox input{flex:1;border:0;border-radius:14px;padding:11px 14px;font-size:.92rem;outline:none;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.searchbox select{border:0;border-radius:14px;padding:0 8px;font-weight:700;color:var(--navy);outline:none;max-width:118px}
+.view{display:none;flex:1;overflow-y:auto;padding:18px 18px 92px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.view h4{font-weight:900;font-size:1.05rem;margin:4px 0 12px}
+.offer{background:linear-gradient(120deg,#f59e0b,#f0657a);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:16px;box-shadow:0 14px 26px rgba(240,101,122,.35)}
+.offer b{font-size:1rem}.offer span{display:block;font-size:.84rem;opacity:.92}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 14px;cursor:pointer;transition:.22s;box-shadow:0 8px 18px rgba(11,31,58,.06)}
+.svc:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(11,31,58,.14);border-color:#bfe9e6}
+.svc .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:1.45rem;color:#fff;margin-bottom:10px}
+.svc b{display:block;font-size:.96rem}
+.svc .meta{color:var(--muted);font-size:.79rem}
+.svc .price{color:var(--teal2);font-weight:900;margin-top:6px;font-size:.9rem}
+.stars{color:#f59e0b;font-size:.8rem;font-weight:800}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.btn-main{background:linear-gradient(90deg,var(--teal),#2563eb);color:#fff;border:0;border-radius:16px;padding:13px;font-weight:900;width:100%;box-shadow:0 14px 26px rgba(15,181,174,.35);transition:.22s}
+.btn-main:hover{transform:translateY(-2px);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;font-weight:800;width:100%;color:var(--navy)}
+.detail-hero{border-radius:22px;color:#fff;padding:22px;margin-bottom:16px}
+.detail-hero .ic{font-size:2.4rem}
+.detail-hero h4{color:#fff;margin:8px 0 4px;font-size:1.3rem}
+.pkg{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.2s;background:#fff}
+.pkg.sel{border-color:var(--teal);background:#e6f7f6;box-shadow:0 8px 18px rgba(15,181,174,.18)}
+.pkg b{font-size:.92rem}.pkg span{display:block;color:var(--muted);font-size:.79rem}
+.pkg .p{font-weight:900;color:var(--teal2)}
+label.f{font-weight:800;font-size:.85rem;margin:12px 0 5px;display:block}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:.93rem;outline:none;background:#fff}
+.inp:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,181,174,.15)}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.time{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.85rem;cursor:pointer}
+.time.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.summary{background:#f2f8fa;border:1px dashed #bfe9e6;border-radius:16px;padding:14px;margin:16px 0;font-size:.9rem}
+.summary .row2{display:flex;justify-content:space-between;padding:3px 0}
+.summary .total{font-weight:900;font-size:1.02rem;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.book{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 8px 18px rgba(11,31,58,.06)}
+.book .top{display:flex;gap:12px;align-items:center}
+.book .ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;color:#fff}
+.book b{font-size:.95rem}.book .meta{color:var(--muted);font-size:.8rem}
+.pill-st{margin-left:auto;font-size:.72rem;font-weight:900;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st-confirmed{background:#dcfce7;color:#15803d}.st-pending{background:#fef3c7;color:#b45309}.st-done{background:#e0e7ff;color:#4338ca}.st-cancelled{background:#fee2e2;color:#b91c1c}
+.book .acts{display:flex;gap:8px;margin-top:12px}
+.book .acts button{flex:1;border-radius:12px;padding:8px;font-weight:800;font-size:.83rem;border:1.5px solid var(--line);background:#fff}
+.book .acts button.danger{color:#b91c1c;border-color:#fecaca}
+.avatar{width:84px;height:84px;border-radius:50%;margin:8px auto 10px;display:grid;place-items:center;font-size:2rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--teal),var(--violet));box-shadow:0 16px 32px rgba(124,58,237,.35)}
+.menu-item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;font-weight:800;font-size:.93rem}
+.menu-item span{margin-left:auto;color:var(--muted)}
+.bottomnav{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(11,31,58,.94);backdrop-filter:blur(12px);border-radius:24px;display:flex;padding:8px;box-shadow:0 20px 40px rgba(11,31,58,.4);z-index:6}
+.bottomnav button{flex:1;background:none;border:0;color:#9db4cc;font-weight:800;font-size:.72rem;padding:8px 2px;border-radius:17px;transition:.2s}
+.bottomnav button .nic{display:block;font-size:1.18rem;line-height:1.15}
+.bottomnav button.active{background:linear-gradient(90deg,var(--teal),#2563eb);color:#fff}
+.toastx{position:absolute;left:20px;right:20px;bottom:96px;background:#0b1f3a;color:#fff;border-radius:16px;padding:13px 16px;font-weight:700;font-size:.88rem;box-shadow:0 18px 36px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s;z-index:9;text-align:center}
+.toastx.show{opacity:1;transform:none}
+.confirm-ic{width:92px;height:92px;border-radius:50%;margin:18px auto 12px;display:grid;place-items:center;font-size:2.6rem;color:#fff;background:linear-gradient(135deg,#22c55e,var(--teal));box-shadow:0 20px 40px rgba(34,197,94,.4);animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+footer{text-align:center;color:var(--muted);padding:0 18px 44px;font-size:.9rem}
+@media(max-width:1020px){.stage{grid-template-columns:1fr}.phone-wrap{order:-1;position:static}.panel{max-width:640px;margin:auto;width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+ <a class="logo" href="../../"><span class="mark">🏠</span><span>HomEase<small>Domestic Help Marketplace</small></span></a>
+ <span class="badge-tech">Flutter · Dart</span><span class="badge-tech">Firebase</span><span class="badge-tech">HTML5 · CSS3 · JavaScript · Bootstrap 5</span>
+ <a class="back" href="../../">← Portfolio</a>
+</div></header>
+
+<section class="hero">
+ <span class="pill">📱 Interactive App Demo · Sample Data</span>
+ <h1>HomEase — <span class="grad">Domestic Help, With Dignity &amp; Trust</span></h1>
+ <p>HomEase connects households in Pakistan with skilled domestic workers. Create a bid, a worker accepts or declines by choice and availability — with fair wages, formal contracts, reviews and secure payments. Try the live demo below.</p>
+</section>
+
+<main class="stage">
+ <!-- left panel -->
+ <aside class="panel">
+  <h2><span class="dot">●</span> Three Modules</h2>
+  <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#0fb5ae,#2563eb)">🏠</div><div><b>Client Module</b><span>Households create an account by email or phone, post a bid / request and hire with confidence.</span></div></div>
+  <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#f59e0b,#f0657a)">🧑‍🍳</div><div><b>Worker Module</b><span>Domestic workers build a profile, set availability and accept or decline bids by their own choice.</span></div></div>
+  <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#7c3aed,#2563eb)">🤝</div><div><b>HomEase Agent Module</b><span>Agents verify workers, support matching and keep the process transparent for both sides.</span></div></div>
+  <h2 style="margin-top:22px"><span class="dot">●</span> Why HomEase</h2>
+  <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#22c55e,#0fb5ae)">⚖️</div><div><b>Fair Wages &amp; Dignity</b><span>Clear agreed pay and respectful treatment for domestic workers.</span></div></div>
+  <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#7c3aed)">📝</div><div><b>Contracts &amp; Secure Payments</b><span>Formal work agreements, direct communication and safe payment records.</span></div></div>
+  <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#f59e0b,#f97316)">⭐</div><div><b>Reviews, Ratings &amp; Language Access</b><span>Trusted matching with reviews and easy language accessibility.</span></div></div>
+  <h2 style="margin-top:22px"><span class="dot">●</span> Tech Stack</h2>
+  <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span><span class="chip">Android Studio</span><span class="chip">VS Code</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Bootstrap 5</span></div>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:14px">Final Year Project — BS Information Technology, Lahore Garrison University. By <b>Nabila Iftikhar</b>.</p>
+ </aside>
+
+ <!-- phone -->
+ <div class="phone-wrap"><div class="phone"><div class="screen">
+  <div class="statusbar"><span id="clock">9:41</span><span>📶 📡 🔋</span></div>
+  <div class="apphead" id="appHead">
+   <div class="hello" id="helloTxt">Assalam-o-Alaikum 👋</div>
+   <h3 id="headTitle">What service do you need?</h3>
+   <div class="searchbox" id="searchRow">
+    <input id="q" type="search" placeholder="Search cooking, cleaning, care…" aria-label="Search services">
+    <select id="catFilter" aria-label="Filter category">
+     <option value="all">All</option><option value="Cooking">Cooking</option><option value="Cleaning">Cleaning</option><option value="Care">Care</option><option value="Home Help">Home Help</option>
+    </select>
+   </div>
+  </div>
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+   <div class="offer"><b>⚖️ Fair wages, dignified work</b><span>Transparent bids · Formal contracts · Secure payments</span></div>
+   <h4>Domestic Help Services</h4>
+   <div class="grid" id="svcGrid"></div>
+   <div class="empty" id="svcEmpty" style="display:none">🔍 No service found.<br>Try another search.</div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="view" id="view-detail">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('home')">← Back</button>
+   <div class="detail-hero" id="detailHero"></div>
+   <h4>Choose Work Type</h4>
+   <div id="pkgList"></div>
+   <button class="btn-main" onclick="openBooking()">Create Bid →</button>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="view" id="view-booking">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('detail')">← Back</button>
+   <h4>📣 Create Your Bid</h4>
+   <label class="f" for="bkName">Your Name</label><input class="inp" id="bkName" placeholder="e.g. Nabila Iftikhar">
+   <label class="f" for="bkPhone">Phone</label><input class="inp" id="bkPhone" placeholder="03XX-XXXXXXX">
+   <label class="f" for="bkDate">Date</label><input class="inp" id="bkDate" type="date">
+   <label class="f">Time Slot</label>
+   <div class="times" id="timeSlots"></div>
+   <label class="f" for="bkAddr">Home Address</label><input class="inp" id="bkAddr" placeholder="House, street, area, city">
+   <label class="f" for="bkWage">Your Offered Wage (PKR / month)</label><input class="inp" id="bkWage" type="number" min="5000" step="500" placeholder="e.g. 35000">
+   <label class="f" for="bkNote">Message to Worker (optional)</label><input class="inp" id="bkNote" placeholder="Timings, duties, family size…">
+   <div class="summary" id="bkSummary"></div>
+   <button class="btn-main" onclick="confirmBooking()">Send Bid to Worker ✓</button>
+  </section>
+
+  <!-- CONFIRM -->
+  <section class="view" id="view-confirm" style="text-align:center">
+   <div class="confirm-ic">✓</div>
+   <h4 style="font-size:1.25rem">Bid Sent!</h4>
+   <p style="color:var(--muted)" id="confirmTxt"></p>
+   <div class="summary" id="confirmSummary" style="text-align:left"></div>
+   <p style="color:var(--muted);font-size:.88rem">Demo simulation — see the worker response:</p><div style="display:flex;gap:10px"><button class="btn-main" onclick="respondBid(true)">✓ Worker Accepts</button><button class="btn-ghost" onclick="respondBid(false)">✕ Worker Declines</button></div><button class="btn-main" style="margin-top:10px" onclick="show('bookings')">View My Bids</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="show('home')">Create Another Bid</button>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="view" id="view-bookings">
+   <h4>🧾 My Bids &amp; Contracts</h4>
+   <div id="bookingList"></div>
+   <div class="empty" id="bookingEmpty" style="display:none">📭 No bids yet.<br>Create a bid from Home.</div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="view-profile">
+   <div id="loginBox">
+    <div class="avatar">🏠</div>
+    <h4 style="text-align:center">Welcome to HomEase</h4>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem">Login with email or phone to manage your bids</p>
+    <label class="f" for="loginEmail">Email</label><input class="inp" id="loginEmail" type="email" placeholder="you@example.com">
+    <label class="f" for="loginPass">Password</label><input class="inp" id="loginPass" type="password" placeholder="••••••••">
+    <button class="btn-main" style="margin-top:16px" onclick="doLogin()">Login</button>
+    <button class="btn-ghost" style="margin-top:10px" onclick="doLogin(true)">Continue as Guest</button>
+   </div>
+   <div id="profileBox" style="display:none">
+    <div class="avatar" id="avatarTxt">N</div>
+    <h4 style="text-align:center" id="profileName">Guest User</h4>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem" id="profileEmail">guest@homease.demo</p>
+    <div class="menu-item">🧾 My Bids <span id="menuCount">0 ›</span></div>
+    <div class="menu-item">📝 My Contracts <span>›</span></div>
+    <div class="menu-item">⭐ My Reviews <span>›</span></div>
+    <div class="menu-item">🔔 Notifications <span>›</span></div>
+    <div class="menu-item">⚙️ Settings <span>›</span></div>
+    <button class="btn-ghost" style="margin-top:8px;color:#b91c1c" onclick="doLogout()">Logout</button>
+   </div>
+  </section>
+
+  <div class="toastx" id="toast"></div>
+  <nav class="bottomnav" id="bottomNav">
+   <button data-nav="home" class="active" onclick="show('home')"><span class="nic">🏠</span>Home</button>
+   <button data-nav="bookings" onclick="show('bookings')"><span class="nic">🧾</span>My Bids</button>
+   <button data-nav="profile" onclick="show('profile')"><span class="nic">👤</span>Profile</button>
+  </nav>
+ </div></div></div>
+
+ <!-- right panel -->
+ <aside class="panel">
+  <h2><span class="dot">●</span> How It Works</h2>
+  <div class="shot" style="background:linear-gradient(120deg,#0fb5ae,#2563eb)"><b>1 · Client Creates a Bid</b><span>Service, schedule, area and offered wage in one request.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#f59e0b,#f0657a)"><b>2 · Worker Decides</b><span>The worker accepts or declines based on choice and availability.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#7c3aed,#2563eb)"><b>3 · Match &amp; Communicate</b><span>Smart matching, direct chat and agent support.</span></div>
+  <div class="shot" style="background:linear-gradient(120deg,#22c55e,#0fb5ae)"><b>4 · Contract &amp; Payment</b><span>Formal contract, secure payment and review after work.</span></div>
+  <h2 style="margin-top:22px"><span class="dot">●</span> Firebase Data Design</h2>
+  <div class="sql">users/{id}: role, name, phone, email
+workers/{id}: skills, rating, area,
+  availability, languages
+bids/{id}: clientId, workerId, service,
+  wage, schedule, status
+contracts/{id}: bidId, terms, pay
+reviews/{id}: rating, comment
+payments/{id}: amount, status</div>
+  <div class="chips" style="margin-top:14px"><span class="chip">clients</span><span class="chip">workers</span><span class="chip">agents</span><span class="chip">bids</span><span class="chip">contracts</span><span class="chip">reviews</span></div>
+ </aside>
+</main>
+
+<footer>HomEase demo with sample data — app concept &amp; design by <b>Nabila Iftikhar</b> · <a href="../../">Back to Portfolio</a> · <a href="https://github.com/nabila-iftikhar" target="_blank" rel="noopener">GitHub</a></footer>
+
+<script>
+var SERVICES=[
+ {id:1,name:"Cooking",cat:"Cooking",icon:"🧑‍🍳",color:"linear-gradient(135deg,#f59e0b,#f0657a)",price:35000,rating:4.9,jobs:320,provider:"Ayesha K.",exp:"6 yrs experience",lang:"Urdu · Punjabi",desc:"Daily home cooking — desi meals, roti, rice and kitchen management by an experienced home cook."},
+ {id:2,name:"House Cleaning",cat:"Cleaning",icon:"🧹",color:"linear-gradient(135deg,#0fb5ae,#2563eb)",price:30000,rating:4.8,jobs:540,provider:"Fatima S.",exp:"5 yrs experience",lang:"Urdu",desc:"Complete household cleaning and management — rooms, kitchen, bathrooms and daily upkeep."},
+ {id:3,name:"Babysitting",cat:"Care",icon:"👶",color:"linear-gradient(135deg,#f0657a,#7c3aed)",price:40000,rating:5.0,jobs:210,provider:"Maryam A.",exp:"7 yrs experience",lang:"Urdu · English (basic)",desc:"Loving, responsible childcare at home — feeding, play, school preparation and safety."},
+ {id:4,name:"Elder Care",cat:"Care",icon:"🤲",color:"linear-gradient(135deg,#22c55e,#0fb5ae)",price:45000,rating:4.9,jobs:180,provider:"Shazia R.",exp:"8 yrs experience",lang:"Urdu · Punjabi",desc:"Respectful care for elders — companionship, medicine reminders, meals and daily support."},
+ {id:5,name:"Laundry & Ironing",cat:"Home Help",icon:"👕",color:"linear-gradient(135deg,#0ea5e9,#2563eb)",price:20000,rating:4.7,jobs:390,provider:"Nazia B.",exp:"4 yrs experience",lang:"Urdu",desc:"Washing, drying, folding and ironing with careful handling of family clothes."},
+ {id:6,name:"Full-time House Help",cat:"Home Help",icon:"🏠",color:"linear-gradient(135deg,#7c3aed,#2563eb)",price:50000,rating:4.9,jobs:260,provider:"Saima T.",exp:"9 yrs experience",lang:"Urdu · Punjabi",desc:"Complete household support — cleaning, kitchen help and daily home management."},
+ {id:7,name:"Kitchen Helper",cat:"Cooking",icon:"🍳",color:"linear-gradient(135deg,#f97316,#f59e0b)",price:25000,rating:4.8,jobs:300,provider:"Hina M.",exp:"3 yrs experience",lang:"Urdu",desc:"Kitchen assistance — cutting, preparation, dishwashing and keeping the kitchen organised."},
+ {id:8,name:"Deep Cleaning",cat:"Cleaning",icon:"✨",color:"linear-gradient(135deg,#2563eb,#7c3aed)",price:15000,rating:4.8,jobs:450,provider:"Rabia N.",exp:"5 yrs experience",lang:"Urdu",desc:"One-time deep cleaning for the full home — perfect before events or moving in."}
+];
+var PACKAGES=[
+ {name:"Part-time",desc:"Few hours daily, agreed schedule",mult:0.7},
+ {name:"Full-time",desc:"Full working day at your home",mult:1},
+ {name:"Live-in",desc:"Stays at home, room & food included",mult:1.3}
+];
+var TIMES=["8:00 AM","10:00 AM","12:00 PM","2:00 PM","4:00 PM","6:00 PM"];
+var current=null,selPkg=1,selTime=TIMES[0],user=null,lastBid=null;
+var bookings=[
+ {id:"HE-1024",svc:SERVICES[0],pkg:"Full-time",date:"Tomorrow",time:"8:00 AM",addr:"Sample area, Lahore",total:35000,status:"Accepted"},
+ {id:"HE-1018",svc:SERVICES[1],pkg:"Part-time",date:"Last week",time:"10:00 AM",addr:"Sample area, Lahore",total:21000,status:"Completed"}
+];
+function money(n){return "PKR "+Math.round(n).toLocaleString("en-PK");}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function show(view){
+ document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
+ document.getElementById("view-"+view).classList.add("active");
+ document.querySelectorAll("#bottomNav button").forEach(function(b){
+   b.classList.toggle("active",b.dataset.nav===view||(view==="detail"&&b.dataset.nav==="home")||(view==="booking"&&b.dataset.nav==="home")||(view==="confirm"&&b.dataset.nav==="bookings"));
+ });
+ document.getElementById("searchRow").style.display=(view==="home")?"flex":"none";
+ var titles={home:"What help do you need?",detail:"Worker Profile",booking:"Create Your Bid",confirm:"Bid Sent 🎉",bookings:"My Bids & Contracts",profile:"My Profile"};
+ document.getElementById("headTitle").textContent=titles[view]||titles.home;
+ if(view==="bookings")renderBookings();
+}
+function renderServices(){
+ var q=document.getElementById("q").value.toLowerCase(),cat=document.getElementById("catFilter").value;
+ var list=SERVICES.filter(function(s){return (cat==="all"||s.cat===cat)&&(s.name.toLowerCase().indexOf(q)>-1||s.cat.toLowerCase().indexOf(q)>-1);});
+ document.getElementById("svcGrid").innerHTML=list.map(function(s){
+  return '<div class="svc" onclick="openService('+s.id+')"><div class="ic" style="background:'+s.color+'">'+s.icon+'</div><b>'+s.name+'</b><div class="meta">👤 '+s.provider+' · '+s.exp+'</div><div class="meta"><span class="stars">★ '+s.rating+'</span> · '+s.jobs+' homes</div><div class="price">From '+money(s.price)+'/mo</div></div>';
+ }).join("");
+ document.getElementById("svcEmpty").style.display=list.length?"none":"block";
+}
+function openService(id){
+ current=SERVICES.filter(function(s){return s.id===id;})[0];selPkg=1;
+ document.getElementById("detailHero").style.background=current.color;
+ document.getElementById("detailHero").innerHTML='<div class="ic">'+current.icon+'</div><h4>'+current.name+'</h4><div>★ '+current.rating+' · '+current.jobs+' homes served</div><p style="opacity:.92;margin:10px 0 4px;font-size:.92rem">'+current.desc+'</p><div style="font-weight:800">👤 '+current.provider+' · '+current.exp+'</div><div style="opacity:.92;font-size:.88rem">🗣️ '+current.lang+' · ✓ Verified by HomEase Agent</div>';
+ renderPkgs();show("detail");
+}
+function renderPkgs(){
+ document.getElementById("pkgList").innerHTML=PACKAGES.map(function(p,i){
+  return '<div class="pkg'+(i===selPkg?" sel":"")+'" onclick="selPkg='+i+';renderPkgs()"><div><b>'+p.name+'</b><span>'+p.desc+'</span></div><div class="p">'+money(current.price*p.mult)+'</div></div>';
+ }).join("");
+}
+function totals(){
+ var wageEl=document.getElementById("bkWage"),wage=wageEl?parseFloat(wageEl.value):0;
+ var base=(wage&&wage>0)?wage:Math.round(current.price*PACKAGES[selPkg].mult);
+ return {base:base,visit:0,discount:0,total:base};
+}
+function openBooking(){
+ if(!current)return;
+ document.getElementById("timeSlots").innerHTML=TIMES.map(function(t){
+  return '<button type="button" class="time'+(t===selTime?" sel":"")+'" onclick="selTime=\''+t+'\';openBooking()">'+t+'</button>';
+ }).join("");
+ var d=new Date();d.setDate(d.getDate()+1);
+ var iso=d.toISOString().slice(0,10),dateEl=document.getElementById("bkDate");
+ if(!dateEl.value)dateEl.value=iso;dateEl.min=new Date().toISOString().slice(0,10);
+ var t=totals();
+ document.getElementById("bkSummary").innerHTML=
+  '<div class="row2"><span>'+current.icon+' '+current.name+' · '+PACKAGES[selPkg].name+'</span><b>'+money(t.base)+'</b></div>'+
+  
+  '<div class="row2"><span>Contract & secure payment</span><span style="color:#15803d">Included ✓</span></div>'+
+  '<div class="row2 total"><span>Offered wage / month</span><span>'+money(t.total)+'</span></div><div style="color:var(--muted);font-size:.82rem;margin-top:6px">⚖️ Fair wage agreed in a formal contract. The worker may accept or decline your bid.</div>';
+ show("booking");
+}
+function confirmBooking(){
+ var name=document.getElementById("bkName").value.trim(),
+     phone=document.getElementById("bkPhone").value.trim(),
+     date=document.getElementById("bkDate").value,
+     addr=document.getElementById("bkAddr").value.trim();
+ if(!name||!phone||!date||!addr){toast("⚠️ Please fill name, phone, date and address.");return;}
+ var t=totals(),id="HE-"+Math.floor(1000+Math.random()*9000);
+ lastBid={id:id,svc:current,pkg:PACKAGES[selPkg].name,date:date,time:selTime,addr:addr,total:t.total,status:"Pending"};bookings.unshift(lastBid);
+ document.getElementById("confirmTxt").textContent="Thanks "+name+"! Your bid was sent to "+current.provider+". She can accept or decline based on her choice and availability.";
+ document.getElementById("confirmSummary").innerHTML=
+  '<div class="row2"><span>Bid ID</span><b>'+id+'</b></div>'+
+  '<div class="row2"><span>Service</span><span>'+current.name+' · '+PACKAGES[selPkg].name+'</span></div>'+
+  '<div class="row2"><span>When</span><span>'+date+' · '+selTime+'</span></div>'+
+  '<div class="row2"><span>Where</span><span>'+addr+'</span></div>'+
+  '<div class="row2 total"><span>Offered wage / month</span><span>'+money(t.total)+'</span></div>';
+ show("confirm");toast("📣 Bid sent: "+id);
+}
+function renderBookings(){
+ document.getElementById("bookingList").innerHTML=bookings.map(function(b,i){
+  var cls=(b.status==="Accepted"||b.status==="Confirmed")?"st-confirmed":b.status==="Completed"?"st-done":(b.status==="Cancelled"||b.status==="Declined")?"st-cancelled":"st-pending";
+  return '<div class="book"><div class="top"><div class="ic" style="background:'+b.svc.color+'">'+b.svc.icon+'</div><div><b>'+b.svc.name+'</b><div class="meta">'+b.id+' · '+b.pkg+'</div><div class="meta">📅 '+b.date+' · '+b.time+'</div><div class="meta">📍 '+b.addr+'</div></div><span class="pill-st '+cls+'">'+b.status+'</span></div>'+
+  '<div class="acts"><button onclick="toast(\'💰 Wage: '+money(b.total)+'/month\')">Wage: '+money(b.total)+'/mo</button>'+
+  (b.status==="Pending"?'<button onclick="respondBidAt('+i+',true)">✓ Accept</button><button class="danger" onclick="respondBidAt('+i+',false)">✕ Decline</button>':b.status==="Accepted"?'<button class="danger" onclick="cancelBooking('+i+')">Cancel Contract</button>':'<button onclick="openService('+b.svc.id+')">Create Bid Again</button>')+'</div></div>';
+ }).join("");
+ document.getElementById("bookingEmpty").style.display=bookings.length?"none":"block";
+ document.getElementById("menuCount").textContent=bookings.length+" ›";
+}
+function cancelBooking(i){bookings[i].status="Cancelled";renderBookings();toast("Contract cancelled.");}
+function respondBid(accept){if(!lastBid){toast("Create a bid first.");return;}lastBid.status=accept?"Accepted":"Declined";renderBookings();toast(accept?"🎉 Worker accepted your bid! Contract ready.":"Worker declined. Try another worker.");show("bookings");}
+function respondBidAt(i,accept){bookings[i].status=accept?"Accepted":"Declined";renderBookings();toast(accept?"🎉 Bid accepted — contract ready.":"Bid declined by worker.");}
+function doLogin(guest){
+ var email=document.getElementById("loginEmail").value.trim();
+ if(!guest&&(!email||email.indexOf("@")<0)){toast("⚠️ Enter a valid email to login.");return;}
+ user=guest?"Guest User":email.split("@")[0].replace(/[._-]/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("profileBox").style.display="block";
+ document.getElementById("profileName").textContent=user;
+ document.getElementById("profileEmail").textContent=guest?"guest@homease.demo":email;
+ document.getElementById("avatarTxt").textContent=user.charAt(0).toUpperCase();
+ document.getElementById("helloTxt").textContent="Assalam-o-Alaikum, "+user+" 👋";
+ renderBookings();toast("✅ Welcome, "+user+"!");
+}
+function doLogout(){
+ user=null;
+ document.getElementById("loginBox").style.display="block";
+ document.getElementById("profileBox").style.display="none";
+ document.getElementById("helloTxt").textContent="Assalam-o-Alaikum 👋";
+ toast("Logged out. See you soon!");
+}
+document.getElementById("q").addEventListener("input",renderServices);
+document.getElementById("catFilter").addEventListener("change",renderServices);
+(function(){var d=new Date(),h=d.getHours()%12||12,m=("0"+d.getMinutes()).slice(-2);document.getElementById("clock").textContent=h+":"+m;})();
+document.getElementById("bkWage").addEventListener("input",function(){if(current&&document.getElementById("view-booking").classList.contains("active")){var v=this.value;openBooking();this.value=v;}});
+renderServices();renderBookings();
+</script>
+</body>
+</html>
