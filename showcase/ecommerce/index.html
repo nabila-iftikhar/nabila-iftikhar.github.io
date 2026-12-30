@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopSphere — Smart E-commerce Store | Nabila Iftikhar</title><meta name="description" content="ShopSphere Smart E-commerce Store — demo website by Nabila Iftikhar, HTML5 CSS3 JavaScript Bootstrap.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>:root{--brand:#7c3aed;--brand2:#db2777;--dark:#1e1033;--accent:#f9a8d4;--glow:rgba(219,39,119,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202b;background:#f6f8fc}
+a{text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.86);border-bottom:1px solid rgba(0,0,0,.07)}
+.navin{display:flex;align-items:center;gap:22px;padding:14px 20px;max-width:1180px;margin:auto}
+.logo{font-weight:900;font-size:1.35rem;color:var(--dark)}.logo b{color:var(--brand)}
+.links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}.links a{color:#334155;font-weight:650}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff!important;font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:0 10px 24px var(--glow);transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:#fff;color:var(--dark)!important;border:1px solid #e2e8f0;box-shadow:none}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--dark),var(--brand) 65%,var(--brand2));color:#fff;padding:84px 0 72px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(10px);opacity:.5}
+.hero:before{width:420px;height:420px;background:var(--brand2);right:-120px;top:-160px}.hero:after{width:300px;height:300px;background:#fff3;left:-80px;bottom:-150px}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.pill{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.05;margin:18px 0}h1 span{background:linear-gradient(90deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.13rem;line-height:1.65;color:#ffffffde;max-width:620px}
+.searchbar{display:flex;gap:10px;background:#fff;padding:8px;border-radius:999px;margin-top:26px;max-width:580px;box-shadow:0 18px 40px #0003}
+.searchbar input{flex:1;border:0;outline:0;padding:10px 14px;font-size:1rem;min-width:0}
+.herocard{background:#ffffff1f;border:1px solid #ffffff45;border-radius:26px;padding:26px;backdrop-filter:blur(12px);box-shadow:0 24px 50px #0003}
+.herocard h3{margin-top:0}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:#ffffff22;border-radius:18px;padding:16px}.stat b{font-size:1.7rem;display:block}
+section{padding:68px 0}.kicker{color:var(--brand);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+h2.title{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:8px 0 10px}.sub{color:#64748b;max-width:720px;line-height:1.65}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.chip{border:1px solid #e2e8f0;background:#fff;padding:10px 18px;border-radius:999px;font-weight:750;cursor:pointer}
+.chip.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 36px rgba(15,23,42,.09);transition:.3s;border:1px solid #eef2f7}
+.card:hover{transform:translateY(-7px);box-shadow:0 24px 48px var(--glow)}
+.visual{height:170px;position:relative;display:grid;place-items:center;font-size:4.2rem}
+.badge{position:absolute;top:14px;left:14px;background:#fffffff0;padding:6px 12px;border-radius:999px;font-weight:850;font-size:.78rem;color:var(--dark)}
+.cardbody{padding:20px}.cardbody h3{margin:0 0 8px}.meta{color:#64748b;font-size:.92rem;line-height:1.55}
+.price{font-size:1.3rem;font-weight:900;color:var(--brand)}.old{text-decoration:line-through;color:#94a3b8;font-size:.95rem;margin-left:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.feat .card{padding:24px}.feat .ic{font-size:2rem}
+.alt{background:linear-gradient(180deg,#fff,#eef4ff)}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.quote{background:#fff;padding:26px;border-radius:24px;box-shadow:0 14px 34px rgba(15,23,42,.08);line-height:1.65}
+.stars{color:#f59e0b;letter-spacing:2px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.plan{background:#fff;border-radius:26px;padding:30px;box-shadow:0 14px 36px rgba(15,23,42,.09)}
+.plan.hot{background:linear-gradient(160deg,var(--dark),var(--brand));color:#fff;transform:scale(1.03)}
+.plan li{margin:10px 0}
+.formbox{background:#fff;border-radius:28px;padding:32px;box-shadow:0 20px 46px rgba(15,23,42,.11);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.formbox .full{grid-column:1/-1}label{font-weight:750;font-size:.92rem}input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #e2e8f0;border-radius:14px;margin-top:7px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+footer{background:var(--dark);color:#dbe7f5;padding:52px 0 30px}footer a{color:#fff}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.drawer{position:fixed;right:-420px;top:0;width:min(400px,92vw);height:100dvh;background:#fff;z-index:90;box-shadow:-20px 0 50px #0003;transition:.35s;padding:24px;overflow:auto}
+.drawer.open{right:0}.cartitem{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #eef2f7}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-weight:900}
+.modalbg{position:fixed;inset:0;background:#0f172acc;z-index:95;display:none;place-items:center;padding:18px}.modalbg.open{display:grid}
+.modal{background:#fff;border-radius:26px;max-width:560px;width:100%;padding:30px;max-height:90dvh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--dark);color:#fff;padding:15px 24px;border-radius:999px;font-weight:750;z-index:120;transition:.35s;box-shadow:0 18px 40px #0004;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.demo{background:var(--dark);color:#fff;text-align:center;padding:10px;font-size:.9rem}
+@media(max-width:900px){.hero .wrap,.formbox{grid-template-columns:1fr}.grid,.testi,.plans{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:560px){.grid,.testi,.plans,.feat,.fgrid{grid-template-columns:1fr}.searchbar{flex-direction:column;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="demo">Demo website with sample data — designed &amp; built by Nabila Iftikhar · HTML5 · CSS3 · JavaScript · Bootstrap 5</div>
+<nav><div class="navin"><a class="logo" href="#top">🛍️ <b>ShopSphere</b></a><div class="links"><a href="#explore">Explore</a><a href="#features">Why Us</a><a href="#plans">Membership</a><a href="#reviews">Reviews</a><a href="#book">Contact</a><a href="../../">← Portfolio</a></div><button class="btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></nav>
+<header class="hero" id="top"><div class="wrap"><div><span class="pill">✨ Smart shopping, delivered fast</span><h1>Shop smarter with <span>ShopSphere</span></h1><p class="lead">Discover quality products, honest prices and fast delivery — electronics, fashion, home essentials and more, all in one beautiful store.</p>
+<div class="searchbar"><input id="search" placeholder="Search products… e.g. headphones" aria-label="Search"><a class="btn" href="#explore">Search</a></div></div>
+<div class="herocard"><h3>Today at ShopSphere</h3><div class="statgrid"><div class="stat"><b data-count="12+">12+</b>Featured products</div><div class="stat"><b data-count="4.9★">4.9★</b>Customer rating</div><div class="stat"><b data-count="24h">24h</b>Fast dispatch</div><div class="stat"><b data-count="7-day">7-day</b>Easy returns</div></div><p>🔥 Deals up to 40% off this week. Free delivery on orders over PKR 5,000.</p></div></div></header>
+<section id="explore"><div class="wrap"><p class="kicker">Shop</p><h2 class="title">Featured Products</h2><p class="sub">Filter by category or search — add to cart and checkout in seconds (demo).</p>
+<div class="filters" id="filters"><button class="chip active" data-f="All">All</button><button class="chip" data-f="Electronics">Electronics</button><button class="chip" data-f="Fashion">Fashion</button><button class="chip" data-f="Home">Home</button><button class="chip" data-f="Beauty">Beauty</button></div><div class="grid" id="grid"></div><p class="sub" id="empty" style="display:none;margin-top:20px">No results found. Try another search.</p></div></section>
+<section class="alt"><div class="wrap"><p class="kicker">Deals</p><h2 class="title">This week only</h2><div class="feat" style="margin-top:26px"><div class="card reveal"><div class="ic">🔥</div><h3>Up to 40% Off</h3><p class="meta">Electronics fest — headphones, watches and cameras.</p></div><div class="card reveal"><div class="ic">🚚</div><h3>Free Delivery</h3><p class="meta">On all orders over PKR 5,000, nationwide.</p></div><div class="card reveal"><div class="ic">🎁</div><h3>Bundle &amp; Save</h3><p class="meta">Buy 2 fashion items, get the 3rd at half price.</p></div><div class="card reveal"><div class="ic">⭐</div><h3>Plus Members</h3><p class="meta">Extra 10% off every deal, every day.</p></div></div></div></section>
+<section id="features" class="alt"><div class="wrap"><p class="kicker">Why choose us</p><h2 class="title">Shopping made easy</h2><div class="feat" style="margin-top:30px"><div class="card reveal"><div class="ic">🚚</div><h3>Fast Delivery</h3><p class="meta">Dispatched within 24 hours, tracked to your door.</p></div><div class="card reveal"><div class="ic">🛡️</div><h3>Secure Payments</h3><p class="meta">Card, cash on delivery and mobile wallets.</p></div><div class="card reveal"><div class="ic">↩️</div><h3>Easy Returns</h3><p class="meta">7-day hassle-free returns, no questions asked.</p></div><div class="card reveal"><div class="ic">🎧</div><h3>24/7 Support</h3><p class="meta">Real humans ready to help, day and night.</p></div></div></div></section>
+<section id="plans"><div class="wrap"><p class="kicker">Membership</p><h2 class="title">ShopSphere Plus plans</h2><div class="plans" style="margin-top:30px"><div class="plan reveal"><h3>Basic</h3><div class="price">Free</div><ul><li>Standard delivery</li><li>Member prices</li><li>Order tracking</li></ul><button class="btn" onclick="toast('Basic selected — demo checkout')">Choose Basic</button></div><div class="plan hot reveal"><h3>Plus</h3><div class="price">PKR 499/mo</div><ul><li>Free delivery</li><li>Extra 10% off deals</li><li>Priority support</li><li>Early sale access</li></ul><button class="btn" onclick="toast('Plus selected — demo checkout')">Choose Plus</button></div><div class="plan reveal"><h3>Premium</h3><div class="price">PKR 999/mo</div><ul><li>Everything in Plus</li><li>Same-day delivery</li><li>Exclusive launches</li><li>Dedicated manager</li></ul><button class="btn" onclick="toast('Premium selected — demo checkout')">Choose Premium</button></div></div></div></section>
+<section id="reviews" class="alt"><div class="wrap"><p class="kicker">Reviews</p><h2 class="title">Loved by customers</h2><div class="testi" style="margin-top:30px"><div class="quote reveal"><div class="stars">★★★★★</div><p>“Ordered headphones on Monday, delivered Wednesday. Quality is excellent!”</p><b>Ayesha K.</b><div class="meta">Lahore</div></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“Best prices I found online, and returns were painless.”</p><b>Bilal R.</b><div class="meta">Karachi</div></div><div class="quote reveal"><div class="stars">★★★★★</div><p>“The app-like website makes shopping so easy.”</p><b>Fatima S.</b><div class="meta">Islamabad</div></div></div></div></section>
+<section id="book"><div class="wrap"><p class="kicker">Contact</p><h2 class="title">Need help with an order?</h2><p class="sub">Send us a message and our team will reply within one working day.</p>
+<form class="formbox" id="mainForm" novalidate style="margin-top:28px">
+<div><label>Full Name<input name="name" data-label="Full Name" required placeholder="Your name"></label></div>
+<div><label>Email<input type="email" name="email" data-label="Email" required placeholder="you@example.com"></label></div>
+<div><label>Phone<input name="phone" data-label="Phone" required placeholder="03xx xxxxxxx"></label></div><div><label>Topic<select name="topic" data-label="Topic" required><option value="">Select topic</option><option>Order help</option><option>Returns</option><option>Product question</option></select></label></div>
+<div class="full"><label>Message<textarea name="msg" rows="3" placeholder="Anything we should know?"></textarea></label></div>
+<div class="full" id="calcOut" style="font-weight:850;color:var(--brand)"></div>
+<div class="full"><button class="btn" type="submit" style="width:100%">Send Message</button></div></form></div></section>
+<footer><div class="wrap"><div class="fgrid"><div><h3>🛍️  ShopSphere</h3><p>Smart e-commerce store demo with product catalogue, filters, search and a working cart.</p></div>
+<div><h4>Explore</h4><p><a href="#explore">Browse</a><br><a href="#plans">Membership</a><br><a href="#reviews">Reviews</a></p></div>
+<div><h4>Company</h4><p>About<br>Careers<br>Support</p></div>
+<div><h4>Built by</h4><p>Nabila Iftikhar<br>IT Professional<br><a href="../../">Portfolio Website</a><br><a href="https://github.com/nabila-iftikhar">GitHub</a></p></div></div>
+<p style="margin-top:34px;opacity:.75">© 2026 ShopSphere demo · Sample data for demonstration · HTML5 · CSS3 · JavaScript · Bootstrap 5</p></div></footer>
+<aside class="drawer" id="drawer"><div class="row"><h2>🛒 Your Cart</h2><button class="chip" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div class="row"><b>Total</b><span class="price" id="cartTotal">PKR 0</span></div><button class="btn" style="width:100%;margin-top:18px" onclick="checkout()">Checkout Now</button></aside><div class="modalbg" id="modalbg"><div class="modal"><div class="row"><h2 id="mTitle"></h2><button class="chip" onclick="closeModal()">✕</button></div><div id="mBody"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const DATA=[{"id": 1, "name": "Wireless Noise-Cancel Headphones", "cat": "Electronics", "price": 8999, "old": 12999, "unit": "per piece", "icon": "\ud83c\udfa7", "meta": "Bluetooth 5.3, 40-hour battery, deep bass.", "badge": "-31% Deal", "rating": "4.9", "tags": ["Electronics"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#fde68a,#f59e0b)"}, {"id": 2, "name": "Smart Watch Series 9", "cat": "Electronics", "price": 12499, "old": 15999, "unit": "per piece", "icon": "\u231a", "meta": "Health tracking, AMOLED display, calls.", "badge": "Bestseller", "rating": "4.8", "tags": ["Electronics"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#a7f3d0,#059669)"}, {"id": 3, "name": "4K Action Camera", "cat": "Electronics", "price": 18999, "old": 0, "unit": "per piece", "icon": "\ud83d\udcf7", "meta": "Waterproof, stabilisation, dual screen.", "badge": "New", "rating": "4.7", "tags": ["Electronics"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#bfdbfe,#2563eb)"}, {"id": 4, "name": "Men's Premium Sneakers", "cat": "Fashion", "price": 6499, "old": 8999, "unit": "per pair", "icon": "\ud83d\udc5f", "meta": "Lightweight knit, all-day comfort sole.", "badge": "-28% Deal", "rating": "4.8", "tags": ["Fashion"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#fbcfe8,#db2777)"}, {"id": 5, "name": "Women's Summer Dress", "cat": "Fashion", "price": 3999, "old": 5499, "unit": "per piece", "icon": "\ud83d\udc57", "meta": "Breathable fabric, elegant floral print.", "badge": "Trending", "rating": "4.9", "tags": ["Fashion"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#ddd6fe,#7c3aed)"}, {"id": 6, "name": "Leather Handbag", "cat": "Fashion", "price": 7999, "old": 0, "unit": "per piece", "icon": "\ud83d\udc5c", "meta": "Genuine-look leather, spacious compartments.", "badge": "Premium", "rating": "4.9", "tags": ["Fashion"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#fed7aa,#ea580c)"}, {"id": 7, "name": "Air Fryer 5.5L", "cat": "Home", "price": 14999, "old": 19999, "unit": "per piece", "icon": "\ud83c\udf5f", "meta": "Oil-free cooking, 8 presets, easy clean.", "badge": "-25% Deal", "rating": "4.8", "tags": ["Home"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#fde68a,#f59e0b)"}, {"id": 8, "name": "Ceramic Dinner Set 16pc", "cat": "Home", "price": 5999, "old": 0, "unit": "per set", "icon": "\ud83c\udf7d\ufe0f", "meta": "Glossy ceramic, microwave safe.", "badge": "Home Pick", "rating": "4.7", "tags": ["Home"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#a7f3d0,#059669)"}, {"id": 9, "name": "Smart LED Lamp", "cat": "Home", "price": 3499, "old": 4999, "unit": "per piece", "icon": "\ud83d\udca1", "meta": "App control, warm-to-cool light, timer.", "badge": "Smart", "rating": "4.6", "tags": ["Home"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#bfdbfe,#2563eb)"}, {"id": 10, "name": "Vitamin C Serum", "cat": "Beauty", "price": 1899, "old": 2599, "unit": "30 ml", "icon": "\ud83e\uddf4", "meta": "Brightening glow serum for all skin types.", "badge": "-27% Deal", "rating": "4.8", "tags": ["Beauty"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#fbcfe8,#db2777)"}, {"id": 11, "name": "Matte Lipstick Set", "cat": "Beauty", "price": 1499, "old": 0, "unit": "set of 4", "icon": "\ud83d\udc84", "meta": "Long-lasting matte shades, vitamin E.", "badge": "Bestseller", "rating": "4.7", "tags": ["Beauty"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#ddd6fe,#7c3aed)"}, {"id": 12, "name": "Hair Dryer Pro", "cat": "Beauty", "price": 4999, "old": 6999, "unit": "per piece", "icon": "\ud83d\udca8", "meta": "Ionic fast-dry, cool shot, salon finish.", "badge": "Pro", "rating": "4.8", "tags": ["Beauty"], "detail": "", "action": "Add to Cart", "grad": "linear-gradient(135deg,#fed7aa,#ea580c)"}];const MODE="cart";let filter="All",cart={};
+const fmt=n=>"PKR "+Math.round(n).toLocaleString("en-PK");
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+function render(){const q=(document.getElementById("search").value||"").toLowerCase();
+ const list=DATA.filter(x=>(filter==="All"||x.cat===filter||x.tags.includes(filter))&&(x.name+" "+x.meta+" "+x.cat).toLowerCase().includes(q));
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ document.getElementById("grid").innerHTML=list.map(x=>`<article class="card reveal in"><div class="visual" style="background:${x.grad}"><span class="badge">${x.badge}</span>${x.icon}</div>
+ <div class="cardbody"><h3>${x.name}</h3><p class="meta">${x.meta}</p><div class="meta">⭐ ${x.rating} · ${x.cat}</div>
+ <div class="row"><span><span class="price">${fmt(x.price)}</span>${x.old?`<span class="old">${fmt(x.old)}</span>`:""}<div class="meta">${x.unit}</div></span>
+ ${MODE==="cart"?`<button class="btn" onclick="addCart(${x.id})">${x.action}</button>`:MODE==="estate"?`<button class="btn" onclick="detail(${x.id})">View Details</button>`:`<button class="btn" onclick="pick(${x.id})">Book Now</button>`}</div></div></article>`).join("")}
+document.getElementById("filters").addEventListener("click",e=>{if(!e.target.dataset.f)return;filter=e.target.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(c=>c.classList.toggle("active",c===e.target));render()});
+document.getElementById("search").addEventListener("input",render);
+function addCart(id){cart[id]=(cart[id]||0)+1;drawCart();toast(DATA.find(x=>x.id===id).name+" added")}
+function chQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];drawCart()}
+function drawCart(){const ids=Object.keys(cart);const el=document.getElementById("cartItems");if(!el)return;
+ document.getElementById("cartCount").textContent=ids.reduce((a,id)=>a+cart[id],0);
+ el.innerHTML=ids.length?ids.map(id=>{const x=DATA.find(y=>y.id==id);return `<div class="cartitem"><div><b>${x.name}</b><div class="meta">${fmt(x.price)}</div></div><div class="qty"><button onclick="chQty(${id},-1)">−</button> ${cart[id]} <button onclick="chQty(${id},1)">+</button></div><b>${fmt(x.price*cart[id])}</b></div>`}).join(""):"<p class='meta'>Your cart is empty.</p>";
+ document.getElementById("cartTotal").textContent=fmt(ids.reduce((a,id)=>a+DATA.find(y=>y.id==id).price*cart[id],0))}
+function openCart(){document.getElementById("drawer").classList.add("open")}function closeCart(){document.getElementById("drawer").classList.remove("open")}
+function checkout(){if(!Object.keys(cart).length)return toast("Cart is empty — add something first");cart={};drawCart();closeCart();toast("Order placed successfully (demo) — thank you!")}
+function detail(id){const x=DATA.find(y=>y.id===id);document.getElementById("mTitle").textContent=x.name;
+ document.getElementById("mBody").innerHTML=`<div class="visual" style="background:${x.grad};border-radius:18px">${x.icon}</div><p style="margin-top:16px">${x.meta}</p><p><b>${fmt(x.price)}</b> · ${x.unit}</p><p class="meta">${x.detail}</p><a class="btn" href="#book" onclick="closeModal()">Book a Visit</a>`;
+ document.getElementById("modalbg").classList.add("open")}
+function closeModal(){document.getElementById("modalbg").classList.remove("open")}
+function pick(id){const x=DATA.find(y=>y.id===id);const sel=document.getElementById("pkg");if(sel)sel.value=x.name;calc();document.getElementById("book").scrollIntoView({behavior:"smooth"});toast(x.name+" selected")}
+function calc(){const out=document.getElementById("calcOut");if(!out)return;}
+document.getElementById("mainForm").addEventListener("input",calc);
+document.getElementById("mainForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target;
+ for(const el of f.querySelectorAll("[required]")){if(!el.value.trim()){el.focus();return toast("Please fill: "+(el.dataset.label||el.name))}}
+ const em=f.querySelector("input[type=email]");if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){em.focus();return toast("Please enter a valid email")}
+ toast("Message sent — we will reply soon (demo)");f.reset();calc()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+render();drawCart();calc();
+</script></body></html>
