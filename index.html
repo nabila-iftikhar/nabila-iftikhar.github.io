@@ -103,6 +103,20 @@ h2.title{font-size:clamp(1.7rem,3.6vw,2.35rem);color:var(--navy);margin:8px 0 10
 .edu .ic svg{width:34px;height:34px}
 .edu h3{font-size:1.45rem}
 .edu p{color:#bcd9e8}
+
+.cert{position:relative;overflow:hidden;border-radius:28px;padding:44px;color:#fff;background:radial-gradient(560px 300px at 92% -10%,rgba(245,166,35,.55),transparent 60%),radial-gradient(520px 320px at -8% 115%,rgba(124,108,240,.5),transparent 62%),linear-gradient(125deg,#081a2e,#0d2b47 48%,#0a4a56);border:1px solid rgba(255,255,255,.18);box-shadow:0 28px 60px rgba(8,34,58,.32),0 0 0 1px rgba(15,181,174,.18),0 0 44px rgba(15,181,174,.22)}
+.cert::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);pointer-events:none}
+.cert-grid{position:relative;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.cert-badge{width:132px;height:132px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),transparent 46%),conic-gradient(from 210deg,#f5a623,#f0657a,#7c6cf0,#0fb5ae,#f5a623);box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 38px rgba(245,166,35,.42);border:3px solid rgba(255,255,255,.55)}
+.cert-badge svg{width:68px;height:68px;color:#fff;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.cert .cert-kicker{color:#ffd98a;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;font-size:.78rem}
+.cert h3{font-size:clamp(1.7rem,3.8vw,2.5rem);line-height:1.12;margin:8px 0 10px;background:linear-gradient(92deg,#fff,#b8ecea 55%,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert p{color:#cfe7f2;max-width:700px}
+.cert .tags{margin-top:20px}
+.cert .tag{background:rgba(255,255,255,.13);color:#eafffd;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:6px 15px;font-size:.83rem;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.cert:hover .cert-badge{transform:rotate(-4deg) scale(1.04)}
+.cert-badge{transition:.35s}
+@media(max-width:700px){.cert{padding:32px 24px}.cert-grid{grid-template-columns:1fr;justify-items:center;text-align:center}.cert .tags{justify-content:center}}
 .contact{margin:76px 0 80px;text-align:center;color:#fff;border-radius:28px;padding:58px 30px;background:radial-gradient(520px 260px at 85% 0%,rgba(56,189,248,.5),transparent 60%),linear-gradient(135deg,#0a4a56,var(--navy2) 60%,var(--navy));box-shadow:var(--shadow)}
 .contact h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:12px}
 .contact p{color:#c3dcea;max-width:600px;margin:0 auto 30px}
@@ -217,7 +231,7 @@ footer{background:linear-gradient(180deg,#0a223c,#051426)}
    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
    <ul class="navlinks" id="navlinks">
     <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
-    <li><a href="#showcase">Showcase</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+    <li><a href="#showcase">Showcase</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#certification">Certification</a></li><li><a href="#contact">Contact</a></li>
    </ul>
   </nav>
  </div>
@@ -254,7 +268,7 @@ footer{background:linear-gradient(180deg,#0a223c,#051426)}
 <section id="about">
  <div class="wrap">
   <p class="kicker">About Me</p><h2 class="title">Data, structured properly. Answers, clearly.</h2>
-  <p class="sub">BS Information Technology graduate from Lahore Garrison University, working as a Lab Instructor for Database Systems, Programming and IT labs at the University of South Asia, Lahore. My work sits where databases, data analysis and teaching meet: structuring data properly, querying it to answer real questions, and making sure the numbers are accurate before anyone decides on them.</p>
+  <p class="sub">BS Information Technology graduate from Lahore Garrison University, working as a Lab Instructor for Database Systems, Programming and IT labs at the University of South Asia, Lahore. My work sits where databases, data analysis and teaching meet: structuring data properly, querying it to answer real questions, and making sure the numbers are accurate before anyone decides on them. I am also <strong>certified in Web Development</strong>, building responsive, attractive websites with HTML5, CSS3, JavaScript and Bootstrap.</p>
   <div class="grid about-grid">
    <article class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#0d2b47,#0fb5ae)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg></div><h3>Database Design</h3><p>Normalised MySQL schemas with keys, relationships and integrity rules that keep data valid.</p></article>
    <article class="card reveal"><div class="ic" style="background:linear-gradient(135deg,#0a9d6e,#14c38e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Data Analysis</h3><p>SQL reporting queries and Excel dashboards that turn raw records into clear answers.</p></article>
@@ -271,7 +285,7 @@ footer{background:linear-gradient(180deg,#0a223c,#051426)}
   <div class="grid skills-grid">
    <article class="card reveal"><h3>Database</h3><p>Design, administration and querying of relational databases.</p><div class="tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">XAMPP</span><span class="tag">Schema Design</span><span class="tag">Joins &amp; Aggregation</span></div></article>
    <article class="card reveal"><h3>Data Analysis</h3><p>Reporting, dashboards and accuracy checking.</p><div class="tags"><span class="tag">Excel</span><span class="tag">Pivot Tables</span><span class="tag">SUMIFS / COUNTIFS</span><span class="tag">Data Cleaning</span><span class="tag">Office 365</span></div></article>
-   <article class="card reveal"><h3>Programming</h3><p>Application and web development fundamentals.</p><div class="tags"><span class="tag">Java</span><span class="tag">C++</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+   <article class="card reveal"><h3>Web Development</h3><p>Certified in Web Development — responsive, attractive websites and application fundamentals.</p><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Java</span><span class="tag">C++</span></div></article>
    <article class="card reveal"><h3>IT &amp; Networking</h3><p>Networking and systems fundamentals.</p><div class="tags"><span class="tag">DNS / DHCP</span><span class="tag">TCP/IP</span><span class="tag">Active Directory</span><span class="tag">AWS Basics</span></div></article>
   </div>
   <p class="learning"><strong>Currently learning:</strong> Python for data analysis and Power BI dashboards.</p>
@@ -396,7 +410,25 @@ footer{background:linear-gradient(180deg,#0a223c,#051426)}
   <p class="kicker">Education</p><h2 class="title">Academic background</h2>
   <div class="edu reveal">
    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4L2 9l10 5 10-5-10-5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></svg></div>
-   <div><h3>BS Information Technology</h3><p>Lahore Garrison University</p></div>
+   <div><h3>BS Information Technology</h3><p>Lahore Garrison University</p><p>Completed 2025</p></div>
+  </div>
+ </div>
+</section>
+
+
+<section id="certification">
+ <div class="wrap">
+  <p class="kicker">Certification</p><h2 class="title">Certified Web Developer</h2>
+  <div class="cert reveal">
+   <div class="cert-grid">
+    <div class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.6 14.2L7 21l5-2.6L17 21l-1.6-6.8"/><path d="M9.2 9.2l2 2 3.8-4"/></svg></div>
+    <div>
+     <p class="cert-kicker">🏅 Certified in Web Development</p>
+     <h3>Web Development Certification</h3>
+     <p>Certified in building modern, responsive and attractive websites — clean layouts, smooth interactions and designs that look beautiful on mobile, tablet and desktop, as shown in my live showcase websites.</p>
+     <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Responsive Design</span></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>
