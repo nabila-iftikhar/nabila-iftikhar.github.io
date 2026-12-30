@@ -1,4 +1,4 @@
-# Inventory / ERP System — Database Showcase
+# StockPro Enterprise Inventory & Supply Chain Platform — Database Showcase
 
 Interactive demo: https://nabila-iftikhar.github.io/showcase/inventory/
 Demo with sample data — database design by Nabila Iftikhar, MySQL schema included.
@@ -20,7 +20,7 @@ FROM products GROUP BY category;
 Tools: MySQL schema design, SQL reporting, HTML/CSS/JavaScript demo UI.
 
 ## Demo Features
-Market-level SaaS dashboard UI: sidebar navigation, KPI cards with trends, live charts, searchable/filterable/sortable/paginated data table (24 sample records), add/edit/delete modal forms, status actions, toast notifications, ER diagram, schema tables, sample SQL and normalisation notes. Responsive single-file HTML/CSS/JavaScript, no external dependencies.
+Professional SaaS dashboard UI: sidebar navigation, KPI cards with trends, live charts, searchable/filterable/sortable/paginated data table (24 sample records), add/edit/delete modal forms, status actions, toast notifications, ER diagram, schema tables, sample SQL and normalisation notes. Responsive single-file HTML/CSS/JavaScript, no external dependencies.
 
 ## Tech Stack
 HTML5 · CSS3 · JavaScript · Bootstrap 5 · MySQL (schema design & SQL queries)
