@@ -99,6 +99,96 @@ pre{background:linear-gradient(135deg,#07142a,#0c2142);border:1px solid rgba(255
 @media(max-width:900px){aside{box-shadow:0 18px 42px rgba(6,18,38,.2)}.topbar h1{font-size:1.38rem}.panel{padding:20px}.kpi{padding:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+/* ===== REDESIGN v3 — StockPro ERP: dark slate/orange industrial, dense, squared ===== */
+:root{--main:#f97316;--dark:#0b0f14;--accent:#fbbf24;--ink:#e5e7eb;--muted:#94a3b8;--panel:#1c2531;--line:#334155}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+ background-color:#111827;
+ background-image:
+  linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px),
+  linear-gradient(rgba(249,115,22,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(249,115,22,.05) 1px,transparent 1px),
+  linear-gradient(180deg,#141c28,#0d1219);
+ background-size:28px 28px,28px 28px,140px 140px,140px 140px,100% 100%;background-attachment:fixed}
+::selection{background:#f97316;color:#111827}
+.layout{grid-template-columns:232px 1fr}
+aside{background:linear-gradient(180deg,#0b0f14,#111827);color:#cbd5e1;border-right:2px solid #f97316;box-shadow:14px 0 40px rgba(0,0,0,.5);padding:20px 14px}
+.logo{border-bottom:1px solid var(--line)}
+.mark{border-radius:4px;background:linear-gradient(145deg,#f97316,#ea580c);box-shadow:0 10px 24px rgba(249,115,22,.35),inset 0 0 0 2px rgba(255,255,255,.25)}
+.logo b{color:#fff;text-transform:uppercase;letter-spacing:1.2px}
+.logo small{color:var(--muted);opacity:1;text-transform:uppercase;font-size:.68rem;letter-spacing:.6px}
+.navbtn{color:#cbd5e1;border-radius:4px;border-left:3px solid transparent;padding:11px 13px;text-transform:uppercase;font-size:.83rem;font-weight:600;letter-spacing:.7px}
+.navbtn:hover{background:#1e293b;color:#fff;transform:none;border-left-color:#f97316}
+.navbtn.active{background:#f97316;color:#111827;font-weight:800;box-shadow:0 10px 24px rgba(249,115,22,.35)}
+.sidefoot{background:#111827;border:1px solid var(--line);border-radius:4px;color:var(--muted);backdrop-filter:none}
+.sidefoot b{color:#fff!important}
+.sidefoot a{color:#fb923c}.sidefoot a:hover{color:#fbbf24}
+main{padding-bottom:34px}
+.topbar{background:rgba(17,24,39,.94);border-bottom:2px solid #f97316;box-shadow:0 14px 34px rgba(0,0,0,.45);padding-top:16px;padding-bottom:16px}
+.topbar h1{background:none;color:#fff;-webkit-text-fill-color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:1.42rem}
+.topbar p{color:var(--muted)}
+.badge{border-radius:3px;box-shadow:none;text-transform:uppercase;letter-spacing:.6px;color:#111827}
+.content{padding:18px 3%}
+.btn{border-radius:4px;background:linear-gradient(92deg,#f97316,#ea580c);color:#fff;text-transform:uppercase;letter-spacing:.7px;font-size:.88rem;box-shadow:0 10px 24px rgba(249,115,22,.32)}
+.btn:hover{transform:none;filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:#fb923c;border:1.5px solid #f97316;box-shadow:none}
+.btn.ghost:hover{background:rgba(249,115,22,.14)}
+.kpis{gap:12px;margin-bottom:14px}
+.kpi,.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.4);backdrop-filter:none}
+.kpi{padding:16px 18px}
+.kpi::before{height:3px;background:#f97316}
+.kpi::after{background:none}
+.kpi:hover{transform:none;border-color:#f97316;box-shadow:0 16px 38px rgba(0,0,0,.5)}
+.kpi small{color:var(--muted);letter-spacing:1.2px}
+.kpi b{background:none;color:#fb923c;-webkit-text-fill-color:#fb923c;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:2rem;letter-spacing:-.5px}
+.trend{background:#111827;color:#4ade80;border:1px solid var(--line);border-radius:3px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+.trend.down{background:#111827;color:#f87171}
+.panel{padding:18px;margin-bottom:14px}
+.cols{gap:14px}
+.panel h2{color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:1.02rem;border-left:4px solid #f97316;padding-left:10px}
+.sub{color:var(--muted)}
+.chart{border-bottom:2px solid var(--line);background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(148,163,184,.12) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(148,163,184,.06) 27px 28px)}
+.col i{background:repeating-linear-gradient(0deg,#f97316 0 10px,#ea580c 10px 12px);border-radius:2px 2px 0 0;box-shadow:0 8px 18px rgba(249,115,22,.28)}
+.col span{color:var(--muted);text-transform:uppercase;font-size:.68rem;letter-spacing:.5px}
+.col b{color:#fbbf24;font-family:ui-monospace,Menlo,Consolas,monospace}
+.donut{box-shadow:0 16px 38px rgba(0,0,0,.5);outline:1px solid var(--line);outline-offset:5px}
+.donut div{background:#111827;color:#fb923c;font-family:ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 0 0 1px var(--line)}
+.toolbar{gap:8px;margin-bottom:10px}
+input,select,.toolbar input,.toolbar select{border:1.5px solid var(--line);border-radius:4px;background:#0d1219;color:#fff;padding:9px 12px}
+input::placeholder{color:#64748b}
+input:focus,select:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.22);background:#0d1219;color:#fff}
+.wrap{border:1px solid var(--line);border-radius:6px;box-shadow:none}
+.table{--bs-table-bg:transparent;--bs-table-color:var(--ink);--bs-table-hover-bg:rgba(249,115,22,.08);--bs-table-hover-color:#fff;margin-bottom:0}
+th,td{padding:8px 12px;border-bottom:1px solid #2b3646;font-size:.88rem}
+th{background:#0b0f14;color:#fb923c;text-transform:uppercase;letter-spacing:.8px;font-size:.76rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+th:hover{color:#fbbf24}
+td{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+tr:hover td{background:rgba(249,115,22,.08)}
+.pill{border-radius:3px;background:#052e16;color:#4ade80;border:1px solid #166534}
+.pill.warn{background:#3a2a05;color:#fbbf24;border-color:#92400e}
+.pill.bad{background:#3b0a0a;color:#f87171;border-color:#991b1b}
+.pill.info{background:#0c2233;color:#38bdf8;border-color:#0369a1}
+.iconbtn{border:1.5px solid var(--line);border-radius:4px;background:#111827;color:#cbd5e1;padding:5px 10px;text-transform:uppercase;font-size:.74rem;letter-spacing:.5px}
+.iconbtn:hover{background:#f97316;color:#111827;border-color:#f97316;transform:none;box-shadow:0 8px 18px rgba(249,115,22,.32)}
+.pager{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.83rem}
+.bar{background:#0d1219;border:1px solid var(--line);border-radius:2px;height:11px}
+.bar i{background:repeating-linear-gradient(90deg,#f97316 0 8px,#fbbf24 8px 10px);border-radius:0}
+.modal{background:rgba(3,6,10,.72)}
+.sheet{background:var(--panel);color:var(--ink);border-radius:6px;border:1px solid var(--line);border-top:4px solid #f97316;box-shadow:0 34px 84px rgba(0,0,0,.65)}
+.sheet h2{color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:1.15rem}
+.field label{color:var(--muted);text-transform:uppercase;font-size:.74rem;letter-spacing:.7px}
+#toast{background:#0b0f14;color:#fff;border-left:5px solid #f97316;border-radius:4px;box-shadow:0 18px 42px rgba(0,0,0,.6);font-family:ui-monospace,Menlo,Consolas,monospace}
+.tbl{background:#111827;border:1px solid var(--line);border-left:5px solid #f97316;border-radius:4px}
+.tbl:hover{transform:none;border-color:#f97316;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.tbl h3{color:#fb923c;font-family:ui-monospace,Menlo,Consolas,monospace}
+.tbl li{color:#cbd5e1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem}
+pre{background:#05080c;border:1px solid var(--line);border-left:4px solid #f97316;border-radius:4px;color:#86efac}
+.note{background:#2a1c05;border:1px solid #92400e;border-radius:4px;color:#fde68a}
+.empty{color:var(--muted)}
+.er svg{filter:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:2px solid #f97316}.content{padding:14px 4%}}
+
 </style></head><body>
 <div class="layout"><aside><div class="logo"><div class="mark">📦</div><div><b>StockPro</b><br><small>Enterprise Inventory &amp; Supply Chain Platform</small></div></div>
 <button class="navbtn active" data-v="dash" onclick="show('dash')">▦ Dashboard</button>
@@ -135,7 +225,7 @@ ORDER BY stock_value DESC;</pre><div class="note"><b>Normalisation:</b> Products
 </div></main></div>
 <div class="modal" id="modal"><div class="sheet"><h2 id="sheetTitle">Add Record</h2><form id="recordForm"><div class="field"><label>Product Name *</label><input id="f_name" type="text" required placeholder=""></div><div class="field"><label>Category *</label><select id="f_category" required><option>Electronics</option><option>Accessories</option><option>Office</option><option>Networking</option></select></div><div class="field"><label>Supplier *</label><select id="f_supplier" required><option>TechSupply Lahore</option><option>PC World</option><option>Furniture Hub</option><option>Print Solutions</option><option>NetLink</option></select></div><div class="field"><label>Price (PKR) *</label><input id="f_price" type="number" required placeholder=""></div><div class="field"><label>Stock Qty *</label><input id="f_stock" type="number" required placeholder=""></div><div class="field"><label>Status *</label><select id="f_status" required><option>In Stock</option><option>Low Stock</option></select></div><div class="full" style="display:flex;gap:10px;justify-content:end"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn">Save Record</button></div></form></div></div>
 <div id="toast"></div>
-<script>const CONFIG={"singular": "Product", "views": {"dash": "Dashboard", "records": "Products & Stock", "secondary": "Purchase Orders", "db": "Database Design"}, "columns": [{"k": "id", "label": "SKU"}, {"k": "name", "label": "Product"}, {"k": "category", "label": "Category"}, {"k": "supplier", "label": "Supplier"}, {"k": "price", "label": "Price", "money": true}, {"k": "stock", "label": "Stock"}, {"k": "status", "label": "Status", "pill": true}], "fields": [{"k": "name", "label": "Product Name"}, {"k": "category", "label": "Category"}, {"k": "supplier", "label": "Supplier"}, {"k": "price", "label": "Price", "type": "number"}, {"k": "stock", "label": "Stock", "type": "number"}, {"k": "status", "label": "Status"}], "rows": [{"id": 1, "name": "Laptop Core i5", "category": "Electronics", "supplier": "TechSupply Lahore", "price": 145000, "stock": 18, "status": "Low Stock"}, {"id": 2, "name": "Wireless Mouse", "category": "Accessories", "supplier": "PC World", "price": 2500, "stock": 123, "status": "In Stock"}, {"id": 3, "name": "Mechanical Keyboard", "category": "Office", "supplier": "Furniture Hub", "price": 8500, "stock": 51, "status": "In Stock"}, {"id": 4, "name": "24-inch Monitor", "category": "Networking", "supplier": "Print Solutions", "price": 42000, "stock": 21, "status": "In Stock"}, {"id": 5, "name": "Office Chair", "category": "Electronics", "supplier": "NetLink", "price": 18500, "stock": 42, "status": "In Stock"}, {"id": 6, "name": "USB Flash Drive 64GB", "category": "Accessories", "supplier": "TechSupply Lahore", "price": 1800, "stock": 200, "status": "In Stock"}, {"id": 7, "name": "Laser Printer", "category": "Office", "supplier": "PC World", "price": 56000, "stock": 10, "status": "Low Stock"}, {"id": 8, "name": "Webcam HD", "category": "Networking", "supplier": "Furniture Hub", "price": 6500, "stock": 44, "status": "In Stock"}, {"id": 9, "name": "Wi-Fi Router", "category": "Electronics", "supplier": "Print Solutions", "price": 9500, "stock": 27, "status": "In Stock"}, {"id": 10, "name": "External SSD 512GB", "category": "Accessories", "supplier": "NetLink", "price": 16500, "stock": 132, "status": "In Stock"}, {"id": 11, "name": "Headphones", "category": "Office", "supplier": "TechSupply Lahore", "price": 7200, "stock": 45, "status": "In Stock"}, {"id": 12, "name": "Desk Lamp", "category": "Networking", "supplier": "PC World", "price": 3400, "stock": 15, "status": "Low Stock"}, {"id": 13, "name": "Standing Desk", "category": "Electronics", "supplier": "Furniture Hub", "price": 48000, "stock": 36, "status": "In Stock"}, {"id": 14, "name": "Network Switch 24-Port", "category": "Accessories", "supplier": "Print Solutions", "price": 28000, "stock": 209, "status": "In Stock"}, {"id": 15, "name": "Tablet 10-inch", "category": "Office", "supplier": "NetLink", "price": 62000, "stock": 19, "status": "Low Stock"}, {"id": 16, "name": "Bluetooth Speaker", "category": "Networking", "supplier": "TechSupply Lahore", "price": 5900, "stock": 38, "status": "In Stock"}, {"id": 17, "name": "Printer Toner", "category": "Electronics", "supplier": "PC World", "price": 8900, "stock": 21, "status": "In Stock"}, {"id": 18, "name": "Cable Organiser Kit", "category": "Accessories", "supplier": "Furniture Hub", "price": 1200, "stock": 126, "status": "In Stock"}, {"id": 19, "name": "UPS 1200VA", "category": "Office", "supplier": "Print Solutions", "price": 34000, "stock": 54, "status": "In Stock"}, {"id": 20, "name": "Document Scanner", "category": "Networking", "supplier": "NetLink", "price": 39000, "stock": 24, "status": "In Stock"}, {"id": 21, "name": "Ergonomic Mouse Pad", "category": "Electronics", "supplier": "TechSupply Lahore", "price": 1500, "stock": 30, "status": "In Stock"}, {"id": 22, "name": "Server Rack Cabinet", "category": "Accessories", "supplier": "PC World", "price": 95000, "stock": 203, "status": "In Stock"}, {"id": 23, "name": "IP Phone", "category": "Office", "supplier": "Furniture Hub", "price": 13500, "stock": 13, "status": "Low Stock"}, {"id": 24, "name": "Projector HD", "category": "Networking", "supplier": "Print Solutions", "price": 88000, "stock": 47, "status": "In Stock"}], "filterKey": "category", "chartKey": "category", "statusKey": "status", "kpis": [{"label": "Products", "calc": "count", "trend": "\u25b2 catalogue growing"}, {"label": "Units in Stock", "calc": "sum", "key": "stock", "trend": "\u25b2 across warehouses"}, {"label": "Low Stock Alerts", "calc": "filter", "key": "status", "value": "Low Stock", "trend": "\u25bc reorder needed", "down": true}, {"label": "Monthly Sales", "value": "PKR 8.4L", "trend": "\u25b2 14% vs last month"}]};
+<script>const CONFIG={"singular": "Product", "views": {"dash": "Dashboard", "records": "Products & Stock", "secondary": "Purchase Orders", "db": "Database Design"}, "columns": [{"k": "id", "label": "SKU"}, {"k": "name", "label": "Product"}, {"k": "category", "label": "Category"}, {"k": "supplier", "label": "Supplier"}, {"k": "price", "label": "Price", "money": true}, {"k": "stock", "label": "Stock"}, {"k": "status", "label": "Status", "pill": true}], "fields": [{"k": "name", "label": "Product Name"}, {"k": "category", "label": "Category"}, {"k": "supplier", "label": "Supplier"}, {"k": "price", "label": "Price", "type": "number"}, {"k": "stock", "label": "Stock", "type": "number"}, {"k": "status", "label": "Status"}], "rows": [{"id": 1, "name": "Laptop Core i5", "category": "Electronics", "supplier": "TechSupply Lahore", "price": 145000, "stock": 18, "status": "Low Stock"}, {"id": 2, "name": "Wireless Mouse", "category": "Accessories", "supplier": "PC World", "price": 2500, "stock": 123, "status": "In Stock"}, {"id": 3, "name": "Mechanical Keyboard", "category": "Office", "supplier": "Furniture Hub", "price": 8500, "stock": 51, "status": "In Stock"}, {"id": 4, "name": "24-inch Monitor", "category": "Networking", "supplier": "Print Solutions", "price": 42000, "stock": 21, "status": "In Stock"}, {"id": 5, "name": "Office Chair", "category": "Electronics", "supplier": "NetLink", "price": 18500, "stock": 42, "status": "In Stock"}, {"id": 6, "name": "USB Flash Drive 64GB", "category": "Accessories", "supplier": "TechSupply Lahore", "price": 1800, "stock": 200, "status": "In Stock"}, {"id": 7, "name": "Laser Printer", "category": "Office", "supplier": "PC World", "price": 56000, "stock": 10, "status": "Low Stock"}, {"id": 8, "name": "Webcam HD", "category": "Networking", "supplier": "Furniture Hub", "price": 6500, "stock": 44, "status": "In Stock"}, {"id": 9, "name": "Wi-Fi Router", "category": "Electronics", "supplier": "Print Solutions", "price": 9500, "stock": 27, "status": "In Stock"}, {"id": 10, "name": "External SSD 512GB", "category": "Accessories", "supplier": "NetLink", "price": 16500, "stock": 132, "status": "In Stock"}, {"id": 11, "name": "Headphones", "category": "Office", "supplier": "TechSupply Lahore", "price": 7200, "stock": 45, "status": "In Stock"}, {"id": 12, "name": "Desk Lamp", "category": "Networking", "supplier": "PC World", "price": 3400, "stock": 15, "status": "Low Stock"}, {"id": 13, "name": "Standing Desk", "category": "Electronics", "supplier": "Furniture Hub", "price": 48000, "stock": 36, "status": "In Stock"}, {"id": 14, "name": "Network Switch 24-Port", "category": "Accessories", "supplier": "Print Solutions", "price": 28000, "stock": 209, "status": "In Stock"}, {"id": 15, "name": "Tablet 10-inch", "category": "Office", "supplier": "NetLink", "price": 62000, "stock": 19, "status": "Low Stock"}, {"id": 16, "name": "Bluetooth Speaker", "category": "Networking", "supplier": "TechSupply Lahore", "price": 5900, "stock": 38, "status": "In Stock"}, {"id": 17, "name": "Printer Toner", "category": "Electronics", "supplier": "PC World", "price": 8900, "stock": 21, "status": "In Stock"}, {"id": 18, "name": "Cable Organiser Kit", "category": "Accessories", "supplier": "Furniture Hub", "price": 1200, "stock": 126, "status": "In Stock"}, {"id": 19, "name": "UPS 1200VA", "category": "Office", "supplier": "Print Solutions", "price": 34000, "stock": 54, "status": "In Stock"}, {"id": 20, "name": "Document Scanner", "category": "Networking", "supplier": "NetLink", "price": 39000, "stock": 24, "status": "In Stock"}, {"id": 21, "name": "Ergonomic Mouse Pad", "category": "Electronics", "supplier": "TechSupply Lahore", "price": 1500, "stock": 30, "status": "In Stock"}, {"id": 22, "name": "Server Rack Cabinet", "category": "Accessories", "supplier": "PC World", "price": 95000, "stock": 203, "status": "In Stock"}, {"id": 23, "name": "IP Phone", "category": "Office", "supplier": "Furniture Hub", "price": 13500, "stock": 13, "status": "Low Stock"}, {"id": 24, "name": "Projector HD", "category": "Networking", "supplier": "Print Solutions", "price": 88000, "stock": 47, "status": "In Stock"}], "filterKey": "category", "chartKey": "category", "statusKey": "status", "kpis": [{"label": "Products", "calc": "count", "trend": "\u25b2 catalogue growing"}, {"label": "Units in Stock", "calc": "sum", "key": "stock", "trend": "\u25b2 across warehouses"}, {"label": "Low Stock Alerts", "calc": "filter", "key": "status", "value": "Low Stock", "trend": "\u25bc reorder needed", "down": true}, {"label": "Monthly Sales", "value": "PKR 8.4L", "trend": "\u25b2 14% vs last month"}],"secondary":{"columns":["PO Number","Product","Supplier","Qty","Amount","Status"],"rows":[["PO-1001","Laptop Core i5","TechSupply Lahore","20","PKR 2,900,000","Pending"],["PO-1002","Laser Printer","PC World","15","PKR 840,000","Pending"],["PO-1003","Desk Lamp","PC World","50","PKR 170,000","Completed"],["PO-1004","Tablet 10-inch","NetLink","25","PKR 1,550,000","Pending"],["PO-1005","IP Phone","Furniture Hub","30","PKR 405,000","In Progress"],["PO-1006","Wireless Mouse","PC World","100","PKR 250,000","Completed"],["PO-1007","Wi-Fi Router","Print Solutions","40","PKR 380,000","In Progress"],["PO-1008","Office Chair","NetLink","30","PKR 555,000","Completed"]],"pillLast":true}};
 const C=CONFIG;let rows=C.rows.map(r=>({...r})),page=1,sortKey=null,sortDir=1,editId=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2700)}
