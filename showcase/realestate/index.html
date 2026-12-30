@@ -58,8 +58,56 @@ footer{background:var(--dark);color:#dbe7f5;padding:52px 0 30px}footer a{color:#
 @media(max-width:900px){.hero .wrap,.formbox{grid-template-columns:1fr}.grid,.testi,.plans{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.links{display:none}}
 @media(max-width:560px){.grid,.testi,.plans,.feat,.fgrid{grid-template-columns:1fr}.searchbar{flex-direction:column;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style><style>
+/* === REDESIGN: EstatePro — clean navy/white corporate === */
+:root{--brand:#0a2a5a;--brand2:#1d4ed8;--dark:#071d3d;--accent:#93c5fd;--glow:rgba(10,42,90,.22)}
+body{background:#fff;color:#1f2937;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+.demo{background:#071d3d;color:#bfdbfe}
+.corp-bar{background:#0a2a5a;color:#dbeafe;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:9px 24px;font-size:.82rem;font-weight:650;letter-spacing:.03em}
+.corp-bar b{color:#fff}
+nav{background:#fff;backdrop-filter:none;border-bottom:1px solid #dbe3ef;box-shadow:0 2px 10px rgba(10,42,90,.06)}
+.logo{color:#0a2a5a;letter-spacing:-.01em}.logo b{color:#1d4ed8}
+.links a{color:#334155;font-size:.92rem}.links a:hover{color:#1d4ed8;text-decoration:underline;text-underline-offset:4px}
+.btn{background:#0a2a5a;border-radius:4px;box-shadow:none;font-weight:700;padding:12px 22px}
+.btn:hover{background:#1d4ed8;transform:none}
+.hero{background-color:#0a2a5a;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(135deg,#071d3d,#0a2a5a 60%,#123a73);background-size:44px 44px,44px 44px,cover;color:#fff;padding:76px 0 68px}
+.hero:before,.hero:after{display:none}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);border-radius:4px;letter-spacing:.04em}
+h1{font-weight:800;letter-spacing:-.025em}h1 span{background:none;-webkit-text-fill-color:#93c5fd;color:#93c5fd}
+.lead{color:#dbeafe}
+/* large hero search panel */
+.searchbar{background:#fff;border-radius:6px;padding:10px;max-width:640px;box-shadow:0 20px 44px rgba(0,0,0,.30);border-top:5px solid #f59e0b}
+.searchbar input{color:#111827;font-size:1.05rem;padding:14px}
+.herocard{background:#fff;color:#0a2a5a;border:0;border-radius:6px;backdrop-filter:none;box-shadow:0 20px 44px rgba(0,0,0,.28)}
+.herocard h3{color:#0a2a5a;border-bottom:2px solid #e5edf7;padding-bottom:12px}
+.stat{background:#eef4ff;border-radius:4px;color:#475569}.stat b{color:#0a2a5a}
+section{padding:64px 0}.kicker{color:#1d4ed8;letter-spacing:.14em}
+h2.title{color:#0a2a5a;font-weight:800;letter-spacing:-.02em;border-left:6px solid #f59e0b;padding-left:16px}
+.sub{color:#64748b}
+.chip{border:1.5px solid #cbd5e1;border-radius:4px;background:#fff;color:#0a2a5a}
+.chip.active{background:#0a2a5a;color:#fff;border-color:#0a2a5a}
+.card{border-radius:6px;border:1px solid #dbe3ef;box-shadow:0 4px 14px rgba(10,42,90,.07)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,42,90,.16);border-color:#93c5fd}
+.visual{height:180px}.badge{background:#0a2a5a;color:#fff;border-radius:3px;letter-spacing:.05em;text-transform:uppercase;font-size:.7rem}
+.cardbody h3{color:#0a2a5a}
+/* price-tag badge */
+.price{display:inline-block;background:#0a2a5a;color:#fff;padding:6px 12px;border-radius:3px;font-size:1.12rem;position:relative}
+.price:before{content:"";position:absolute;left:-7px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-right-color:#0a2a5a;border-left:0}
+.plan .price:before{display:none}.plan .price{background:#eef4ff;color:#0a2a5a}
+.old{color:#94a3b8}
+/* map-like grid-pattern sections */
+.alt{background-color:#f4f8fd;background-image:linear-gradient(#dbe7f5 1px,transparent 1px),linear-gradient(90deg,#dbe7f5 1px,transparent 1px);background-size:36px 36px}
+.quote,.plan{border-radius:6px;border:1px solid #dbe3ef;box-shadow:0 4px 14px rgba(10,42,90,.07)}
+.plan.hot{background:#0a2a5a;transform:none;border-top:6px solid #f59e0b}.plan.hot .price{background:#fff;color:#0a2a5a}.plan.hot h3{color:#fff}
+.stars{color:#f59e0b}
+.formbox{border-radius:6px;border:1px solid #dbe3ef;border-top:6px solid #0a2a5a;box-shadow:0 12px 30px rgba(10,42,90,.10)}
+input,select,textarea{border-radius:4px;border-color:#cbd5e1}input:focus,select:focus,textarea:focus{outline-color:#1d4ed8}
+footer{background:#071d3d;border-top:6px solid #f59e0b}
+.drawer{border-radius:0}.modal{border-radius:6px}.toast{background:#0a2a5a;border-radius:4px}
+@media(max-width:560px){.searchbar{border-radius:6px}.corp-bar{justify-content:center;text-align:center}}
 </style></head><body>
 <div class="demo">Demo website with sample data — designed &amp; built by Nabila Iftikhar · HTML5 · CSS3 · JavaScript · Bootstrap 5</div>
+<div class="corp-bar"><span><b>EstatePro</b> · Verified listings</span><span>Lahore · Karachi · Islamabad</span><span>Visit booking within 24h</span></div>
 <nav><div class="navin"><a class="logo" href="#top">🏠 <b>EstatePro</b></a><div class="links"><a href="#explore">Explore</a><a href="#features">Why Us</a><a href="#plans">Services</a><a href="#reviews">Reviews</a><a href="#book">Book a Visit</a><a href="../../">← Portfolio</a></div><a class="btn" href="#book">Book a Visit</a></div></nav>
 <header class="hero" id="top"><div class="wrap"><div><span class="pill">🏡 Find your next home</span><h1>Homes you'll love with <span>EstatePro</span></h1><p class="lead">Verified houses, apartments and plots in Lahore, Karachi and Islamabad — transparent prices, guided visits and honest advice.</p>
 <div class="searchbar"><input id="search" placeholder="Search area… e.g. DHA Lahore" aria-label="Search"><a class="btn" href="#explore">Search</a></div></div>
