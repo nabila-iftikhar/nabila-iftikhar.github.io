@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HomEase — Domestic Help Marketplace App | Nabila Iftikhar</title>
-<meta name="description" content="HomEase mobile app demo by Nabila Iftikhar — connecting households in Pakistan with skilled domestic workers. Client, Worker and Agent modules, bid requests, reviews, contracts and secure payments. Flutter, Dart and Firebase final year project.">
+<meta name="description" content="HomEase mobile app demo by Nabila Iftikhar — connecting households in Pakistan with skilled domestic workers. Client, Worker and Agent modules, account roles, search & bidding, contracts, secure chat, reviews, payments, dispute resolution and worker ID verification. Flutter, Dart and Firebase final year project.">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 :root{--navy:#0b1f3a;--teal:#0fb5ae;--teal2:#0a8f8a;--amber:#f5a623;--violet:#7c3aed;--ink:#10233f;--muted:#5b6b82;--line:#e2e8f0}
@@ -190,6 +190,28 @@ h1,h2,h3,h4,.logo{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,s
 footer{color:#6b7f6e}
 footer a{color:#237a35;font-weight:800}
 @media(max-width:1020px){.panel{border-radius:32px}}
+
+/* documented-requirements additions */
+.rolechips,.filtergrid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rolechip{border:2px solid #dcead9;background:#fffdf6;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer}
+.rolechip.sel{background:#2f9e44;color:#fff;border-color:#2f9e44}
+.filtergrid select,.filtergrid input{flex:1 1 46%;border:2px solid #dcead9;border-radius:16px;padding:9px 11px;background:#fffdf6;font-weight:700;min-width:0}
+.chatlog{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.bubble{max-width:82%;padding:10px 13px;border-radius:20px;font-size:.9rem;line-height:1.4}
+.bubble.me{align-self:flex-end;background:#2f9e44;color:#fff;border-bottom-right-radius:6px}
+.bubble.them{align-self:flex-start;background:#eef8e8;border:1.5px solid #dcead9;border-bottom-left-radius:6px}
+.bubble small{display:block;opacity:.75;font-size:.7rem;margin-top:3px}
+.chatrow{display:flex;gap:8px}.chatrow input{flex:1}.chatrow button{width:auto;padding:0 18px}
+.notif,.revcard{background:#fffdf6;border:2px solid #e7f1df;border-radius:22px;padding:13px 15px;margin-bottom:10px}
+.notif b,.revcard b{display:block}.notif span,.revcard span{color:var(--muted);font-size:.86rem}
+.starpick{font-size:1.9rem;letter-spacing:4px;text-align:center;margin:8px 0}
+.starpick button{background:none;border:0;color:#d8e4d2;cursor:pointer;padding:0}
+.starpick button.on{color:#f4a259}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.statbox{background:#eef8e8;border:2px solid #dcead9;border-radius:22px;padding:14px;text-align:center}
+.statbox b{font-size:1.35rem;display:block;color:#237a35}.statbox span{font-size:.78rem;color:var(--muted);font-weight:800}
+.agree{display:flex;gap:9px;align-items:flex-start;background:#f4faee;border:2px dashed #bfe3b2;border-radius:20px;padding:12px;margin:10px 0;font-size:.9rem}
+.bottomnav button{font-size:.66rem}
 </style></head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -201,7 +223,7 @@ footer a{color:#237a35;font-weight:800}
 <section class="hero">
  <span class="pill">📱 Interactive App Demo · Sample Data</span>
  <h1>HomEase — <span class="grad">Domestic Help, With Dignity &amp; Trust</span></h1>
- <p>HomEase connects households in Pakistan with skilled domestic workers. Create a bid, a worker accepts or declines by choice and availability — with fair wages, formal contracts, reviews and secure payments. Try the live demo below.</p>
+ <p>HomEase connects households in Pakistan with skilled domestic workers. Search by skill, location, availability, rating and budget; create a bid and the worker accepts or declines by choice — then contract, secure chat, payment, review and agent-supported dispute resolution, with fair wages and verified workers. Try the live demo below.</p>
 </section>
 
 <main class="stage">
@@ -215,8 +237,11 @@ footer a{color:#237a35;font-weight:800}
   <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#22c55e,#0fb5ae)">⚖️</div><div><b>Fair Wages &amp; Dignity</b><span>Clear agreed pay and respectful treatment for domestic workers.</span></div></div>
   <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#0ea5e9,#7c3aed)">📝</div><div><b>Contracts &amp; Secure Payments</b><span>Formal work agreements, direct communication and safe payment records.</span></div></div>
   <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#f59e0b,#f97316)">⭐</div><div><b>Reviews, Ratings &amp; Language Access</b><span>Trusted matching with reviews and easy language accessibility.</span></div></div>
+  <h2 style="margin-top:22px"><span class="dot">●</span> Documented Use Cases</h2>
+  <div class="chips"><span class="chip">1 Account Management</span><span class="chip">2 Search &amp; Bidding</span><span class="chip">3 Contracting</span><span class="chip">4 Communication</span><span class="chip">5 Review &amp; Rating</span><span class="chip">6 Payment</span><span class="chip">7 Dispute Resolution</span><span class="chip">8 ID Verification</span></div>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:12px">Requirements: save budget &amp; searches, search by budget/desire, workers register &amp; maintain profiles, profile + payments. Non-functional: performance, reliability, security, Android/iOS consistency and usability for all roles.</p>
   <h2 style="margin-top:22px"><span class="dot">●</span> Tech Stack</h2>
-  <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span><span class="chip">Android Studio</span><span class="chip">VS Code</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Bootstrap 5</span></div>
+  <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">FCM Notifications</span><span class="chip">Cloud Functions</span><span class="chip">Android Studio</span><span class="chip">VS Code</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Bootstrap 5</span></div>
   <p style="color:var(--muted);font-size:.9rem;margin-top:14px">Final Year Project — BS Information Technology, Lahore Garrison University. By <b>Nabila Iftikhar</b>.</p>
  </aside>
 
@@ -238,6 +263,14 @@ footer a{color:#237a35;font-weight:800}
   <section class="view active" id="view-home">
    <div class="offer"><b>⚖️ Fair wages, dignified work</b><span>Transparent bids · Formal contracts · Secure payments</span></div>
    <h4>Domestic Help Services</h4>
+   <div class="filtergrid">
+    <select id="areaFilter" aria-label="Filter by location"><option value="all">📍 All areas</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option></select>
+    <select id="availFilter" aria-label="Filter by availability"><option value="all">🕐 Any availability</option><option>Available now</option><option>Weekdays</option><option>Full-time</option></select>
+    <select id="ratingFilter" aria-label="Filter by rating"><option value="0">★ Any rating</option><option value="4.8">★ 4.8+</option><option value="4.9">★ 4.9+</option></select>
+    <input id="budgetFilter" type="number" min="0" step="5000" placeholder="Max budget PKR/mo" aria-label="Maximum monthly budget">
+   </div>
+   <button class="btn-ghost" style="margin-bottom:14px" onclick="saveSearch()">🔖 Save budget &amp; search</button>
+   <div id="savedSearch" style="color:var(--muted);font-size:.85rem;margin:-6px 0 12px"></div>
    <div class="grid" id="svcGrid"></div>
    <div class="empty" id="svcEmpty" style="display:none">🔍 No service found.<br>Try another search.</div>
   </section>
@@ -249,6 +282,8 @@ footer a{color:#237a35;font-weight:800}
    <h4>Choose Work Type</h4>
    <div id="pkgList"></div>
    <button class="btn-main" onclick="openBooking()">Create Bid →</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="openChat()">💬 Chat with Worker / Agent</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="openReview()">⭐ Reviews &amp; Ratings</button>
   </section>
 
   <!-- BOOKING -->
@@ -261,6 +296,7 @@ footer a{color:#237a35;font-weight:800}
    <label class="f">Time Slot</label>
    <div class="times" id="timeSlots"></div>
    <label class="f" for="bkAddr">Home Address</label><input class="inp" id="bkAddr" placeholder="House, street, area, city">
+   <label class="f" for="bkDuration">Duration</label><select class="inp" id="bkDuration"><option>Monthly (ongoing)</option><option>1 month trial</option><option>3 months</option><option>6 months</option><option>One-time / daily</option></select>
    <label class="f" for="bkWage">Your Offered Wage (PKR / month)</label><input class="inp" id="bkWage" type="number" min="5000" step="500" placeholder="e.g. 35000">
    <label class="f" for="bkNote">Message to Worker (optional)</label><input class="inp" id="bkNote" placeholder="Timings, duties, family size…">
    <div class="summary" id="bkSummary"></div>
@@ -289,7 +325,8 @@ footer a{color:#237a35;font-weight:800}
    <div id="loginBox">
     <div class="avatar">🏠</div>
     <h4 style="text-align:center">Welcome to HomEase</h4>
-    <p style="text-align:center;color:var(--muted);font-size:.9rem">Login with email or phone to manage your bids</p>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem">Register / login with email or phone — choose your role</p>
+    <div class="rolechips" id="roleChips" style="justify-content:center"><button class="rolechip sel" onclick="setRole('Client',this)">🏠 Client</button><button class="rolechip" onclick="setRole('Worker',this)">🧑‍🍳 Worker</button><button class="rolechip" onclick="setRole('Agent',this)">🤝 Agent</button></div>
     <label class="f" for="loginEmail">Email</label><input class="inp" id="loginEmail" type="email" placeholder="you@example.com">
     <label class="f" for="loginPass">Password</label><input class="inp" id="loginPass" type="password" placeholder="••••••••">
     <button class="btn-main" style="margin-top:16px" onclick="doLogin()">Login</button>
@@ -300,18 +337,111 @@ footer a{color:#237a35;font-weight:800}
     <h4 style="text-align:center" id="profileName">Guest User</h4>
     <p style="text-align:center;color:var(--muted);font-size:.9rem" id="profileEmail">guest@homease.demo</p>
     <div class="menu-item">🧾 My Bids <span id="menuCount">0 ›</span></div>
-    <div class="menu-item">📝 My Contracts <span>›</span></div>
-    <div class="menu-item">⭐ My Reviews <span>›</span></div>
-    <div class="menu-item">🔔 Notifications <span>›</span></div>
-    <div class="menu-item">⚙️ Settings <span>›</span></div>
+    <div class="menu-item" onclick="openContract()" style="cursor:pointer">📝 My Contracts <span>›</span></div>
+    <div class="menu-item" onclick="openReview()" style="cursor:pointer">⭐ My Reviews <span>›</span></div>
+    <div class="menu-item" onclick="show('chat')" style="cursor:pointer">💬 Secure Chat <span>›</span></div>
+    <div class="menu-item" onclick="show('notifications')" style="cursor:pointer">🔔 Notifications <span>›</span></div>
+    <div class="menu-item" onclick="show('verify')" style="cursor:pointer">🪪 ID Verification <span>›</span></div>
+    <div class="menu-item" onclick="show('agent')" style="cursor:pointer">🤝 Agent Panel <span>›</span></div>
+    <div class="menu-item" onclick="show('dispute')" style="cursor:pointer">⚖️ Dispute Resolution <span>›</span></div>
+    <div class="menu-item" onclick="toggleLang()" style="cursor:pointer">🌐 Language: <span id="langTxt">English ›</span></div>
+    <div class="menu-item" onclick="toast('✏️ Profile update saved (demo).')" style="cursor:pointer">✏️ Update Profile <span>›</span></div>
+    <div class="menu-item" onclick="toast('🔑 Password recovery link sent (demo).')" style="cursor:pointer">🔑 Recover Password <span>›</span></div>
+    <div class="menu-item" onclick="toast('🗑️ Account deletion needs confirmation (demo).')" style="cursor:pointer">🗑️ Delete Account <span>›</span></div>
     <button class="btn-ghost" style="margin-top:8px;color:#b91c1c" onclick="doLogout()">Logout</button>
    </div>
+  </section>
+
+
+  <!-- CHAT -->
+  <section class="view" id="view-chat">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('bookings')">← Back</button>
+   <h4>💬 Secure Chat</h4>
+   <p style="color:var(--muted);font-size:.88rem" id="chatWith">Chat with worker &amp; HomEase Agent — history is stored for reference.</p>
+   <div class="chatlog" id="chatLog"></div>
+   <div class="chatrow"><input class="inp" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn-main" onclick="sendChat()">Send</button></div>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section class="view" id="view-notifications">
+   <h4>🔔 Notifications</h4>
+   <div id="notifList"></div>
+  </section>
+
+  <!-- CONTRACT -->
+  <section class="view" id="view-contract">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('bookings')">← Back</button>
+   <h4>📝 Job Contract &amp; Agreement</h4>
+   <div class="summary" id="contractBody"></div>
+   <label class="agree"><input type="checkbox" id="agreeClient"> <span>Client agrees to scope, payment terms and duration.</span></label>
+   <label class="agree"><input type="checkbox" id="agreeWorker"> <span>Worker agrees to scope, payment terms and duration.</span></label>
+   <button class="btn-main" onclick="agreeContract()">Confirm Agreement ✓</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="openPayment()">Go to Payment →</button>
+  </section>
+
+  <!-- PAYMENT -->
+  <section class="view" id="view-payment">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('bookings')">← Back</button>
+   <h4>💳 Secure Payment</h4>
+   <div class="summary" id="paymentBody"></div>
+   <label class="f" for="payMethod">Payment method</label>
+   <select class="inp" id="payMethod"><option>Debit / Credit Card (gateway)</option><option>Mobile Wallet</option><option>Bank Transfer</option></select>
+   <button class="btn-main" style="margin-top:16px" onclick="payNow()">Pay Securely ✓</button>
+   <h4 style="margin-top:20px">Transaction Record</h4><div id="txnList"></div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="view" id="view-review">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('bookings')">← Back</button>
+   <h4>⭐ Review &amp; Rating</h4>
+   <p style="color:var(--muted);font-size:.9rem">After job completion, client and worker rate each other — performance, reliability and professionalism.</p>
+   <div class="starpick" id="starPick"></div>
+   <label class="f" for="reviewText">Your review</label><input class="inp" id="reviewText" placeholder="How was the experience?">
+   <button class="btn-main" style="margin-top:16px" onclick="submitReview()">Submit Review ✓</button>
+   <h4 style="margin-top:20px">Recent Reviews</h4><div id="reviewList"></div>
+  </section>
+
+  <!-- DISPUTE -->
+  <section class="view" id="view-dispute">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('bookings')">← Back</button>
+   <h4>⚖️ Dispute Resolution</h4>
+   <p style="color:var(--muted);font-size:.9rem">Report a conflict — a HomEase Agent reviews, investigates and resolves by mediation, refund or contract modification. Both parties are notified.</p>
+   <label class="f" for="disputeType">Issue type</label>
+   <select class="inp" id="disputeType"><option>Payment issue</option><option>Work quality</option><option>Timings / attendance</option><option>Contract change request</option><option>Other</option></select>
+   <label class="f" for="disputeText">Details</label><input class="inp" id="disputeText" placeholder="Describe the issue…">
+   <button class="btn-main" style="margin-top:16px" onclick="submitDispute()">Report to Agent ✓</button>
+   <div id="disputeList" style="margin-top:16px"></div>
+  </section>
+
+  <!-- AGENT PANEL -->
+  <section class="view" id="view-agent">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('profile')">← Back</button>
+   <h4>🤝 HomEase Agent Panel</h4>
+   <div class="statgrid"><div class="statbox"><b id="agBids">0</b><span>Active bids</span></div><div class="statbox"><b>3</b><span>Verifications pending</span></div><div class="statbox"><b id="agDisputes">0</b><span>Open disputes</span></div><div class="statbox"><b>8</b><span>Verified workers</span></div></div>
+   <div class="notif"><b>🪪 Worker ID verification</b><span>Review uploaded CNIC documents and mark worker verified or pending.</span></div>
+   <div class="notif"><b>📋 Job post compliance</b><span>Review bids/job posts against platform standards and fair-wage policy.</span></div>
+   <div class="notif"><b>⚖️ Mediation queue</b><span>Investigate disputes; outcome can be mediation, refund or contract modification.</span></div>
+   <button class="btn-main" onclick="show('verify')">Review ID Verification →</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="show('dispute')">Open Disputes →</button>
+  </section>
+
+  <!-- VERIFY -->
+  <section class="view" id="view-verify">
+   <button class="btn-ghost" style="width:auto;padding:8px 16px;margin-bottom:14px" onclick="show('profile')">← Back</button>
+   <h4>🪪 Worker Identity Verification</h4>
+   <p style="color:var(--muted);font-size:.9rem">Worker uploads ID document (e.g. CNIC). A HomEase Agent reviews it; profile is marked verified or pending. Unclear documents are requested again.</p>
+   <div class="summary"><div class="row2"><span>Verification status</span><b id="verifyStatus">Pending</b></div><div class="row2"><span>Document</span><span>CNIC (demo — do not upload real ID here)</span></div></div>
+   <label class="f" for="verifyFile">Upload ID document (demo)</label><input class="inp" id="verifyFile" type="file" accept="image/*,.pdf">
+   <button class="btn-main" style="margin-top:16px" onclick="submitVerify()">Submit for Agent Review ✓</button>
+   <button class="btn-ghost" style="margin-top:10px" onclick="agentVerify()">Agent: Mark Verified (demo)</button>
   </section>
 
   <div class="toastx" id="toast"></div>
   <nav class="bottomnav" id="bottomNav">
    <button data-nav="home" class="active" onclick="show('home')"><span class="nic">🏠</span>Home</button>
    <button data-nav="bookings" onclick="show('bookings')"><span class="nic">🧾</span>My Bids</button>
+   <button data-nav="chat" onclick="openChat()"><span class="nic">💬</span>Chat</button>
+   <button data-nav="notifications" onclick="show('notifications')"><span class="nic">🔔</span>Alerts</button>
    <button data-nav="profile" onclick="show('profile')"><span class="nic">👤</span>Profile</button>
   </nav>
  </div></div></div>
@@ -324,15 +454,17 @@ footer a{color:#237a35;font-weight:800}
   <div class="shot" style="background:linear-gradient(120deg,#7c3aed,#2563eb)"><b>3 · Match &amp; Communicate</b><span>Smart matching, direct chat and agent support.</span></div>
   <div class="shot" style="background:linear-gradient(120deg,#22c55e,#0fb5ae)"><b>4 · Contract &amp; Payment</b><span>Formal contract, secure payment and review after work.</span></div>
   <h2 style="margin-top:22px"><span class="dot">●</span> Firebase Data Design</h2>
-  <div class="sql">users/{id}: role, name, phone, email
-workers/{id}: skills, rating, area,
-  availability, languages
-bids/{id}: clientId, workerId, service,
-  wage, schedule, status
-contracts/{id}: bidId, terms, pay
-reviews/{id}: rating, comment
-payments/{id}: amount, status</div>
-  <div class="chips" style="margin-top:14px"><span class="chip">clients</span><span class="chip">workers</span><span class="chip">agents</span><span class="chip">bids</span><span class="chip">contracts</span><span class="chip">reviews</span></div>
+  <div class="sql">User: UserID, Name, Email, Phone, Role
+Worker: specialization, hours, hourly wage,
+  availability, verified status
+Bid: BidID, ClientID, WorkerID, budget,
+  duration, Status (Pending/Accepted/
+  Declined/Completed)
+Contract: scope, payment terms, duration
+Review: ReviewID, UserID, Rating, Comment
+Payment: amount, gateway status, record
+Message / Notification / Dispute records</div>
+  <div class="chips" style="margin-top:14px"><span class="chip">clients</span><span class="chip">workers</span><span class="chip">agents</span><span class="chip">bids</span><span class="chip">contracts</span><span class="chip">reviews</span><span class="chip">payments</span><span class="chip">messages</span><span class="chip">notifications</span><span class="chip">disputes</span></div><p style="color:var(--muted);font-size:.9rem;margin-top:12px">Components: UI · Authentication · Job Management · Worker Management · Payment Gateway · Review Service · Database. Android &amp; iOS via Flutter; internet + camera for ID upload.</p>
  </aside>
 </main>
 
@@ -349,13 +481,29 @@ var SERVICES=[
  {id:7,name:"Kitchen Helper",cat:"Cooking",icon:"🍳",color:"linear-gradient(135deg,#f97316,#f59e0b)",price:25000,rating:4.8,jobs:300,provider:"Hina M.",exp:"3 yrs experience",lang:"Urdu",desc:"Kitchen assistance — cutting, preparation, dishwashing and keeping the kitchen organised."},
  {id:8,name:"Deep Cleaning",cat:"Cleaning",icon:"✨",color:"linear-gradient(135deg,#2563eb,#7c3aed)",price:15000,rating:4.8,jobs:450,provider:"Rabia N.",exp:"5 yrs experience",lang:"Urdu",desc:"One-time deep cleaning for the full home — perfect before events or moving in."}
 ];
+var EXTRA={1:["Lahore","Available now"],2:["Lahore","Weekdays"],3:["Islamabad","Full-time"],4:["Lahore","Full-time"],5:["Karachi","Weekdays"],6:["Lahore","Full-time"],7:["Karachi","Available now"],8:["Islamabad","Available now"]};
+SERVICES.forEach(function(s){s.area=EXTRA[s.id][0];s.avail=EXTRA[s.id][1];s.hourly=Math.round(s.price/160);});
 var PACKAGES=[
  {name:"Part-time",desc:"Few hours daily, agreed schedule",mult:0.7},
  {name:"Full-time",desc:"Full working day at your home",mult:1},
  {name:"Live-in",desc:"Stays at home, room & food included",mult:1.3}
 ];
 var TIMES=["8:00 AM","10:00 AM","12:00 PM","2:00 PM","4:00 PM","6:00 PM"];
-var current=null,selPkg=1,selTime=TIMES[0],user=null,lastBid=null;
+var current=null,selPkg=1,selTime=TIMES[0],user=null,lastBid=null,role="Client",langUrdu=false,selStars=5,activeBid=null;
+var notifications=[
+ {t:"📣 New bid received",s:"A client sent a bid matching your skills and availability."},
+ {t:"✓ Worker verified",s:"HomEase Agent verified a worker identity document."},
+ {t:"💳 Payment update",s:"Secure payment record updated for both parties."},
+ {t:"⭐ Review reminder",s:"Rate your completed job to build trust."}];
+var chatMsgs=[
+ {me:false,txt:"Assalam-o-Alaikum! I saw your bid. Timings suit me.",who:"Worker"},
+ {me:true,txt:"Wa alaikum assalam. Great — please review the contract terms.",who:"You"},
+ {me:false,txt:"Agent here — I can help with verification or any question.",who:"HomEase Agent"}];
+var reviews=[
+ {name:"Client review",stars:5,txt:"Reliable, respectful and punctual. Highly recommended."},
+ {name:"Worker review",stars:5,txt:"Fair wage, clear duties and respectful household."}];
+var txns=[{id:"TXN-9001",amt:35000,st:"Paid ✓"}];
+var disputes=[];
 var bookings=[
  {id:"HE-1024",svc:SERVICES[0],pkg:"Full-time",date:"Tomorrow",time:"8:00 AM",addr:"Sample area, Lahore",total:35000,status:"Accepted"},
  {id:"HE-1018",svc:SERVICES[1],pkg:"Part-time",date:"Last week",time:"10:00 AM",addr:"Sample area, Lahore",total:21000,status:"Completed"}
@@ -369,22 +517,28 @@ function show(view){
    b.classList.toggle("active",b.dataset.nav===view||(view==="detail"&&b.dataset.nav==="home")||(view==="booking"&&b.dataset.nav==="home")||(view==="confirm"&&b.dataset.nav==="bookings"));
  });
  document.getElementById("searchRow").style.display=(view==="home")?"flex":"none";
- var titles={home:"What help do you need?",detail:"Worker Profile",booking:"Create Your Bid",confirm:"Bid Sent 🎉",bookings:"My Bids & Contracts",profile:"My Profile"};
+ var titles={home:"What help do you need?",detail:"Worker Profile",booking:"Create Your Bid",confirm:"Bid Sent 🎉",bookings:"My Bids & Contracts",profile:"My Profile",chat:"Secure Chat",notifications:"Notifications",contract:"Job Contract",payment:"Secure Payment",review:"Review & Rating",dispute:"Dispute Resolution",agent:"Agent Panel",verify:"ID Verification"};
  document.getElementById("headTitle").textContent=titles[view]||titles.home;
  if(view==="bookings")renderBookings();
+ if(view==="notifications")renderNotifs();
+ if(view==="chat")renderChat();
+ if(view==="review")renderReviews();
+ if(view==="agent"){document.getElementById("agBids").textContent=bookings.filter(function(b){return b.status==="Pending"||b.status==="Accepted";}).length;document.getElementById("agDisputes").textContent=disputes.length;}
 }
 function renderServices(){
  var q=document.getElementById("q").value.toLowerCase(),cat=document.getElementById("catFilter").value;
- var list=SERVICES.filter(function(s){return (cat==="all"||s.cat===cat)&&(s.name.toLowerCase().indexOf(q)>-1||s.cat.toLowerCase().indexOf(q)>-1);});
+ var area=document.getElementById("areaFilter").value,avail=document.getElementById("availFilter").value,
+     minR=parseFloat(document.getElementById("ratingFilter").value),maxB=parseFloat(document.getElementById("budgetFilter").value);
+ var list=SERVICES.filter(function(s){return (cat==="all"||s.cat===cat)&&(area==="all"||s.area===area)&&(avail==="all"||s.avail===avail)&&s.rating>=minR&&(!maxB||s.price<=maxB)&&(s.name.toLowerCase().indexOf(q)>-1||s.cat.toLowerCase().indexOf(q)>-1||s.provider.toLowerCase().indexOf(q)>-1);});
  document.getElementById("svcGrid").innerHTML=list.map(function(s){
-  return '<div class="svc" onclick="openService('+s.id+')"><div class="ic" style="background:'+s.color+'">'+s.icon+'</div><b>'+s.name+'</b><div class="meta">👤 '+s.provider+' · '+s.exp+'</div><div class="meta"><span class="stars">★ '+s.rating+'</span> · '+s.jobs+' homes</div><div class="price">From '+money(s.price)+'/mo</div></div>';
+  return '<div class="svc" onclick="openService('+s.id+')"><div class="ic" style="background:'+s.color+'">'+s.icon+'</div><b>'+s.name+'</b><div class="meta">👤 '+s.provider+' · '+s.exp+'</div><div class="meta"><span class="stars">★ '+s.rating+'</span> · '+s.jobs+' homes · 📍 '+s.area+'</div><div class="meta">🕐 '+s.avail+' · ✓ Verified</div><div class="price">From '+money(s.price)+'/mo</div></div>';
  }).join("");
  document.getElementById("svcEmpty").style.display=list.length?"none":"block";
 }
 function openService(id){
  current=SERVICES.filter(function(s){return s.id===id;})[0];selPkg=1;
  document.getElementById("detailHero").style.background=current.color;
- document.getElementById("detailHero").innerHTML='<div class="ic">'+current.icon+'</div><h4>'+current.name+'</h4><div>★ '+current.rating+' · '+current.jobs+' homes served</div><p style="opacity:.92;margin:10px 0 4px;font-size:.92rem">'+current.desc+'</p><div style="font-weight:800">👤 '+current.provider+' · '+current.exp+'</div><div style="opacity:.92;font-size:.88rem">🗣️ '+current.lang+' · ✓ Verified by HomEase Agent</div>';
+ document.getElementById("detailHero").innerHTML='<div class="ic">'+current.icon+'</div><h4>'+current.name+'</h4><div>★ '+current.rating+' · '+current.jobs+' homes served</div><p style="opacity:.92;margin:10px 0 4px;font-size:.92rem">'+current.desc+'</p><div style="font-weight:800">👤 '+current.provider+' · '+current.exp+'</div><div style="opacity:.92;font-size:.88rem">🗣️ '+current.lang+' · ✓ Verified by HomEase Agent</div><div style="opacity:.92;font-size:.88rem">📍 '+current.area+' · 🕐 '+current.avail+' · '+money(current.hourly)+'/hour · ★ '+current.rating+' rating</div>';
  renderPkgs();show("detail");
 }
 function renderPkgs(){
@@ -420,7 +574,7 @@ function confirmBooking(){
      addr=document.getElementById("bkAddr").value.trim();
  if(!name||!phone||!date||!addr){toast("⚠️ Please fill name, phone, date and address.");return;}
  var t=totals(),id="HE-"+Math.floor(1000+Math.random()*9000);
- lastBid={id:id,svc:current,pkg:PACKAGES[selPkg].name,date:date,time:selTime,addr:addr,total:t.total,status:"Pending"};bookings.unshift(lastBid);
+ lastBid={id:id,svc:current,pkg:PACKAGES[selPkg].name,duration:document.getElementById("bkDuration").value,date:date,time:selTime,addr:addr,total:t.total,status:"Pending"};activeBid=lastBid;notify("📣 Bid sent","Worker notified of your bid "+id+".");bookings.unshift(lastBid);
  document.getElementById("confirmTxt").textContent="Thanks "+name+"! Your bid was sent to "+current.provider+". She can accept or decline based on her choice and availability.";
  document.getElementById("confirmSummary").innerHTML=
   '<div class="row2"><span>Bid ID</span><b>'+id+'</b></div>'+
@@ -435,14 +589,15 @@ function renderBookings(){
   var cls=(b.status==="Accepted"||b.status==="Confirmed")?"st-confirmed":b.status==="Completed"?"st-done":(b.status==="Cancelled"||b.status==="Declined")?"st-cancelled":"st-pending";
   return '<div class="book"><div class="top"><div class="ic" style="background:'+b.svc.color+'">'+b.svc.icon+'</div><div><b>'+b.svc.name+'</b><div class="meta">'+b.id+' · '+b.pkg+'</div><div class="meta">📅 '+b.date+' · '+b.time+'</div><div class="meta">📍 '+b.addr+'</div></div><span class="pill-st '+cls+'">'+b.status+'</span></div>'+
   '<div class="acts"><button onclick="toast(\'💰 Wage: '+money(b.total)+'/month\')">Wage: '+money(b.total)+'/mo</button>'+
-  (b.status==="Pending"?'<button onclick="respondBidAt('+i+',true)">✓ Accept</button><button class="danger" onclick="respondBidAt('+i+',false)">✕ Decline</button>':b.status==="Accepted"?'<button class="danger" onclick="cancelBooking('+i+')">Cancel Contract</button>':'<button onclick="openService('+b.svc.id+')">Create Bid Again</button>')+'</div></div>';
+  (b.status==="Pending"?'<button onclick="respondBidAt('+i+',true)">✓ Accept</button><button class="danger" onclick="respondBidAt('+i+',false)">✕ Decline</button>':b.status==="Accepted"?'<button onclick="openContract('+i+')">📝 Contract</button><button onclick="openPayment('+i+')">💳 Pay</button>':b.status==="Completed"?'<button onclick="openReview('+i+')">⭐ Review</button><button onclick="openService('+b.svc.id+')">Bid Again</button>':'<button onclick="openService('+b.svc.id+')">Create Bid Again</button>')+'</div>'+
+  '<div class="acts"><button onclick="openChat('+i+')">💬 Chat</button><button onclick="openDispute('+i+')">⚖️ Dispute</button></div></div>';
  }).join("");
  document.getElementById("bookingEmpty").style.display=bookings.length?"none":"block";
  document.getElementById("menuCount").textContent=bookings.length+" ›";
 }
 function cancelBooking(i){bookings[i].status="Cancelled";renderBookings();toast("Contract cancelled.");}
-function respondBid(accept){if(!lastBid){toast("Create a bid first.");return;}lastBid.status=accept?"Accepted":"Declined";renderBookings();toast(accept?"🎉 Worker accepted your bid! Contract ready.":"Worker declined. Try another worker.");show("bookings");}
-function respondBidAt(i,accept){bookings[i].status=accept?"Accepted":"Declined";renderBookings();toast(accept?"🎉 Bid accepted — contract ready.":"Bid declined by worker.");}
+function respondBid(accept){if(!lastBid){toast("Create a bid first.");return;}lastBid.status=accept?"Accepted":"Declined";renderBookings();toast(accept?"🎉 Worker accepted! Contract generated.":"Worker declined. Try another worker.");notify(accept?"✓ Bid accepted":"✕ Bid declined",accept?"Formal contract generated — both parties review and agree.":"Search again for another worker.");if(accept)openContract(bookings.indexOf(lastBid));else show("bookings");}
+function respondBidAt(i,accept){bookings[i].status=accept?"Accepted":"Declined";activeBid=bookings[i];renderBookings();toast(accept?"🎉 Bid accepted — contract generated.":"Bid declined by worker.");notify(accept?"✓ Bid accepted":"✕ Bid declined",bookings[i].id+" · "+bookings[i].svc.name);if(accept)openContract(i);}
 function doLogin(guest){
  var email=document.getElementById("loginEmail").value.trim();
  if(!guest&&(!email||email.indexOf("@")<0)){toast("⚠️ Enter a valid email to login.");return;}
@@ -450,7 +605,7 @@ function doLogin(guest){
  document.getElementById("loginBox").style.display="none";
  document.getElementById("profileBox").style.display="block";
  document.getElementById("profileName").textContent=user;
- document.getElementById("profileEmail").textContent=guest?"guest@homease.demo":email;
+ document.getElementById("profileEmail").textContent=(guest?"guest@homease.demo":email)+" · Role: "+role;
  document.getElementById("avatarTxt").textContent=user.charAt(0).toUpperCase();
  document.getElementById("helloTxt").textContent="Assalam-o-Alaikum, "+user+" 👋";
  renderBookings();toast("✅ Welcome, "+user+"!");
@@ -462,8 +617,55 @@ function doLogout(){
  document.getElementById("helloTxt").textContent="Assalam-o-Alaikum 👋";
  toast("Logged out. See you soon!");
 }
+
+function setRole(r,el){role=r;document.querySelectorAll("#roleChips .rolechip").forEach(function(c){c.classList.remove("sel");});el.classList.add("sel");toast("Role selected: "+r);}
+function toggleLang(){langUrdu=!langUrdu;document.getElementById("langTxt").textContent=langUrdu?"اردو ›":"English ›";document.getElementById("helloTxt").textContent=langUrdu?"السلام علیکم 👋":"Assalam-o-Alaikum 👋";toast(langUrdu?"🌐 زبان: اردو (demo)":"🌐 Language: English");}
+function notify(t,s){notifications.unshift({t:t,s:s});}
+function saveSearch(){var b=document.getElementById("budgetFilter").value,a=document.getElementById("areaFilter").value,c=document.getElementById("catFilter").value;
+ document.getElementById("savedSearch").textContent="🔖 Saved: "+c+" · "+a+(b?" · up to "+money(parseFloat(b))+"/mo":"");
+ toast("🔖 Budget & search saved.");notify("🔖 Search saved","We will notify matching workers.");}
+function bidAt(i){return (typeof i==="number"&&bookings[i])?bookings[i]:(activeBid||lastBid||bookings[0]);}
+function openChat(i){var b=bidAt(i);activeBid=b;if(b)document.getElementById("chatWith").textContent="Chat about "+b.svc.name+" ("+b.id+") with "+b.svc.provider+" & HomEase Agent — history stored.";show("chat");}
+function renderChat(){document.getElementById("chatLog").innerHTML=chatMsgs.map(function(m){return '<div class="bubble '+(m.me?"me":"them")+'">'+m.txt+'<small>'+m.who+'</small></div>';}).join("");}
+function sendChat(){var inp=document.getElementById("chatInput"),v=inp.value.trim();if(!v)return;chatMsgs.push({me:true,txt:v,who:"You"});inp.value="";renderChat();
+ setTimeout(function(){chatMsgs.push({me:false,txt:"Thank you! I will confirm shortly. Agent is also available here.",who:"Worker"});renderChat();notify("💬 New message","Worker replied in secure chat.");},700);}
+function renderNotifs(){document.getElementById("notifList").innerHTML=notifications.map(function(n){return '<div class="notif"><b>'+n.t+'</b><span>'+n.s+'</span></div>';}).join("");}
+function openContract(i){var b=bidAt(i);activeBid=b;if(!b){toast("Create a bid first.");return;}
+ document.getElementById("contractBody").innerHTML=
+ '<div class="row2"><span>Contract for bid</span><b>'+b.id+'</b></div>'+
+ '<div class="row2"><span>Job scope</span><span>'+b.svc.name+' · '+b.pkg+'</span></div>'+
+ '<div class="row2"><span>Worker</span><span>'+b.svc.provider+' · ✓ Verified</span></div>'+
+ '<div class="row2"><span>Duration</span><span>'+(b.duration||"Monthly (ongoing)")+'</span></div>'+
+ '<div class="row2"><span>Schedule</span><span>'+b.date+' · '+b.time+'</span></div>'+
+ '<div class="row2 total"><span>Payment terms</span><span>'+money(b.total)+'/month</span></div>'+
+ '<div style="color:var(--muted);font-size:.84rem;margin-top:6px">If either party disagrees, the contract is not finalized and the job cannot begin.</div>';
+ show("contract");}
+function agreeContract(){if(!document.getElementById("agreeClient").checked||!document.getElementById("agreeWorker").checked){toast("⚠️ Both client and worker must agree.");return;}
+ toast("📝 Contract agreed — job can begin.");notify("📝 Contract agreed","Both parties agreed to the terms.");openPayment();}
+function openPayment(i){var b=bidAt(i);activeBid=b;if(!b){toast("Create a bid first.");return;}
+ document.getElementById("paymentBody").innerHTML=
+ '<div class="row2"><span>Pay for</span><span>'+b.svc.name+' · '+b.id+'</span></div>'+
+ '<div class="row2"><span>Worker receives</span><span>'+b.svc.provider+'</span></div>'+
+ '<div class="row2 total"><span>Amount</span><span>'+money(b.total)+'</span></div>'+
+ '<div style="color:var(--muted);font-size:.84rem;margin-top:6px">Processed securely via integrated payment gateway. If payment fails, client is notified and payment pauses until resolved.</div>';
+ renderTxns();show("payment");}
+function renderTxns(){document.getElementById("txnList").innerHTML=txns.map(function(x){return '<div class="notif"><b>'+x.id+' · '+money(x.amt)+'</b><span>'+x.st+' — record updated for both parties</span></div>';}).join("");}
+function payNow(){var b=bidAt();var id="TXN-"+Math.floor(1000+Math.random()*9000);txns.unshift({id:id,amt:b?b.total:0,st:"Paid ✓"});renderTxns();toast("💳 Payment successful: "+id);notify("💳 Payment successful","Worker paid securely via gateway.");if(b&&b.status==="Accepted"){b.status="Completed";}}
+function openReview(i){activeBid=bidAt(i);show("review");}
+function renderReviews(){document.getElementById("starPick").innerHTML=[1,2,3,4,5].map(function(n){return '<button class="'+(n<=selStars?"on":"")+'" onclick="selStars='+n+';renderReviews()" aria-label="'+n+' stars">★</button>';}).join("");
+ document.getElementById("reviewList").innerHTML=reviews.map(function(r){return '<div class="revcard"><b>'+r.name+' · '+'★'.repeat(r.stars)+'</b><span>'+r.txt+'</span></div>';}).join("");}
+function submitReview(){var v=document.getElementById("reviewText").value.trim()||"Good experience overall.";reviews.unshift({name:(role||"Client")+" review",stars:selStars,txt:v});document.getElementById("reviewText").value="";renderReviews();toast("⭐ Review saved on profile.");notify("⭐ New review","Rating recorded for trust & reputation.");}
+function openDispute(i){activeBid=bidAt(i);show("dispute");}
+function submitDispute(){var ty=document.getElementById("disputeType").value,v=document.getElementById("disputeText").value.trim();if(!v){toast("⚠️ Please describe the issue.");return;}
+ disputes.unshift({ty:ty,txt:v,st:"Agent reviewing"});document.getElementById("disputeText").value="";renderDisputes();toast("⚖️ Dispute reported to HomEase Agent.");notify("⚖️ Dispute reported","Agent will mediate and notify both parties.");}
+function renderDisputes(){document.getElementById("disputeList").innerHTML=disputes.map(function(d){return '<div class="notif"><b>'+d.ty+' · '+d.st+'</b><span>'+d.txt+'</span></div>';}).join("");}
+function submitVerify(){document.getElementById("verifyStatus").textContent="Submitted — Agent reviewing";toast("🪪 ID submitted for verification.");notify("🪪 Verification submitted","Agent reviews the ID document.");}
+function agentVerify(){document.getElementById("verifyStatus").textContent="Verified ✓";toast("✓ Worker identity verified.");notify("✓ Worker verified","Profile marked verified by HomEase Agent.");}
+
 document.getElementById("q").addEventListener("input",renderServices);
 document.getElementById("catFilter").addEventListener("change",renderServices);
+["areaFilter","availFilter","ratingFilter"].forEach(function(id){document.getElementById(id).addEventListener("change",renderServices);});
+document.getElementById("budgetFilter").addEventListener("input",renderServices);
 (function(){var d=new Date(),h=d.getHours()%12||12,m=("0"+d.getMinutes()).slice(-2);document.getElementById("clock").textContent=h+":"+m;})();
 document.getElementById("bkWage").addEventListener("input",function(){if(current&&document.getElementById("view-booking").classList.contains("active")){var v=this.value;openBooking();this.value=v;}});
 renderServices();renderBookings();
