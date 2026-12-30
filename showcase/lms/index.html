@@ -99,6 +99,86 @@ pre{background:linear-gradient(135deg,#07142a,#0c2142);border:1px solid rgba(255
 @media(max-width:900px){aside{box-shadow:0 18px 42px rgba(6,18,38,.2)}.topbar h1{font-size:1.38rem}.panel{padding:20px}.kpi{padding:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+</style><style>
+/* === REDESIGN 2026: EduCore — academic navy/gold, squared, serif headings === */
+:root{--main:#1d4e9e;--dark:#0a2a5e;--accent:#c9a227;--navy:#0a2a5e;--gold:#c9a227}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#f4f6fa;color:#1c2b45}
+h1,h2,.logo b,.kpi b,.sheet h2,.tbl h3{font-family:Georgia,"Times New Roman",Times,serif}
+.layout{grid-template-columns:266px 1fr}
+aside{background:linear-gradient(180deg,#0a2a5e,#071e44);box-shadow:none;border-right:4px solid var(--gold);padding:28px 20px;gap:4px}
+.logo{border-bottom:1px solid rgba(201,162,39,.45);padding-bottom:18px;margin-bottom:20px}
+.mark{width:48px;height:48px;border-radius:6px;background:#0d3575;border:2px solid var(--gold);box-shadow:none;color:#f3d97b}
+.logo b{font-size:1.3rem;letter-spacing:.4px}
+.logo small{color:#b9cbe8;letter-spacing:.4px}
+.navbtn{border-radius:4px;border-left:4px solid transparent;padding:13px 14px;color:#c4d5f0;letter-spacing:.3px;transition:background .2s,color .2s}
+.navbtn:hover{background:rgba(255,255,255,.09);transform:none;color:#fff}
+.navbtn.active{background:#123a7d;border-left-color:var(--gold);box-shadow:none;font-weight:700}
+.sidefoot{background:transparent;border:0;border-top:1px solid rgba(201,162,39,.45);border-radius:0;padding:16px 2px 0;backdrop-filter:none}
+.sidefoot a:hover{color:#f3d97b}
+main{background:#fff}
+.topbar{background:#fff;backdrop-filter:none;border-bottom:3px double #c9d6ec;box-shadow:none;padding-top:22px;padding-bottom:18px}
+.topbar h1{font-size:1.85rem;font-weight:700;letter-spacing:0;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--navy)}
+.topbar p{color:#5a6c88}
+.badge{background:var(--navy)!important;color:#f3d97b;border-radius:3px;padding:5px 10px;box-shadow:none;letter-spacing:.6px;font-size:.72rem}
+.btn{border-radius:5px;background:var(--navy);box-shadow:none;padding:11px 20px;letter-spacing:.3px}
+.btn::after{display:none}
+.btn:hover{filter:none;background:#123a7d;transform:none;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);backdrop-filter:none}
+.btn.ghost:hover{background:#eef3fb}
+.view.active{animation:none}
+.kpi,.panel{animation:none}
+.kpi{background:#fff;backdrop-filter:none;border:1px solid #d9e2f0;border-top:4px solid var(--navy);border-radius:7px;padding:20px;box-shadow:0 3px 10px rgba(10,42,94,.06)}
+.kpi:nth-child(even){border-top-color:var(--gold)}
+.kpi::before,.kpi::after{display:none}
+.kpi:hover{transform:none;box-shadow:0 6px 16px rgba(10,42,94,.1)}
+.kpi small{color:#5a6c88;letter-spacing:1.2px}
+.kpi b{font-size:2.1rem;letter-spacing:0;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--navy)}
+.trend{border-radius:3px;background:#e8f3ec}
+.trend.down{background:#fbeaea}
+.panel{background:#fff;backdrop-filter:none;border:1px solid #d9e2f0;border-radius:7px;padding:24px;box-shadow:0 3px 10px rgba(10,42,94,.06)}
+.panel h2{font-size:1.32rem;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;display:inline-block}
+.sub{color:#5a6c88}
+.chart{background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(10,42,94,.07) 46px 47px);border-bottom:2px solid #b9cbe8}
+.col i{background:var(--main);border-radius:2px 2px 0 0;box-shadow:none;animation:none}
+.col:nth-child(even) i{background:#7ba3d9}
+.donut{box-shadow:none}
+.donut div{box-shadow:none;font-family:Georgia,"Times New Roman",serif;color:var(--navy)}
+.toolbar input,.toolbar select,input,select{border-radius:5px;border:1.5px solid #b9cbe8;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(201,162,39,.35)}
+.wrap{border:1px solid #d9e2f0;border-radius:6px;box-shadow:none}
+table{min-width:760px}
+th{background:var(--navy);color:#fff;text-transform:uppercase;font-size:.76rem;letter-spacing:.9px;padding:13px 14px}
+th:hover{color:#f3d97b}
+td{border-bottom:1px solid #e6ecf6}
+tbody tr:nth-child(even) td{background:#f6f9fd}
+tr:hover td{background:#fdf6dd}
+.pill{border-radius:3px;box-shadow:none;letter-spacing:.3px}
+.pill::before{display:none}
+.iconbtn{border-radius:4px;border:1.5px solid #b9cbe8;background:#fff;padding:6px 12px}
+.iconbtn:hover{background:var(--navy);color:#fff;transform:none;box-shadow:none}
+.bar{height:9px;border-radius:2px;background:#e2eaf6;box-shadow:none}
+.bar i{background:var(--main);border-radius:2px}
+.modal{background:rgba(7,30,68,.6);backdrop-filter:none}
+.modal.open .sheet{animation:none}
+.sheet{border-radius:8px;border-top:5px solid var(--gold);box-shadow:0 24px 60px rgba(7,30,68,.35)}
+#toast{background:var(--navy);border-left:5px solid var(--gold);border-radius:5px;box-shadow:0 16px 36px rgba(7,30,68,.3)}
+.tbl{background:#fbfcfe;border:1px solid #d9e2f0;border-top:3px solid var(--navy);border-radius:6px}
+.tbl:hover{transform:none;box-shadow:0 6px 16px rgba(10,42,94,.09);border-color:#b9cbe8}
+.tbl h3{color:var(--navy)}
+pre{background:#071e44;border:1px solid #123a7d;border-left:5px solid var(--gold);border-radius:6px;box-shadow:none}
+.er svg{filter:none}
+.note{background:#fdf8e7;border:1px solid #e8d9a8;border-left:5px solid var(--gold);border-radius:5px;color:#4a3f14}
+::selection{background:var(--gold);color:var(--navy)}
+:focus-visible{outline:3px solid rgba(201,162,39,.6);outline-offset:2px}
+@media(max-width:900px){
+ aside{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:4px solid var(--gold);box-shadow:none}
+ .logo{flex:1 1 100%;margin-bottom:10px}
+ .navbtn{width:auto;flex:1 1 40%}
+ .sidefoot{flex:1 1 100%;margin-top:12px}
+ .topbar h1{font-size:1.5rem}
+ .panel{padding:18px}.kpi{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="layout"><aside><div class="logo"><div class="mark">🎓</div><div><b>EduCore</b><br><small>Smart Campus Learning Platform</small></div></div>
 <button class="navbtn active" data-v="dash" onclick="show('dash')">▦ Dashboard</button>
@@ -136,7 +216,7 @@ GROUP BY c.title ORDER BY avg_progress DESC;</pre><div class="note"><b>Normalisa
 </div></main></div>
 <div class="modal" id="modal"><div class="sheet"><h2 id="sheetTitle">Add Record</h2><form id="recordForm"><div class="field"><label>Student Name *</label><input id="f_name" type="text" required placeholder="e.g. Ayesha Khan"></div><div class="field"><label>Course *</label><select id="f_course" required><option>Database Systems</option><option>Web Development</option><option>Data Analysis</option><option>Programming in Java</option><option>Networking Basics</option><option>Excel for Data</option></select></div><div class="field"><label>City *</label><input id="f_city" type="text" required placeholder="Lahore"></div><div class="field"><label>Progress % *</label><input id="f_progress" type="number" required placeholder=""></div><div class="field"><label>Status *</label><select id="f_status" required><option>Enrolled</option><option>Completed</option></select></div><div class="full" style="display:flex;gap:10px;justify-content:end"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn">Save Record</button></div></form></div></div>
 <div id="toast"></div>
-<script>const CONFIG={"singular": "Student", "views": {"dash": "Dashboard", "records": "Students", "secondary": "Courses", "db": "Database Design"}, "columns": [{"k": "id", "label": "ID"}, {"k": "name", "label": "Student"}, {"k": "course", "label": "Course"}, {"k": "city", "label": "City"}, {"k": "progress", "label": "Progress", "bar": true}, {"k": "status", "label": "Status", "pill": true}], "fields": [{"k": "name", "label": "Student Name"}, {"k": "course", "label": "Course", "type": "text"}, {"k": "city", "label": "City"}, {"k": "progress", "label": "Progress %", "type": "number"}, {"k": "status", "label": "Status"}], "rows": [{"id": 1, "name": "Ayesha Khan", "course": "Database Systems", "city": "Lahore", "progress": 45, "status": "Enrolled"}, {"id": 2, "name": "Ali Raza", "course": "Web Development", "city": "Karachi", "progress": 52, "status": "Enrolled"}, {"id": 3, "name": "Fatima Noor", "course": "Data Analysis", "city": "Islamabad", "progress": 59, "status": "Enrolled"}, {"id": 4, "name": "Usman Tariq", "course": "Programming in Java", "city": "Faisalabad", "progress": 66, "status": "Enrolled"}, {"id": 5, "name": "Hira Shahid", "course": "Networking Basics", "city": "Multan", "progress": 73, "status": "Enrolled"}, {"id": 6, "name": "Bilal Ahmed", "course": "Excel for Data", "city": "Rawalpindi", "progress": 80, "status": "Enrolled"}, {"id": 7, "name": "Zainab Iqbal", "course": "Database Systems", "city": "Lahore", "progress": 87, "status": "Enrolled"}, {"id": 8, "name": "Hamza Sheikh", "course": "Web Development", "city": "Karachi", "progress": 94, "status": "Enrolled"}, {"id": 9, "name": "Maryam Aslam", "course": "Data Analysis", "city": "Islamabad", "progress": 45, "status": "Enrolled"}, {"id": 10, "name": "Hassan Raza", "course": "Programming in Java", "city": "Faisalabad", "progress": 52, "status": "Enrolled"}, {"id": 11, "name": "Iqra Bibi", "course": "Networking Basics", "city": "Multan", "progress": 59, "status": "Enrolled"}, {"id": 12, "name": "Talha Javed", "course": "Excel for Data", "city": "Rawalpindi", "progress": 66, "status": "Enrolled"}, {"id": 13, "name": "Noor Fatima", "course": "Database Systems", "city": "Lahore", "progress": 73, "status": "Enrolled"}, {"id": 14, "name": "Shahid Mehmood", "course": "Web Development", "city": "Karachi", "progress": 80, "status": "Enrolled"}, {"id": 15, "name": "Saima Parveen", "course": "Data Analysis", "city": "Islamabad", "progress": 87, "status": "Enrolled"}, {"id": 16, "name": "Ahmed Ali", "course": "Programming in Java", "city": "Faisalabad", "progress": 94, "status": "Enrolled"}, {"id": 17, "name": "Khadija Noor", "course": "Networking Basics", "city": "Multan", "progress": 45, "status": "Enrolled"}, {"id": 18, "name": "Omar Farooq", "course": "Excel for Data", "city": "Rawalpindi", "progress": 52, "status": "Enrolled"}, {"id": 19, "name": "Areeba Tariq", "course": "Database Systems", "city": "Lahore", "progress": 59, "status": "Enrolled"}, {"id": 20, "name": "Danish Iqbal", "course": "Web Development", "city": "Karachi", "progress": 66, "status": "Enrolled"}, {"id": 21, "name": "Mahnoor Fatima", "course": "Data Analysis", "city": "Islamabad", "progress": 73, "status": "Enrolled"}, {"id": 22, "name": "Arslan Mehmood", "course": "Programming in Java", "city": "Faisalabad", "progress": 80, "status": "Enrolled"}, {"id": 23, "name": "Sana Khalid", "course": "Networking Basics", "city": "Multan", "progress": 87, "status": "Enrolled"}, {"id": 24, "name": "Fahad Raza", "course": "Excel for Data", "city": "Rawalpindi", "progress": 94, "status": "Enrolled"}], "filterKey": "course", "chartKey": "course", "statusKey": "status", "kpis": [{"label": "Total Students", "calc": "count", "trend": "\u25b2 12% this term"}, {"label": "Courses", "value": 6, "trend": "\u25b2 2 new courses"}, {"label": "Avg Progress", "calc": "avg", "key": "progress", "trend": "\u25b2 4% vs last term"}, {"label": "Completed", "calc": "filter", "key": "status", "value": "Completed", "trend": "\u25b2 certificates issued"}]};
+<script>const CONFIG={"singular": "Student", "views": {"dash": "Dashboard", "records": "Students", "secondary": "Courses", "db": "Database Design"}, "columns": [{"k": "id", "label": "ID"}, {"k": "name", "label": "Student"}, {"k": "course", "label": "Course"}, {"k": "city", "label": "City"}, {"k": "progress", "label": "Progress", "bar": true}, {"k": "status", "label": "Status", "pill": true}], "fields": [{"k": "name", "label": "Student Name"}, {"k": "course", "label": "Course", "type": "text"}, {"k": "city", "label": "City"}, {"k": "progress", "label": "Progress %", "type": "number"}, {"k": "status", "label": "Status"}], "rows": [{"id": 1, "name": "Ayesha Khan", "course": "Database Systems", "city": "Lahore", "progress": 45, "status": "Enrolled"}, {"id": 2, "name": "Ali Raza", "course": "Web Development", "city": "Karachi", "progress": 52, "status": "Enrolled"}, {"id": 3, "name": "Fatima Noor", "course": "Data Analysis", "city": "Islamabad", "progress": 59, "status": "Enrolled"}, {"id": 4, "name": "Usman Tariq", "course": "Programming in Java", "city": "Faisalabad", "progress": 66, "status": "Enrolled"}, {"id": 5, "name": "Hira Shahid", "course": "Networking Basics", "city": "Multan", "progress": 73, "status": "Enrolled"}, {"id": 6, "name": "Bilal Ahmed", "course": "Excel for Data", "city": "Rawalpindi", "progress": 80, "status": "Enrolled"}, {"id": 7, "name": "Zainab Iqbal", "course": "Database Systems", "city": "Lahore", "progress": 87, "status": "Enrolled"}, {"id": 8, "name": "Hamza Sheikh", "course": "Web Development", "city": "Karachi", "progress": 94, "status": "Enrolled"}, {"id": 9, "name": "Maryam Aslam", "course": "Data Analysis", "city": "Islamabad", "progress": 45, "status": "Enrolled"}, {"id": 10, "name": "Hassan Raza", "course": "Programming in Java", "city": "Faisalabad", "progress": 52, "status": "Enrolled"}, {"id": 11, "name": "Iqra Bibi", "course": "Networking Basics", "city": "Multan", "progress": 59, "status": "Enrolled"}, {"id": 12, "name": "Talha Javed", "course": "Excel for Data", "city": "Rawalpindi", "progress": 66, "status": "Enrolled"}, {"id": 13, "name": "Noor Fatima", "course": "Database Systems", "city": "Lahore", "progress": 73, "status": "Enrolled"}, {"id": 14, "name": "Shahid Mehmood", "course": "Web Development", "city": "Karachi", "progress": 80, "status": "Enrolled"}, {"id": 15, "name": "Saima Parveen", "course": "Data Analysis", "city": "Islamabad", "progress": 87, "status": "Enrolled"}, {"id": 16, "name": "Ahmed Ali", "course": "Programming in Java", "city": "Faisalabad", "progress": 94, "status": "Enrolled"}, {"id": 17, "name": "Khadija Noor", "course": "Networking Basics", "city": "Multan", "progress": 45, "status": "Enrolled"}, {"id": 18, "name": "Omar Farooq", "course": "Excel for Data", "city": "Rawalpindi", "progress": 52, "status": "Enrolled"}, {"id": 19, "name": "Areeba Tariq", "course": "Database Systems", "city": "Lahore", "progress": 59, "status": "Enrolled"}, {"id": 20, "name": "Danish Iqbal", "course": "Web Development", "city": "Karachi", "progress": 66, "status": "Enrolled"}, {"id": 21, "name": "Mahnoor Fatima", "course": "Data Analysis", "city": "Islamabad", "progress": 73, "status": "Enrolled"}, {"id": 22, "name": "Arslan Mehmood", "course": "Programming in Java", "city": "Faisalabad", "progress": 80, "status": "Enrolled"}, {"id": 23, "name": "Sana Khalid", "course": "Networking Basics", "city": "Multan", "progress": 87, "status": "Enrolled"}, {"id": 24, "name": "Fahad Raza", "course": "Excel for Data", "city": "Rawalpindi", "progress": 94, "status": "Enrolled"}], "filterKey": "course", "chartKey": "course", "statusKey": "status", "kpis": [{"label": "Total Students", "calc": "count", "trend": "\u25b2 12% this term"}, {"label": "Courses", "value": 6, "trend": "\u25b2 2 new courses"}, {"label": "Avg Progress", "calc": "avg", "key": "progress", "trend": "\u25b2 4% vs last term"}, {"label": "Completed", "calc": "filter", "key": "status", "value": "Completed", "trend": "\u25b2 certificates issued"}],"secondary":{"columns":["Course","Instructor","Students","Completion","Status"],"rows":[["Database Systems","R. Ahmed","4","62%","Enrolled"],["Web Development","A. Rahman","4","71%","Enrolled"],["Data Analysis","S. Malik","4","68%","Enrolled"],["Programming in Java","H. Tariq","4","74%","Enrolled"],["Networking Basics","F. Aslam","4","59%","Enrolled"],["Excel for Data","M. Iqbal","4","80%","Completed"]],"pillLast":true}};
 const C=CONFIG;let rows=C.rows.map(r=>({...r})),page=1,sortKey=null,sortDir=1,editId=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2700)}
