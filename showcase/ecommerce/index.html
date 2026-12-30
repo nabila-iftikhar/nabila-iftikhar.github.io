@@ -58,12 +58,53 @@ footer{background:var(--dark);color:#dbe7f5;padding:52px 0 30px}footer a{color:#
 @media(max-width:900px){.hero .wrap,.formbox{grid-template-columns:1fr}.grid,.testi,.plans{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.links{display:none}}
 @media(max-width:560px){.grid,.testi,.plans,.feat,.fgrid{grid-template-columns:1fr}.searchbar{flex-direction:column;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style><style>
+/* === REDESIGN: ShopSphere — bold modern retail (light) === */
+:root{--brand:#f97316;--brand2:#dc2626;--dark:#111827;--accent:#ffedd5;--glow:rgba(249,115,22,.28)}
+body{background:#fff;color:#111827;font-family:Arial,Helvetica,system-ui,sans-serif}
+.demo{background:#111827;color:#fff;letter-spacing:.02em}
+.announce{background:linear-gradient(90deg,#dc2626,#f97316);color:#fff;text-align:center;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;padding:10px 16px}
+.sale-strip{background:#111827;color:#fff;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding:14px 20px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.85rem}
+.sale-strip span b{color:#fb923c}
+nav{background:#fff;backdrop-filter:none;border-bottom:3px solid #f97316;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.logo{color:#111827;text-transform:uppercase;letter-spacing:-.02em}.logo b{color:#ea580c}
+.links a{color:#374151;text-transform:uppercase;font-size:.85rem;letter-spacing:.04em}.links a:hover{color:#dc2626}
+.btn{background:linear-gradient(90deg,#f97316,#dc2626);border-radius:8px;box-shadow:0 8px 18px var(--glow);text-transform:uppercase;letter-spacing:.03em;font-size:.9rem}
+.btn.ghost{border-radius:8px}
+.hero{background:linear-gradient(180deg,#fff7ed 0%,#fff 78%);color:#111827;padding:64px 0 56px;border-bottom:1px solid #ffedd5}
+.hero:before{background:#fed7aa;opacity:.65}.hero:after{background:#fecaca;opacity:.55}
+.pill{background:#ffedd5;border:1px solid #fdba74;color:#9a3412;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+h1{font-weight:900;letter-spacing:-.03em;text-transform:uppercase}h1 span{background:none;-webkit-text-fill-color:#dc2626;color:#dc2626}
+.lead{color:#4b5563}
+.searchbar{border:2px solid #f97316;border-radius:12px;box-shadow:0 12px 28px rgba(249,115,22,.16);padding:6px}
+.searchbar input{background:transparent;color:#111827}
+.herocard{background:#fff;border:1px solid #fed7aa;border-top:6px solid #dc2626;border-radius:12px;backdrop-filter:none;box-shadow:0 18px 36px rgba(0,0,0,.10);color:#111827}
+.stat{background:#fff7ed;border-radius:8px}.stat b{color:#dc2626}
+section{padding:56px 0}.kicker{color:#dc2626}
+h2.title{font-weight:900;letter-spacing:-.02em;color:#111827}.sub{color:#6b7280}
+.chip{border:2px solid #e5e7eb;border-radius:999px;background:#fff;color:#111827}
+.chip.active{background:#111827;color:#fff;border-color:#111827}
+.card{border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(220,38,38,.16)}
+.visual{height:150px}.badge{background:#dc2626;color:#fff;border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
+.price{color:#dc2626}.old{color:#9ca3af}
+.alt{background:#fff7ed}
+.quote,.plan{border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.plan.hot{background:linear-gradient(160deg,#111827,#7f1d1d);border-color:#7f1d1d}.plan.hot .price{color:#fb923c}
+.formbox{border-radius:12px;border:1px solid #e5e7eb}
+input,select,textarea{border-radius:8px}input:focus,select:focus,textarea:focus{outline-color:#f97316}
+footer{background:#111827;border-top:6px solid #f97316}
+.drawer,.modal{border-radius:12px 0 0 12px}.modal{border-radius:12px}
+.toast{background:#111827;border-radius:8px}
+@media(max-width:560px){.sale-strip{gap:10px;font-size:.75rem}.searchbar{border-radius:12px}}
 </style></head><body>
 <div class="demo">Demo website with sample data — designed &amp; built by Nabila Iftikhar · HTML5 · CSS3 · JavaScript · Bootstrap 5</div>
+<div class="announce">🔥 Mega Sale — up to 40% off + free delivery over PKR 5,000</div>
 <nav><div class="navin"><a class="logo" href="#top">🛍️ <b>ShopSphere</b></a><div class="links"><a href="#explore">Explore</a><a href="#features">Why Us</a><a href="#plans">Membership</a><a href="#reviews">Reviews</a><a href="#book">Contact</a><a href="../../">← Portfolio</a></div><button class="btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></nav>
 <header class="hero" id="top"><div class="wrap"><div><span class="pill">✨ Smart shopping, delivered fast</span><h1>Shop smarter with <span>ShopSphere</span></h1><p class="lead">Discover quality products, honest prices and fast delivery — electronics, fashion, home essentials and more, all in one beautiful store.</p>
 <div class="searchbar"><input id="search" placeholder="Search products… e.g. headphones" aria-label="Search"><a class="btn" href="#explore">Search</a></div></div>
 <div class="herocard"><h3>Today at ShopSphere</h3><div class="statgrid"><div class="stat"><b data-count="12+">12+</b>Featured products</div><div class="stat"><b data-count="4.9★">4.9★</b>Customer rating</div><div class="stat"><b data-count="24h">24h</b>Fast dispatch</div><div class="stat"><b data-count="7-day">7-day</b>Easy returns</div></div><p>🔥 Deals up to 40% off this week. Free delivery on orders over PKR 5,000.</p></div></div></header>
+<div class="sale-strip"><span><b>Sale</b> Electronics −31%</span><span><b>Free</b> Delivery PKR 5,000+</span><span><b>7-Day</b> Easy Returns</span><span><b>Plus</b> Extra 10% Off</span></div>
 <section id="explore"><div class="wrap"><p class="kicker">Shop</p><h2 class="title">Featured Products</h2><p class="sub">Filter by category or search — add to cart and checkout in seconds (demo).</p>
 <div class="filters" id="filters"><button class="chip active" data-f="All">All</button><button class="chip" data-f="Electronics">Electronics</button><button class="chip" data-f="Fashion">Fashion</button><button class="chip" data-f="Home">Home</button><button class="chip" data-f="Beauty">Beauty</button></div><div class="grid" id="grid"></div><p class="sub" id="empty" style="display:none;margin-top:20px">No results found. Try another search.</p></div></section>
 <section class="alt"><div class="wrap"><p class="kicker">Deals</p><h2 class="title">This week only</h2><div class="feat" style="margin-top:26px"><div class="card reveal"><div class="ic">🔥</div><h3>Up to 40% Off</h3><p class="meta">Electronics fest — headphones, watches and cameras.</p></div><div class="card reveal"><div class="ic">🚚</div><h3>Free Delivery</h3><p class="meta">On all orders over PKR 5,000, nationwide.</p></div><div class="card reveal"><div class="ic">🎁</div><h3>Bundle &amp; Save</h3><p class="meta">Buy 2 fashion items, get the 3rd at half price.</p></div><div class="card reveal"><div class="ic">⭐</div><h3>Plus Members</h3><p class="meta">Extra 10% off every deal, every day.</p></div></div></div></section>
