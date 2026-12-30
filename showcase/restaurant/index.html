@@ -58,6 +58,58 @@ footer{background:var(--dark);color:#dbe7f5;padding:52px 0 30px}footer a{color:#
 @media(max-width:900px){.hero .wrap,.formbox{grid-template-columns:1fr}.grid,.testi,.plans{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}.links{display:none}}
 @media(max-width:560px){.grid,.testi,.plans,.feat,.fgrid{grid-template-columns:1fr}.searchbar{flex-direction:column;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style><style>
+/* === REDESIGN: DineDelight — dark elegant restaurant === */
+:root{--brand:#c9a227;--brand2:#8a6d1f;--dark:#0d0805;--accent:#e8cf8a;--glow:rgba(201,162,39,.25)}
+body{background:#120b06;color:#f3e9d2;font-family:Georgia,'Times New Roman',serif}
+.demo{background:#000;color:#c9a227;border-bottom:1px solid #3a2a12;font-family:Georgia,serif;letter-spacing:.04em}
+nav{background:rgba(13,8,5,.96);backdrop-filter:none;border-bottom:1px solid #c9a227}
+.logo{color:#f3e9d2;font-family:Georgia,serif;font-weight:400;letter-spacing:.06em}.logo b{color:#c9a227;font-weight:700}
+.links a{color:#d8c49a;font-family:Georgia,serif;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}.links a:hover{color:#fff}
+.btn{background:#c9a227;color:#120b06!important;border-radius:2px;box-shadow:none;font-family:Georgia,serif;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;padding:13px 24px}
+.btn:hover{background:#e8cf8a;transform:none}
+.hero{background:radial-gradient(ellipse at 70% 20%,#3a2410 0%,#1c1107 55%,#0d0805 100%);color:#f3e9d2;padding:96px 0 84px;border-bottom:1px solid #3a2a12}
+.hero:before{background:#c9a227;opacity:.14}.hero:after{background:#7c2d12;opacity:.35}
+.pill{background:transparent;border:1px solid #c9a227;color:#e8cf8a;border-radius:2px;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-family:Georgia,serif}
+h1{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(2.8rem,6vw,4.8rem);line-height:1.08}
+h1 span{background:none;-webkit-text-fill-color:#c9a227;color:#c9a227}
+.lead{color:#d8c49a;font-style:italic;font-size:1.2rem}
+.searchbar{background:#1c1107;border:1px solid #c9a227;border-radius:2px;box-shadow:none;padding:6px}
+.searchbar input{background:transparent;color:#f3e9d2;font-family:Georgia,serif}.searchbar input::placeholder{color:#a68d5f}
+.herocard{background:rgba(0,0,0,.35);border:1px solid #c9a227;border-radius:4px;backdrop-filter:none;box-shadow:none}
+.herocard h3{font-style:italic;color:#e8cf8a;font-weight:400}
+.stat{background:transparent;border:1px solid #3a2a12;border-radius:2px}.stat b{color:#c9a227;font-weight:400}
+section{padding:76px 0;background:#120b06}.alt{background:#1a1108;border-top:1px solid #2b1d0e;border-bottom:1px solid #2b1d0e}
+.kicker{color:#c9a227;letter-spacing:.32em;font-weight:400}
+h2.title{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#f3e9d2;font-size:clamp(2.1rem,4vw,3rem)}
+.sub{color:#cbb99a;font-style:italic}
+.chip{background:transparent;border:1px solid #6b5320;color:#d8c49a;border-radius:2px;font-family:Georgia,serif;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.chip.active{background:#c9a227;color:#120b06;border-color:#c9a227}
+/* menu-list layout: two columns, dotted leaders */
+.grid{grid-template-columns:1fr 1fr;gap:0 44px}
+.card{background:#1a1108;border:1px solid #3a2a12;border-radius:4px;box-shadow:none}
+.grid .card{border:0;border-bottom:1px dotted #6b5320;border-radius:0;background:transparent}
+.card:hover{transform:none;box-shadow:none;border-color:#c9a227}
+.visual{height:120px;font-size:3.2rem;opacity:.92}
+.badge{background:#000;color:#e8cf8a;border:1px solid #c9a227;border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem}
+.cardbody h3{font-family:Georgia,serif;font-weight:400;color:#f3e9d2;border-bottom:1px dotted #6b5320;padding-bottom:8px}
+.meta{color:#bfa77f}
+.cardbody .row{border-top:1px dotted #6b5320;padding-top:14px}
+.price{color:#c9a227;font-family:Georgia,serif;font-weight:400;font-size:1.45rem}.old{color:#8a7550}
+.feat .card,.quote,.plan{background:#1a1108;border:1px solid #3a2a12;border-radius:4px;box-shadow:none;color:#f3e9d2}
+.feat h3,.plan h3{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#e8cf8a}
+.plan.hot{background:#241708;border:1px solid #c9a227;transform:none}.plan.hot .price{color:#e8cf8a}
+.stars{color:#c9a227}
+.formbox{background:#1a1108;border:1px solid #c9a227;border-radius:4px;box-shadow:none}
+label{color:#d8c49a;font-weight:400;letter-spacing:.05em}
+input,select,textarea{background:#120b06;color:#f3e9d2;border:1px solid #6b5320;border-radius:2px;font-family:Georgia,serif}
+input:focus,select:focus,textarea:focus{outline:1px solid #c9a227}
+footer{background:#000;color:#cbb99a;border-top:1px solid #c9a227}footer h3,footer h4{font-family:Georgia,serif;font-style:italic;color:#e8cf8a;font-weight:400}footer a{color:#e8cf8a}
+.drawer{background:#1a1108;color:#f3e9d2;border-left:1px solid #c9a227}.cartitem{border-bottom:1px dotted #6b5320}
+.qty button{background:transparent;color:#e8cf8a;border-color:#6b5320;border-radius:2px}
+.modal{background:#1a1108;color:#f3e9d2;border:1px solid #c9a227;border-radius:4px}
+.toast{background:#000;color:#e8cf8a;border:1px solid #c9a227;border-radius:2px;font-family:Georgia,serif}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="demo">Demo website with sample data — designed &amp; built by Nabila Iftikhar · HTML5 · CSS3 · JavaScript · Bootstrap 5</div>
 <nav><div class="navin"><a class="logo" href="#top">🍽️ <b>DineDelight</b></a><div class="links"><a href="#explore">Explore</a><a href="#features">Why Us</a><a href="#plans">Offers</a><a href="#reviews">Reviews</a><a href="#book">Reservation</a><a href="../../">← Portfolio</a></div><button class="btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></nav>
