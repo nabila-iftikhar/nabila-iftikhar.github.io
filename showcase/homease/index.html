@@ -115,7 +115,82 @@ footer{text-align:center;color:var(--muted);padding:0 18px 44px;font-size:.9rem}
 @media(max-width:1020px){.stage{grid-template-columns:1fr}.phone-wrap{order:-1;position:static}.panel{max-width:640px;margin:auto;width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>
+/* === REDESIGN 2026: HomEase — soft green / cream, bubbly friendly === */
+:root{--navy:#21402e;--teal:#2f9e44;--teal2:#237a35;--amber:#f4a259;--violet:#57cc7a;--ink:#26392c;--muted:#6b7f6e;--line:#dcead9}
+body{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:
+ radial-gradient(circle at 12% 18%,rgba(87,204,122,.20) 0 90px,transparent 91px),
+ radial-gradient(circle at 88% 8%,rgba(244,162,89,.20) 0 70px,transparent 71px),
+ radial-gradient(circle at 92% 78%,rgba(87,204,122,.16) 0 110px,transparent 111px),
+ radial-gradient(rgba(47,158,68,.13) 2.2px,transparent 2.6px),
+ linear-gradient(180deg,#fffaf0,#fdf6e3 55%,#f3f9ec);background-size:auto,auto,auto,26px 26px,auto;color:var(--ink)}
+h1,h2,h3,h4,.logo{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;letter-spacing:-.3px}
+.topbar{background:rgba(255,250,240,.9);border-bottom:2px solid #e4efdc;box-shadow:0 10px 30px rgba(47,122,53,.08)}
+.logo{color:#21402e}
+.logo .mark{border-radius:16px;background:linear-gradient(135deg,#57cc7a,#2f9e44);box-shadow:0 10px 22px rgba(47,158,68,.35)}
+.logo small{color:#7a9a7e}
+.badge-tech{background:#e9f6e3;color:#237a35;border:1.5px solid #cde8c4;border-radius:999px}
+.back{color:#237a35;border:2px solid #bfe3b2;background:#fff;border-radius:999px}
+.back:hover{background:#2f9e44;color:#fff}
+.hero{color:#21402e;padding-top:52px}
+.hero .pill{background:#fff;border:2px dashed #a8dba0;color:#237a35;border-radius:999px}
+.hero h1{color:#21402e}
+.hero h1 .grad{background:linear-gradient(90deg,#2f9e44,#57cc7a 55%,#f4a259);-webkit-background-clip:text;background-clip:text}
+.hero p{color:#5c7260}
+.panel{background:rgba(255,255,255,.94);border:2px solid #e4efdc;border-radius:38px;box-shadow:0 24px 50px rgba(74,110,64,.13);padding:28px}
+.panel h2{color:#21402e}
+.panel h2 .dot{color:#57cc7a}
+.feat{border-bottom:2px dotted #dcead9}
+.feat .ic{border-radius:18px;background:linear-gradient(135deg,#57cc7a,#2f9e44)!important;box-shadow:0 10px 20px rgba(47,158,68,.28)}
+.feat:nth-child(even) .ic{background:linear-gradient(135deg,#f7b267,#f4845f)!important;box-shadow:0 10px 20px rgba(244,132,95,.28)}
+.chip{background:#e9f6e3;color:#237a35;border:1.5px solid #cde8c4;border-radius:999px;padding:7px 14px}
+.shot{border-radius:28px;box-shadow:0 16px 32px rgba(74,110,64,.16)}
+.shot:nth-child(2){background:linear-gradient(120deg,#2f9e44,#57cc7a)!important}
+.shot:nth-child(3){background:linear-gradient(120deg,#f4a259,#f4845f)!important}
+.shot:nth-child(4){background:linear-gradient(120deg,#57cc7a,#8fd694)!important}
+.shot:nth-child(5){background:linear-gradient(120deg,#237a35,#2f9e44)!important}
+.sql{background:#1d3324;color:#c9f2c0;border-radius:26px;padding:18px 20px;border:2px solid #2c4a35}
+/* phone stays central, soft green frame */
+.phone{background:#21402e;border-radius:58px;box-shadow:0 42px 84px rgba(47,110,60,.35),0 0 0 3px #dff0d6,0 0 64px rgba(87,204,122,.35)}
+.phone::before{background:#21402e}
+.screen{background:linear-gradient(180deg,#fffaf0,#fff 260px);border-radius:46px}
+.statusbar{color:#21402e}
+.apphead{background:linear-gradient(135deg,#2f9e44,#57cc7a 70%,#8fd694);border-radius:0 0 38px 38px;padding-bottom:24px}
+.searchbox input{border-radius:999px;padding:12px 18px}
+.searchbox select{border-radius:999px;color:#21402e;background:#fff}
+.offer{background:linear-gradient(120deg,#f7b267,#f4845f);border-radius:28px;padding:17px 19px;box-shadow:0 16px 30px rgba(244,132,95,.32)}
+.svc{border:2px solid #e7f1df;border-radius:30px;padding:18px 16px;box-shadow:0 12px 26px rgba(74,110,64,.1)}
+.svc:hover{border-color:#a8dba0;box-shadow:0 20px 38px rgba(74,110,64,.16)}
+.svc .ic{border-radius:22px;background:linear-gradient(135deg,#57cc7a,#2f9e44)!important}
+.svc:nth-child(even) .ic{background:linear-gradient(135deg,#f7b267,#f4845f)!important}
+.svc .price{color:#237a35}
+.stars{color:#f4a259}
+.btn-main{background:linear-gradient(120deg,#2f9e44,#57cc7a);border-radius:999px;padding:14px;box-shadow:0 16px 30px rgba(47,158,68,.34)}
+.btn-ghost{border:2px solid #cde8c4;border-radius:999px;color:#237a35;background:#fffdf6}
+.detail-hero{border-radius:32px}
+.pkg{border:2px solid #e7f1df;border-radius:26px;padding:14px 16px}
+.pkg.sel{border-color:#2f9e44;background:#eef8e8;box-shadow:0 10px 22px rgba(47,158,68,.18)}
+.pkg .p{color:#237a35}
+.inp{border:2px solid #dcead9;border-radius:20px;padding:12px 16px;background:#fffdf6}
+.inp:focus{border-color:#57cc7a;box-shadow:0 0 0 4px rgba(87,204,122,.2)}
+.time{border:2px solid #dcead9;border-radius:999px;background:#fffdf6}
+.time.sel{background:#2f9e44;border-color:#2f9e44}
+.summary{background:#f4faee;border:2px dashed #bfe3b2;border-radius:26px}
+.book{border:2px solid #e7f1df;border-radius:28px;box-shadow:0 12px 26px rgba(74,110,64,.1)}
+.book .ic{border-radius:20px}
+.pill-st{border-radius:999px}
+.book .acts button{border:2px solid #dcead9;border-radius:999px}
+.avatar{background:linear-gradient(135deg,#57cc7a,#2f9e44);box-shadow:0 18px 34px rgba(47,158,68,.35)}
+.menu-item{border:2px solid #e7f1df;border-radius:24px;background:#fffdf6}
+.bottomnav{background:rgba(255,253,246,.96);border:2px solid #e4efdc;border-radius:999px;box-shadow:0 20px 42px rgba(74,110,64,.22)}
+.bottomnav button{color:#7a9a7e;border-radius:999px}
+.bottomnav button.active{background:linear-gradient(120deg,#2f9e44,#57cc7a);color:#fff;box-shadow:0 10px 22px rgba(47,158,68,.32)}
+.toastx{background:#21402e;border-radius:999px}
+.confirm-ic{background:linear-gradient(135deg,#57cc7a,#2f9e44);box-shadow:0 22px 42px rgba(47,158,68,.4)}
+footer{color:#6b7f6e}
+footer a{color:#237a35;font-weight:800}
+@media(max-width:1020px){.panel{border-radius:32px}}
+</style></head>
 <body>
 <header class="topbar"><div class="wrap">
  <a class="logo" href="../../"><span class="mark">🏠</span><span>HomEase<small>Domestic Help Marketplace</small></span></a>
